@@ -42,6 +42,7 @@ dependencies {
     implementation('com.github.GTNewHorizons:Avaritia:1.100:dev')
     compileOnly('com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev')
     compileOnly('com.github.GTNewHorizons:nei-custom-diagram:1.8.36:dev') { transitive = false }
+    compileOnly('com.github.GTNewHorizons:Mobs-Info:0.6.0-GTNH:dev') { transitive = false }
     compileOnly("com.github.GTNewHorizons:Chisel:2.17.34-GTNH:dev") { transitive = false }
     /*
     api('com.github.GTNewHorizons:GT5-Unofficial:5.09.51.470:dev')

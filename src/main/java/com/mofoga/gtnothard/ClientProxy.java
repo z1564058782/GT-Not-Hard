@@ -1,5 +1,6 @@
 package com.mofoga.gtnothard;
 
+import Tools.MobDataExport;
 import net.minecraftforge.common.MinecraftForge;
 
 import Tools.MaterialDataExport;
@@ -16,6 +17,9 @@ public class ClientProxy extends CommonProxy {
         super.init(event);
         if (Loader.isModLoaded("NotEnoughItems") && Loader.isModLoaded("neicustomdiagram")) {
             MaterialDataExport.registerCommands();
+        }
+        if (Loader.isModLoaded("mobsinfo")) {
+            MobDataExport.registerCommand();
         }
     }
 
