@@ -1,6 +1,7 @@
 package hatch;
 
 import appeng.api.networking.energy.IEnergyGrid;
+import appeng.api.networking.energy.IEnergySource;
 import appeng.api.networking.security.BaseActionSource;
 import appeng.api.storage.IMEMonitor;
 import appeng.api.storage.data.IAEStack;
@@ -8,9 +9,9 @@ import appeng.util.Platform;
 
 /**
  * 在 AE 原生带能源提取函数外处理 long 极限边界。
- * AE rv3-beta-1049 的 ceilDiv 使用 addExact(amount,unit)，直接传 Long.MAX_VALUE 会溢出；
+ * 当前 AE 依赖的 ceilDiv 使用 addExact(amount,unit)，直接传 Long.MAX_VALUE 会溢出；
  * 其能源换算又经过 double，因此大请求需先按可精确表示的能源单位对齐。
- * 本类不绕过权限/耗能，不按 int 分片循环；物品和流体每种资源最多两次原生提取。
+ * 本类不绕过权限/耗能，不按 int 分片循环；旧快照完整结算至多两次，XVII 每调度槽只发一次提取。
  */
 public final class SuperInputNetworkExtraction {
 
@@ -19,6 +20,29 @@ public final class SuperInputNetworkExtraction {
 
     /** 纯静态工具类。 */
     private SuperInputNetworkExtraction() {}
+
+    /** 单次有界备料请求，同时避开 ceilDiv 溢出与大数能源单位的 double 舍入。 */
+    public static long safeRequest(long amount, int unit) {
+        if (amount <= 0 || unit <= 0) throw new IllegalArgumentException("Invalid AE request");
+        if (amount <= exactRequestLimit) return amount;
+        long safe = Math.min(amount, Long.MAX_VALUE - unit);
+        long wholeUnits = safe / unit;
+        int unitBits = 32 - Integer.numberOfLeadingZeros(unit);
+        int shiftBits = Math.max(0, 64 - Long.numberOfLeadingZeros(wholeUnits) + unitBits - 53);
+        return ((wholeUnits >> shiftBits) << shiftBits) * unit;
+    }
+
+    /** 只发起一次真实取料；短回执也是已搬出的实物，不能按旧的全量失败语义丢弃。 */
+    public static <T extends IAEStack<T>> long extractPartial(IEnergySource energy, IMEMonitor<T> inventory, T request,
+        BaseActionSource source) {
+        long offered = request.getStackSize();
+        if (offered <= 0 || offered != safeRequest(offered, request.getAmountPerUnit()))
+            throw new IllegalArgumentException("Unsafe XVII extraction request");
+        T result = Platform.poweredExtraction(energy, inventory, request, source);
+        long received = result == null ? 0 : result.getStackSize();
+        if (received < 0 || received > offered) throw new IllegalStateException("Invalid AE partial extraction");
+        return received;
+    }
 
     /**
      * 提取完整 long 请求，任一原生返回不足即失败，调用方沿用 GT 原版停机语义。

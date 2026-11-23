@@ -16,6 +16,7 @@ import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.recipe.check.SingleRecipeCheck;
 import gregtech.api.util.GTRecipe;
+import hatch.SuperInputPreparation;
 import hatch.SuperInputProcessingLogic;
 import hatch.SuperInputRecipePlan;
 
@@ -54,6 +55,12 @@ public class ChaosWirelessProcessingLogic extends SuperInputProcessingLogic {
     }
 
     @Override
+    protected BooleanSupplier preparationContext() {
+        boolean mode = wireless.getAsBoolean();
+        return () -> wireless.getAsBoolean() == mode;
+    }
+
+    @Override
     public ChaosWirelessProcessingLogic clear() {
         super.clear();
         wirelessParallels = 0;
@@ -87,7 +94,10 @@ public class ChaosWirelessProcessingLogic extends SuperInputProcessingLogic {
                 }
                 if (recipe.mDuration <= 0 || recipe.mEUt < 0) continue;
                 SuperInputRecipePlan plan = new SuperInputRecipePlan(recipe, inputItems, inputFluids);
-                long parallel = plan.getMaxParallel(parallelLimit.getAsLong());
+                long parallel = plan.hasBigInputs() ? prepareInputs(plan, parallelLimit.getAsLong(), recipe)
+                    : plan.getMaxParallel(parallelLimit.getAsLong());
+                if (parallel == SuperInputPreparation.WAITING)
+                    return gregtech.api.recipe.check.SimpleCheckRecipeResult.ofFailure("superinput_preparing");
                 if (parallel == 0) continue;
                 wirelessCost = calculateCost(recipe, parallel, euModifier);
                 // 控制器缓存完整的一批 BigInteger 产物；不拆分堆栈，也不受旧的 256 片预算限制。
@@ -99,6 +109,7 @@ public class ChaosWirelessProcessingLogic extends SuperInputProcessingLogic {
                     return CheckRecipeResultRegistry.insufficientStartupPower(wirelessCost);
                 }
                 plan.consume(parallel);
+                inputPreparation.cancel();
                 if (isRecipeLocked && recipeLockableMachine != null && lock == null && map != null) {
                     // 身份锁兼容现有有线 long 路径，数量每次用真实库存重新检查。
                     recipeLockableMachine.setSingleRecipeCheck(
@@ -126,11 +137,13 @@ public class ChaosWirelessProcessingLogic extends SuperInputProcessingLogic {
 
     protected Stream<GTRecipe> findWirelessRecipeMatches(RecipeMap<?> map) {
         if (map == null) return Stream.empty();
+        GTRecipe preparing = inputPreparation.preferredRecipe(map, inputItems, inputFluids);
+        if (preparing != null) return Stream.of(preparing);
         // 仅跳过 int 数量门槛；矿辞、NBT、替代输入与精确数量由原有计划验证。
         return map.findRecipeQuery()
             .caching(recipeCaching)
-            .items(inputItems)
-            .fluids(inputFluids)
+            .items(SuperInputRecipePlan.queryItems(inputItems))
+            .fluids(SuperInputRecipePlan.queryFluids(inputFluids))
             .specialSlot(specialSlotItem)
             .cachedRecipe(lastRecipe)
             .dontCheckStackSizes(true)

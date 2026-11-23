@@ -66,7 +66,7 @@ import util.ChaosAssemblyRecipeBuilder;
 
 public class ChaosAssemblyLine_MachineRecipe_Normal {
 
-    public static void addChaosAssemblyLine_NormalMachineRecipe() {
+    public static void addChaosAssemblyLine_MachineRecipe_Normal() {
         // "Advanced Assembly Line"
         ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_MachineRecipe_Normal#1")
             .itemInputsUnsafe(

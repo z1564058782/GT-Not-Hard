@@ -30,9 +30,10 @@ import gregtech.common.tileentities.machines.MTEHatchInputME;
  * 本类只供本 Mod 控制器显式调用，不修改 GT、GTNL、AE 或其他 Mod 的类。
  *
  * <p>
- * 沿用原版跨 ME 仓室按资源类型去重的保守规则：同类型只选择一个来源。
+ * 模拟快照沿用原版跨 ME 仓室按资源类型去重的保守规则：同类型只选择一个来源。
  * 大数量来源优先于原版来源；多个大数量来源选择初始可用量最大的一组，不将共享库存相加。
  * 不同 ME 网络的同类型资源也不合并，和原版一样避免重复申报，但会低估独立网络的合计量。
+ * XVII 缓存已经从网络真实移出，作为独立物理库存累计，不参与上述模拟快照去重。
  */
 public final class SuperInputProcessing {
 
@@ -72,6 +73,8 @@ public final class SuperInputProcessing {
             if (bus instanceof SuperInputBusME) {
                 // 保持 Java 8 字节码兼容，不使用模式匹配语法。
                 SuperInputBusME superBus = (SuperInputBusME) bus;
+                // XVII 已取出的缓存是彼此独立的实物，不能再按共享 ME 模拟库存丢弃另一仓室。
+                itemInputs.addAll(superBus.getBigItemInputs());
                 // 按每种资源的完整快照进行来源选择。
                 for (SuperInputAmountHelper.Snapshot<ItemStack> snapshot : superBus.getRecipeItemSnapshots()) {
                     // 使用独立原型生成类型、元数据、NBT 都一致的键。
@@ -161,6 +164,7 @@ public final class SuperInputProcessing {
             if (hatch instanceof SuperInputHatchME) {
                 // 显式转换保持新增代码可编译为 Java 8。
                 SuperInputHatchME superHatch = (SuperInputHatchME) hatch;
+                fluidInputs.addAll(superHatch.getBigFluidInputs());
                 // 每种流体作为一个来源组参与去重。
                 for (SuperInputAmountHelper.Snapshot<FluidStack> snapshot : superHatch.getRecipeFluidSnapshots()) {
                     // 保留这一来源的所有分片，不能只保留最后一片。

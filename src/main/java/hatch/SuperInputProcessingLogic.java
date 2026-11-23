@@ -1,13 +1,17 @@
 package hatch;
 
+import java.util.Collections;
+import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import gregtech.api.logic.ProcessingLogic;
+import gregtech.api.metatileentity.implementations.MTEMultiBlockBase;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.check.CheckRecipeResult;
+import gregtech.api.recipe.check.SimpleCheckRecipeResult;
 import gregtech.api.recipe.check.SingleRecipeCheck;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.OverclockCalculator;
@@ -18,6 +22,26 @@ import gregtech.api.util.ParallelHelper;
  * 不按 2^(2n) 构造堆栈，也不扫描整个 RecipeMap；继续使用原版索引和缓存候选查询。
  */
 public class SuperInputProcessingLogic extends ProcessingLogic {
+
+    protected final SuperInputPreparation inputPreparation = new SuperInputPreparation();
+
+    protected BooleanSupplier preparationContext() {
+        return () -> true;
+    }
+
+    protected long prepareInputs(SuperInputRecipePlan plan, long maximum, GTRecipe recipe) {
+        return inputPreparation.prepare(
+            plan,
+            maximum,
+            recipe,
+            getCurrentRecipeMap(),
+            machine instanceof MTEMultiBlockBase ? (MTEMultiBlockBase) machine : null,
+            preparationContext());
+    }
+
+    public boolean isPreparingInputs() {
+        return inputPreparation.isActive();
+    }
 
     /** 一次完整启动最多构造 256 个原版输出堆栈；Chaos 的最多 32 轮共用此预算，仓室 long 容量不变。 */
     public static final int maxOutputStackFragments = 256;
@@ -61,11 +85,13 @@ public class SuperInputProcessingLogic extends ProcessingLogic {
     private boolean hasLongInputs() {
         // 输入分离或颜色分组会替换数组，所以每次以当前数组为准。
         if (inputItems != null) for (ItemStack stack : inputItems) {
+            if (SuperInputBigBuffer.find(stack) != null) return true;
             // 只有本 Mod 压缩视图触发新数量路径。
             if (SuperInputAmountHelper.getItemSnapshot(stack) != null) return true;
         }
         // 普通物品加压缩流体同样需要 long 路径。
         if (inputFluids != null) for (FluidStack stack : inputFluids) {
+            if (SuperInputBigBuffer.find(stack) != null) return true;
             // 不依赖物品输入存在。
             if (stack instanceof SuperInputAmountHelper.FluidView) return true;
         }
@@ -97,7 +123,10 @@ public class SuperInputProcessingLogic extends ProcessingLogic {
             // GT 的 SingleRecipeCheck 在内部直接消费 int 堆栈，long 路径改用下方回调。
             isRecipeLocked = false;
             // 原版继续负责验证、电压、超频、批处理、输出保护和结果状态。
-            return super.process();
+            CheckRecipeResult result = super.process();
+            return !result.wasSuccessful() && inputPreparation.isActive()
+                ? SimpleCheckRecipeResult.ofFailure("superinput_preparing")
+                : result;
         } finally {
             // 不能让一次压缩检查永久改变玩家的锁定开关。
             isRecipeLocked = originalRecipeLocked;
@@ -119,17 +148,26 @@ public class SuperInputProcessingLogic extends ProcessingLogic {
         if (map == null) return Stream.empty();
         // 已有锁只检查锁定配方，避免换成同输入的其他配方。
         if (longLockedRecipe != null) return Stream.of(longLockedRecipe)
-            .filter(recipe -> new SuperInputRecipePlan(recipe, inputItems, inputFluids).getMaxParallel(1) == 1);
+            .filter(
+                recipe -> new SuperInputRecipePlan(recipe, inputItems, inputFluids)
+                    .getPreparationParallel(1, Collections.emptySet()) == 1);
+        GTRecipe preparing = inputPreparation.preferredRecipe(map, inputItems, inputFluids);
+        if (preparing != null) return Stream.of(preparing)
+            .filter(
+                recipe -> new SuperInputRecipePlan(recipe, inputItems, inputFluids)
+                    .getPreparationParallel(1, Collections.emptySet()) == 1);
         // 只跳过原版 int 数量门槛；NBT、特殊槽、配方启用状态仍由原版后端验证。
         return map.findRecipeQuery()
             .caching(recipeCaching)
-            .items(inputItems)
-            .fluids(inputFluids)
+            .items(SuperInputRecipePlan.queryItems(inputItems))
+            .fluids(SuperInputRecipePlan.queryFluids(inputFluids))
             .specialSlot(specialSlotItem)
             .cachedRecipe(lastRecipe)
             .dontCheckStackSizes(true)
             .findAll()
-            .filter(recipe -> new SuperInputRecipePlan(recipe, inputItems, inputFluids).getMaxParallel(1) == 1);
+            .filter(
+                recipe -> new SuperInputRecipePlan(recipe, inputItems, inputFluids)
+                    .getPreparationParallel(1, Collections.emptySet()) == 1);
     }
 
     /** @return 使用原版超频/输出逻辑、但从压缩库存计算和消费数量的并行助手 */
@@ -157,18 +195,24 @@ public class SuperInputProcessingLogic extends ProcessingLogic {
         }
         // 一个候选配方复用同一需求矩阵和工作数组，包括批处理追加并行。
         SuperInputRecipePlan plan = new SuperInputRecipePlan(recipe, inputItems, inputFluids);
+        boolean[] committed = { false };
         // 批处理和一 tick 内追加并行共用输出预算，不能每个回调重新取得完整预算。
         int[] remainingOutputParallels = { getOutputParallelLimit(recipe, remainingOutputFragments) };
         // 禁用 int 消费缓存，但 process 已保留锁定配方选择。
         helper.setRecipeLocked(recipeLockableMachine, false);
         // 最大并行使用精确整数比较，不通过 double 近似 long 库存。
-        helper.setMaxParallelCalculator(
-            (candidate, maxParallel, fluids, items) -> plan
-                .getMaxParallel(Math.min(maxParallel, remainingOutputParallels[0])));
+        helper.setMaxParallelCalculator((candidate, maxParallel, fluids, items) -> {
+            int limit = Math.min(maxParallel, remainingOutputParallels[0]);
+            long parallel = committed[0] || !plan.hasBigInputs() ? plan.getMaxParallel(limit)
+                : prepareInputs(plan, limit, candidate);
+            return (int) Math.max(0, parallel);
+        });
         // 实际消耗直接减少 long 账本，不产生分片数组。
         helper.setInputConsumer((candidate, parallel, fluids, items) -> {
             // 所有真实消耗先经计划验证，不因输出预算直接丢弃原料。
             plan.consume(parallel);
+            committed[0] = true;
+            inputPreparation.cancel();
             // 后续批处理仅可使用剩余预算，总输出碎片数量不会随批次数倍增。
             remainingOutputParallels[0] -= parallel;
         });

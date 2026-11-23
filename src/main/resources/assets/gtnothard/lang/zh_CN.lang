@@ -58,3 +58,9 @@ GT5U.gui.text.recipe_result.chaos_big_output_invalid=产物缓存存档异常，
 gtnothard.chaos.big_output_running=本批无线产物（配方完成后可交付）：
 gtnothard.chaos.big_output_ready=待交付产物（全部交付后才会启动下一批）：
 gtnothard.chaos.big_output_invalid=产物缓存无法读取，机器已暂停；原始缓存数据已保留。
+
+# XVII demand-driven physical input buffer
+GT5U.gui.text.recipe_result.superinput_preparing=正在分批备料；当前供料不足时按真实库存降低实际并行
+gtnothard.superInputMe.big_demand=XVII：按配方用量 × 理论并行备料，实物使用 BigInteger 缓存
+gtnothard.superInputMe.big_stored=XVII 实物原料缓存（已存 / 当前目标）：
+gtnothard.superInputMe.big_invalid=XVII 原料缓存异常，原始数据已保留

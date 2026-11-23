@@ -2060,7 +2060,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 requiredFluid(MoltenList.Molten_Infinity, 144 * 50),
                 requiredFluid(FluidList.Super_Coolant, 1000 * 64),
                 requiredFluid(FluidList.Mutated_Living_Solder, 144 * 64))
-            .itemOutputs(setStackSize(AmunRaList.Ion_Thruster_Base, 1))
+            .itemOutputs(setStackSize(AmunRaList.Ion_Thruster_Jet, 1))
             .eut(RECIPE_UEV)
             .duration(360 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);
@@ -2752,7 +2752,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 .fluidInputs(
                     requiredFluid(MoltenList.Molten_Tungstensteel, 144 * 8),
                     requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 16))
-                .itemOutputs(setStackSize(GTNHLanthanidesList.Focus_Manipulator, 1))
+                .itemOutputs(setStackSize(GoodGeneratorList.Naquadah_Fuel_Refinery_Casing, 1))
                 .eut(RECIPE_ZPM)
                 .duration(25 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
@@ -2855,7 +2855,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
             .itemInputsUnsafe(
                 setStackSize(GoodGeneratorList.Ultimate_Field_Restriction_Coil.copy(), 1),
                 setStackSize(GTItemList.Electric_Pump_UIV.copy(), 2),
-                setStackSize(WireList.Superconductor_UIV_Wire_16x.copy(), 8),
+                setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2),
                 setStackSize(SuperdensePlateList.Superdense_Infinity_Plate.copy(), 1),
                 setStackSize(RotorList.Proto_Halkonite_Steel_Rotor.copy(), 4),
                 getMaterialInput(OrePrefixes.circuit, Materials.UIV, 1),
@@ -3415,7 +3415,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 requiredFluid(MoltenList.Molten_Soldering_Alloy, 144 * 64),
                 requiredFluid(MoltenList.Molten_Gold_GregTech, 144 * 16),
                 requiredFluid(GasList.Argon, 1000))
-            .itemOutputs(setStackSize(GTNHLanthanidesList.Focus_Manipulator, 1))
+            .itemOutputs(setStackSize(GTNHLanthanidesList.Target_Receptacle, 1))
             .eut(RECIPE_LuV)
             .duration(60 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);

@@ -2,6 +2,7 @@ package com.mofoga.gtnothard;
 
 import static loader.MachinesLoader.loaderMachines;
 
+import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Item;
 import net.minecraft.command.CommandHandler;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -118,6 +119,10 @@ public class MyMod {
             LargeAssemblyRecipeConfig.enabledItemRecipes,
             ChaosAssemblyLine_ItemRecipe_Item::addChaosAssemblyLine_ItemRecipe_Item);
         registerAssemblyRecipeGroup(
+            "ItemMachine",
+            LargeAssemblyRecipeConfig.enabledItemRecipes,
+            ChaosAssemblyLine_MachineRecipe_Item::addChaosAssemblyLine_MachineRecipe_Item);
+        registerAssemblyRecipeGroup(
             "NormalCasing",
             LargeAssemblyRecipeConfig.enableNormalRecipes,
             ChaosAssemblyLine_CasingRecipe_Normal::addChaosAssemblyLine_CasingRecipe_Normal);
@@ -132,7 +137,7 @@ public class MyMod {
         registerAssemblyRecipeGroup(
             "NormalMachine",
             LargeAssemblyRecipeConfig.enableNormalRecipes,
-            ChaosAssemblyLine_MachineRecipe_Normal::addChaosAssemblyLine_NormalMachineRecipe);
+            ChaosAssemblyLine_MachineRecipe_Normal::addChaosAssemblyLine_MachineRecipe_Normal);
 
         ChaosReplicatorRecipes.addReplicatorRecipes_Item();
         ChaosReplicatorRecipes.addReplicatorRecipes_Fluid();

@@ -6,9 +6,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -32,10 +35,13 @@ import gregtech.api.metatileentity.implementations.MTEMultiBlockBase;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.recipe.check.SimpleCheckRecipeResult;
+import gregtech.api.util.GTUtility;
 import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.tileentities.machines.MTEHatchInputME;
 import io.netty.buffer.ByteBuf;
 import loader.SuperInputLoader;
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
 
 /**
  * 基于 GT5U 5.09.54.133 原版 ME 输入仓的大数量流体输入仓。
@@ -46,7 +52,7 @@ import loader.SuperInputLoader;
  * 原版控制器收集流体时按 Fluid 去重，因此必须同时接入 SuperInputProcessing。
  *
  * <p>
- * 每种流体单次最多提供 本级 long 容量的 mB，单位始终为 mB，不能将该数值当成桶数。
+ * I～XVI 保持本级 long 快照；XVII 按配方需求分批备料到 BigInteger 实物缓存，单位始终为 mB。
  * 本类不扩大 Forge 的单个 FluidStack.amount，也不改变配方的单个 int 字段。
  */
 @IMetaTileEntity.SkipGenerateDescription
@@ -54,6 +60,84 @@ public class SuperInputHatchME extends MTEHatchInputME {
 
     /** 子类型等级索引，0 为 I 级；不改变 GT 已有 mTier 字段的含义。 */
     private int tierIndex = 0;
+
+    private final SuperInputBigBuffer bigBuffer = new SuperInputBigBuffer(false, new SuperInputBigBuffer.Access() {
+
+        @Override
+        public boolean isConfigured(SuperInputBigBuffer.Entry entry) {
+            if (tierIndex != 16 || getBaseMetaTileEntity() == null || getBaseMetaTileEntity().isDead()) return false;
+            for (Slot slot : slots) if (slot != null && entry.fluid.isFluidEqual(slot.config)) return true;
+            return false;
+        }
+
+        @Override
+        public boolean isConnectedTo(MTEMultiBlockBase host) {
+            return host.mInputHatches.contains(SuperInputHatchME.this);
+        }
+
+        @Override
+        public boolean isAvailable() {
+            return tierIndex == 16 && isAllowedToWork();
+        }
+
+        @Override
+        public byte getColor() {
+            return SuperInputHatchME.this.getColor();
+        }
+
+        @Override
+        public long extract(SuperInputBigBuffer.Entry entry, long requested) {
+            try {
+                IAEFluidStack request = AEFluidStack.create(entry.fluid)
+                    .setStackSize(requested);
+                return SuperInputNetworkExtraction.extractPartial(
+                    getProxy().getEnergy(),
+                    getProxy().getStorage()
+                        .getFluidInventory(),
+                    request,
+                    getSuperRequestSource());
+            } catch (GridAccessException unavailable) {
+                return 0;
+            }
+        }
+
+        @Override
+        public void markDirty() {
+            SuperInputHatchME.this.markDirty();
+        }
+    });
+
+    List<FluidStack> getBigFluidInputs() {
+        return tierIndex == 16 ? virtualFluidInputs : Collections.emptyList();
+    }
+
+    @Override
+    public void onPostTick(IGregTechTileEntity base, long tick) {
+        super.onPostTick(base, tick);
+        if (base.isServerSide() && tierIndex == 16) bigBuffer.tick(
+            base.getWorld()
+                .getTotalWorldTime());
+    }
+
+    @Override
+    public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
+        int z) {
+        super.getWailaNBTData(player, tile, tag, world, x, y, z);
+        if (tierIndex == 16) tag.setString("superInputBigSummary", bigBuffer.getSummary());
+    }
+
+    @Override
+    public void getWailaBody(ItemStack stack, List<String> lines, IWailaDataAccessor accessor,
+        IWailaConfigHandler config) {
+        super.getWailaBody(stack, lines, accessor, config);
+        if (accessor.getNBTData()
+            .hasKey("superInputBigSummary"))
+            Collections.addAll(
+                lines,
+                accessor.getNBTData()
+                    .getString("superInputBigSummary")
+                    .split("\n"));
+    }
 
     /** @return 本仓室的子类型 Meta，范围 0～16 */
     public int getTierIndex() {
@@ -68,6 +152,8 @@ public class SuperInputHatchME extends MTEHatchInputME {
     public void setTierIndex(int tierIndex) {
         // 配方正在使用的库存不能在结算前切换等级。
         if (processingRecipe) throw new IllegalStateException("Cannot change SuperInput tier while processing");
+        if (this.tierIndex != tierIndex && bigBuffer.hasData())
+            throw new IllegalStateException("Cannot change SuperInput tier with physical input cache");
         // 新变量与现有 mTier 分离，保留父类变量及方法名称。
         this.tierIndex = SuperInputTier.checkTierIndex(tierIndex);
     }
@@ -79,6 +165,7 @@ public class SuperInputHatchME extends MTEHatchInputME {
         super.saveNBTData(aNBT);
         // 子类型使用独立键，不占用 GT 的 mID 或 mTier。
         aNBT.setInteger(SuperInputTier.tierTag, tierIndex);
+        bigBuffer.save(aNBT);
     }
 
     /** 读取世界或放置物品的等级；旧版无键的 64 片仓室迁移为 III 级。 */
@@ -91,6 +178,7 @@ public class SuperInputHatchME extends MTEHatchInputME {
         tierIndex = savedTierIndex >= 0 && savedTierIndex < SuperInputTier.tierCount ? savedTierIndex : 0;
         // 权威等级先恢复，再读取全部原版配置；GT 捕获父类异常时等级也已存在。
         super.loadNBTData(aNBT);
+        bigBuffer.load(aNBT);
     }
 
     /** GT 物品放置模式初始化；不从数据棒复制等级。 */
@@ -113,6 +201,7 @@ public class SuperInputHatchME extends MTEHatchInputME {
         super.setItemNBT(aNBT);
         // 扳手、破坏和世界掉落都能通过该键恢复相同等级。
         aNBT.setInteger(SuperInputTier.tierTag, tierIndex);
+        bigBuffer.save(aNBT);
     }
 
     /** 复用原版空闲的自定义数据字节同步客户端等级，不创建逐 tick 扫描。 */
@@ -227,9 +316,10 @@ public class SuperInputHatchME extends MTEHatchInputME {
         Collections.addAll(description, super.getDescription());
         // 上限以 mB 计量。
         description.add(
-            StatCollector.translateToLocalFormatted(
-                "gtnothard.superInputMe.limit",
-                SuperInputTier.getMaxInputAmount(tierIndex)));
+            tierIndex == 16 ? StatCollector.translateToLocal("gtnothard.superInputMe.big_demand")
+                : StatCollector.translateToLocalFormatted(
+                    "gtnothard.superInputMe.limit",
+                    SuperInputTier.getMaxInputAmount(tierIndex)));
         // 提示需使用完整分片收集器。
         description.add(StatCollector.translateToLocal("gtnothard.superInputMe.controller"));
         description.add(StatCollector.translateToLocal("gtnothard.superMe.controllerUsage"));
@@ -259,6 +349,16 @@ public class SuperInputHatchME extends MTEHatchInputME {
         clearExtractedStacks();
         // 关闭、无频道或断电时不提供网络库存。
         if (!cachedActivity) return;
+        if (tierIndex == 16) {
+            bigBuffer.beginConfiguration();
+            Set<GTUtility.FluidId> seen = new HashSet<>();
+            for (Slot slot : slots) if (slot != null
+                && seen.add(GTUtility.FluidId.createNoCopy(slot.config.getFluid(), null, slot.config.tag))) {
+                    SuperInputBigBuffer.Entry entry = bigBuffer.configure(slot.config);
+                    if (entry != null) virtualFluidInputs.add(entry.getFluidView());
+                }
+            return;
+        }
         // 原版按 Fluid 去重，重复过滤槽不能重复暴露相同流体。
         Set<Fluid> configuredFluids = new HashSet<>();
         try {
@@ -365,7 +465,9 @@ public class SuperInputHatchME extends MTEHatchInputME {
         // 可从多个分片依次抽取，跨越单片边界。
         for (FluidStack storedFluid : virtualFluidInputs) {
             // 连续 drain 调用前先同步上次 int 减量，完整剩余量仍留在 long 账本。
-            ((SuperInputAmountHelper.FluidView) storedFluid).snapshot.getRemainingAmount();
+            SuperInputBigBuffer.Entry big = SuperInputBigBuffer.find(storedFluid);
+            if (big != null) big.getAmount();
+            else((SuperInputAmountHelper.FluidView) storedFluid).snapshot.getRemainingAmount();
             // FluidStack.isFluidEqual 保留 Forge 的流体和 NBT 比较规则。
             if (!fluid.isFluidEqual(storedFluid)) continue;
             // 同类型分片存在，零数量请求也可以返回合法的零数量流体。
@@ -417,6 +519,16 @@ public class SuperInputHatchME extends MTEHatchInputME {
     public CheckRecipeResult endRecipeProcessing(MTEMultiBlockBase controller) {
         // 第二次结束没有待结算快照，必须直接成功且不重复扣料。
         if (!processingRecipe) return CheckRecipeResultRegistry.SUCCESSFUL;
+        if (tierIndex == 16) {
+            try {
+                bigBuffer.synchronizeViews();
+                return CheckRecipeResultRegistry.SUCCESSFUL;
+            } finally {
+                processingRecipe = false;
+                virtualFluidInputs.clear();
+                recipeFluidSnapshots.clear();
+            }
+        }
         try {
             // 先计算并验证所有流体差额，再开始任何真实提取。
             long[] consumedAmounts = new long[recipeFluidSnapshots.size()];

@@ -3,6 +3,8 @@ package hatch;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Set;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -18,7 +20,7 @@ import machines.ChaosParallel;
  * <p>
  * 按 GT 合并后的物品需求匹配矿辞、NBT 和候选物品，按 FluidStack.isFluidEqual 匹配流体/NBT。
  * 最大并行用精确整数二分，int 路径最多 31 次、long 路径最多 63 次试算；矩阵和工作数组复用，不按理论片数分配对象。
- * 极少数需求乘法超过 long 时才使用 BigInteger，避免边界溢出或 double 舍入造成多算一份。
+ * XVII 使用 BigInteger 分配；旧快照只在需求乘法超过 long 时使用 BigInteger，避免溢出和舍入。
  * 多种互相重叠的替代输入按声明顺序贪心预留，与 GT 类似，可能保守拒绝但不会重复花费同一库存。
  */
 public final class SuperInputRecipePlan {
@@ -43,6 +45,7 @@ public final class SuperInputRecipePlan {
     private final long[] remainingItems;
     /** 可复用流体试算数组。 */
     private final long[] remainingFluids;
+    private final SuperInputBigRecipePlan bigPlan;
 
     /** 为一份候选配方创建匹配矩阵，输入对象在配方检查周期内保持有效。 */
     public SuperInputRecipePlan(GTRecipe recipe, ItemStack[] itemInputs, FluidStack[] fluidInputs) {
@@ -130,6 +133,47 @@ public final class SuperInputRecipePlan {
                     chance);
             }
         }
+        bigPlan = SuperInputBigRecipePlan
+            .create(this.itemInputs, this.fluidInputs, itemRequirements, fluidRequirements);
+    }
+
+    public boolean hasBigInputs() {
+        return bigPlan != null;
+    }
+
+    /** GT 的 dontCheckStackSizes 仍要求正数量。副本仅用于类型索引，绝不用于取料或扣料。 */
+    public static ItemStack[] queryItems(ItemStack[] inputs) {
+        if (inputs == null) return null;
+        ItemStack[] query = inputs;
+        for (int i = 0; i < inputs.length; i++) if (SuperInputBigBuffer.find(inputs[i]) != null) {
+            if (query == inputs) query = inputs.clone();
+            query[i] = inputs[i].copy();
+            query[i].stackSize = Integer.MAX_VALUE;
+        }
+        return query;
+    }
+
+    public static FluidStack[] queryFluids(FluidStack[] inputs) {
+        if (inputs == null) return null;
+        FluidStack[] query = inputs;
+        for (int i = 0; i < inputs.length; i++) if (SuperInputBigBuffer.find(inputs[i]) != null) {
+            if (query == inputs) query = inputs.clone();
+            query[i] = inputs[i].copy();
+            query[i].amount = Integer.MAX_VALUE;
+        }
+        return query;
+    }
+
+    public long getPreparationParallel(long maximum, Set<SuperInputBigBuffer.Entry> limited) {
+        return bigPlan == null ? getMaxParallel(maximum) : bigPlan.maxParallel(maximum, limited);
+    }
+
+    List<SuperInputPreparation.Need> getPreparationNeeds(long parallel, Set<SuperInputBigBuffer.Entry> limited) {
+        return bigPlan.needs(parallel, limited);
+    }
+
+    List<SuperInputBigBuffer.Entry> getBigEntries() {
+        return bigPlan.entries();
     }
 
     /** 同一个真实物品对象只能申报一次；不同对象的相同物品仍可独立累计。 */
@@ -169,6 +213,7 @@ public final class SuperInputRecipePlan {
 
     /** Chaos 无线专用的 long 上界，沿用同一匹配矩阵与库存分配器。 */
     public long getMaxParallel(long maxParallel) {
+        if (bigPlan != null) return bigPlan.maxParallel(maxParallel, null);
         // 零或负上限无需试算。
         if (maxParallel <= 0) return 0;
         // 网络快照可能已被同轮批处理消耗，需要重新读取当前值。
@@ -201,6 +246,10 @@ public final class SuperInputRecipePlan {
 
     /** 精确提交 long 并行，普通库存仍只扣除其实际存在的 int 数量。 */
     public void consume(long parallel) {
+        if (bigPlan != null) {
+            bigPlan.consume(parallel);
+            return;
+        }
         // GT 的批处理可能传入 0，保持幂等。
         if (parallel <= 0) return;
         // 获取当前长库存，不能复用上一轮二分的过时数值。
@@ -379,14 +428,14 @@ public final class SuperInputRecipePlan {
     }
 
     /** 一条不可变需求及其类型匹配行。 */
-    private static final class Requirement {
+    static final class Requirement {
 
         /** 每份原始需求的精确数量。 */
-        private final long amount;
+        final long amount;
         /** 哪些实际来源能满足此需求。 */
-        private final boolean[] matches;
+        final boolean[] matches;
         /** 合并后的消费概率，万分比。 */
-        private final int chance;
+        final int chance;
 
         /** 保存完整需求，不复制配方或输入对象。 */
         private Requirement(long amount, boolean[] matches, int chance) {

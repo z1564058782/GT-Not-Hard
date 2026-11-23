@@ -6,9 +6,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.energy.IEnergyGrid;
@@ -30,6 +33,8 @@ import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.tileentities.machines.MTEHatchInputBusME;
 import io.netty.buffer.ByteBuf;
 import loader.SuperInputLoader;
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
 
 /**
  * 基于 GT5U 5.09.54.133 原版 ME 输入总线的独立大数量版本。
@@ -41,13 +46,92 @@ import loader.SuperInputLoader;
  *
  * <p>
  * 合并输入模式必须配合 SuperInputProcessing，避免原版控制器按物品类型去重时丢掉分片。
- * 每种物品单次最多提供 SuperInputTier.getMaxInputAmount(tierIndex)，AE 多余库存保留到后续检查。
+ * I～XVI 每种物品保持本级 long 快照上限；XVII 按配方需求分批提取到持久 BigInteger 实物缓存。
  */
 @IMetaTileEntity.SkipGenerateDescription
 public class SuperInputBusME extends MTEHatchInputBusME {
 
     /** 子类型等级索引，0 为 I 级；不改变 GT 已有 mTier 字段的含义。 */
     private int tierIndex = 0;
+
+    private final SuperInputBigBuffer bigBuffer = new SuperInputBigBuffer(true, new SuperInputBigBuffer.Access() {
+
+        @Override
+        public boolean isConfigured(SuperInputBigBuffer.Entry entry) {
+            if (tierIndex != 16 || getBaseMetaTileEntity() == null || getBaseMetaTileEntity().isDead()) return false;
+            for (Slot slot : slots)
+                if (slot != null && entry.identity.equals(GTUtility.ItemId.createNoCopy(slot.config))) return true;
+            return false;
+        }
+
+        @Override
+        public boolean isConnectedTo(MTEMultiBlockBase host) {
+            return host.mInputBusses.contains(SuperInputBusME.this);
+        }
+
+        @Override
+        public boolean isAvailable() {
+            return tierIndex == 16 && isAllowedToWork();
+        }
+
+        @Override
+        public byte getColor() {
+            return SuperInputBusME.this.getColor();
+        }
+
+        @Override
+        public long extract(SuperInputBigBuffer.Entry entry, long requested) {
+            try {
+                IAEItemStack request = AEItemStack.create(entry.item)
+                    .setStackSize(requested);
+                return SuperInputNetworkExtraction.extractPartial(
+                    getProxy().getEnergy(),
+                    getProxy().getStorage()
+                        .getItemInventory(),
+                    request,
+                    getRequestSource());
+            } catch (GridAccessException unavailable) {
+                return 0;
+            }
+        }
+
+        @Override
+        public void markDirty() {
+            SuperInputBusME.this.markDirty();
+        }
+    });
+
+    List<ItemStack> getBigItemInputs() {
+        return tierIndex == 16 ? virtualItemInputs : Collections.emptyList();
+    }
+
+    @Override
+    public void onPostTick(IGregTechTileEntity base, long tick) {
+        super.onPostTick(base, tick);
+        if (base.isServerSide() && tierIndex == 16) bigBuffer.tick(
+            base.getWorld()
+                .getTotalWorldTime());
+    }
+
+    @Override
+    public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
+        int z) {
+        super.getWailaNBTData(player, tile, tag, world, x, y, z);
+        if (tierIndex == 16) tag.setString("superInputBigSummary", bigBuffer.getSummary());
+    }
+
+    @Override
+    public void getWailaBody(ItemStack stack, List<String> lines, IWailaDataAccessor accessor,
+        IWailaConfigHandler config) {
+        super.getWailaBody(stack, lines, accessor, config);
+        if (accessor.getNBTData()
+            .hasKey("superInputBigSummary"))
+            Collections.addAll(
+                lines,
+                accessor.getNBTData()
+                    .getString("superInputBigSummary")
+                    .split("\n"));
+    }
 
     /** @return 本仓室的子类型 Meta，范围 0～16 */
     public int getTierIndex() {
@@ -62,6 +146,8 @@ public class SuperInputBusME extends MTEHatchInputBusME {
     public void setTierIndex(int tierIndex) {
         // 配方正在使用的库存不能在结算前切换等级。
         if (processingRecipe) throw new IllegalStateException("Cannot change SuperInput tier while processing");
+        if (this.tierIndex != tierIndex && bigBuffer.hasData())
+            throw new IllegalStateException("Cannot change SuperInput tier with physical input cache");
         // 新变量与现有 mTier 分离，保留父类变量及方法名称。
         this.tierIndex = SuperInputTier.checkTierIndex(tierIndex);
     }
@@ -73,6 +159,7 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         super.saveNBTData(aNBT);
         // 子类型使用独立键，不占用 GT 的 mID 或 mTier。
         aNBT.setInteger(SuperInputTier.tierTag, tierIndex);
+        bigBuffer.save(aNBT);
     }
 
     /** 读取世界或放置物品的等级；旧版无键的 64 片仓室迁移为 III 级。 */
@@ -85,6 +172,7 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         tierIndex = savedTierIndex >= 0 && savedTierIndex < SuperInputTier.tierCount ? savedTierIndex : 0;
         // 权威等级先恢复，再读取全部原版配置；GT 捕获父类异常时等级也已存在。
         super.loadNBTData(aNBT);
+        bigBuffer.load(aNBT);
     }
 
     /** GT 物品放置模式初始化；不从数据棒复制等级。 */
@@ -107,6 +195,7 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         super.setItemNBT(aNBT);
         // 扳手、破坏和世界掉落都能通过该键恢复相同等级。
         aNBT.setInteger(SuperInputTier.tierTag, tierIndex);
+        bigBuffer.save(aNBT);
     }
 
     /** 复用原版空闲的自定义数据字节同步客户端等级，不创建逐 tick 扫描。 */
@@ -221,9 +310,10 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         Collections.addAll(description, super.getDescription());
         // 显示本轮输入视图的准确上限。
         description.add(
-            StatCollector.translateToLocalFormatted(
-                "gtnothard.superInputMe.limit",
-                SuperInputTier.getMaxInputAmount(tierIndex)));
+            tierIndex == 16 ? StatCollector.translateToLocal("gtnothard.superInputMe.big_demand")
+                : StatCollector.translateToLocalFormatted(
+                    "gtnothard.superInputMe.limit",
+                    SuperInputTier.getMaxInputAmount(tierIndex)));
         // 提示合并输入模式需要控制器适配。
         description.add(StatCollector.translateToLocal("gtnothard.superInputMe.controller"));
         description.add(StatCollector.translateToLocal("gtnothard.superMe.controllerUsage"));
@@ -232,7 +322,7 @@ public class SuperInputBusME extends MTEHatchInputBusME {
     }
 
     /**
-     * 开始一次检查，只模拟提取；真正库存留到 endRecipeProcessing 扣除。
+     * I～XVI 先模拟、结束时结算；XVII 暴露实物缓存及过滤身份，由控制器有界备料。
      * 重复开始不会重建已经被配方减少过的分片。
      */
     @Override
@@ -253,6 +343,15 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         clearExtractedStacks();
         // 禁用、断电或缺少频道时不向控制器暴露物品。
         if (!cachedActivity) return;
+        if (tierIndex == 16) {
+            bigBuffer.beginConfiguration();
+            Set<GTUtility.ItemId> seen = new HashSet<>();
+            for (Slot slot : slots) if (slot != null && seen.add(GTUtility.ItemId.createNoCopy(slot.config))) {
+                SuperInputBigBuffer.Entry entry = bigBuffer.configure(slot.config);
+                if (entry != null) virtualItemInputs.add(entry.getItemView());
+            }
+            return;
+        }
         // 同一种物品和 NBT 的多个过滤槽不能重复申报库存。
         Set<GTUtility.ItemId> configuredItems = new HashSet<>();
         try {
@@ -326,7 +425,10 @@ public class SuperInputBusME extends MTEHatchInputBusME {
         // 虚拟区只在本轮允许工作时可读取。
         if (!cachedActivity) return null;
         // 接收旧 int 调用方上一次减量并刷新视图，使连续旧接口调用可以跨片。
-        SuperInputAmountHelper.getItemSnapshot(virtualItemInputs.get(slotIndex))
+        ItemStack virtual = virtualItemInputs.get(slotIndex);
+        SuperInputBigBuffer.Entry big = SuperInputBigBuffer.find(virtual);
+        if (big != null) big.getAmount();
+        else SuperInputAmountHelper.getItemSnapshot(virtual)
             .getRemainingAmount();
         // 返回同一个可扣料对象，不构造理论分片数组。
         return virtualItemInputs.get(slotIndex);
@@ -377,6 +479,16 @@ public class SuperInputBusME extends MTEHatchInputBusME {
     public CheckRecipeResult endRecipeProcessing(MTEMultiBlockBase controller) {
         // GT-Not-Hard 的部分路径会重复调用结束，第二次必须无副作用。
         if (!processingRecipe) return CheckRecipeResultRegistry.SUCCESSFUL;
+        if (tierIndex == 16) {
+            try {
+                bigBuffer.synchronizeViews();
+                return CheckRecipeResultRegistry.SUCCESSFUL;
+            } finally {
+                processingRecipe = false;
+                virtualItemInputs.clear();
+                recipeItemSnapshots.clear();
+            }
+        }
         try {
             // 预先取得所有差额；尚未开始扣料时先发现任何非法分片。
             long[] consumedAmounts = new long[recipeItemSnapshots.size()];

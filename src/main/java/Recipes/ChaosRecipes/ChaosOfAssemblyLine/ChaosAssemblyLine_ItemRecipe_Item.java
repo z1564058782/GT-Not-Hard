@@ -78,7 +78,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                 setStackSize(IngotList.Trinium_Ingot.copy(), 4),
                 setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 1),
                 setStackSize(IngotList.Vibrant_Alloy_Ingot.copy(), 4))
-            .fluidInputs(requiredFluid(FluidList.Prismatic_Naquadah_Composite_Slurry, 1000 * 2))
             .itemOutputs(setStackSize(GoodGeneratorList.Advanced_Radiation_Proof_Plate, 1))
             .eut(RECIPE_ZPM)
             .duration(50 * SECONDS)
@@ -104,9 +103,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 11 + 16),
                 setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 14 + 16))
-            .fluidInputs(
-                requiredFluid(FluidList.Lubricant, 1000 * (64 * 2 + 32)),
-                requiredFluid(FluidList.UU_Matter, 1000 * 10))
             .itemOutputs(setStackSize(GTItemList.Carbon_Nanites, 1))
             .eut(RECIPE_UV)
             .duration(50 * SECONDS)
@@ -207,7 +203,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 16),
 
                     setStackSize(IngotList.Zeron_100_Ingot.copy(), 64 + 42))
-                .fluidInputs(requiredFluid(GasList.Radon, 1000 + 250))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_LuV_Empty, 1))
                 .eut(RECIPE_LuV)
                 .duration(180 * SECONDS)
@@ -240,7 +235,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 16),
 
                     setStackSize(IngotList.Zeron_100_Ingot.copy(), 64 + 42))
-                .fluidInputs(requiredFluid(GasList.Radon, 1000 + 250))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_LuV, 1))
                 .eut(RECIPE_LuV)
                 .duration(360 * SECONDS)
@@ -344,7 +338,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 24),
 
                     setStackSize(IngotList.Zeron_100_Ingot.copy(), 64 + 4))
-                .fluidInputs(requiredFluid(FluidList.Lubricant, 1000), requiredFluid(GasList.Radon, 1000 * 8 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_ZPM_Empty, 1))
                 .eut(RECIPE_ZPM)
                 .duration(180 * SECONDS)
@@ -382,7 +375,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 24),
 
                     setStackSize(IngotList.Zeron_100_Ingot.copy(), 64 + 4))
-                .fluidInputs(requiredFluid(FluidList.Lubricant, 1000), requiredFluid(GasList.Radon, 1000 * 8 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_ZPM, 1))
                 .eut(RECIPE_ZPM)
                 .duration(360 * SECONDS)
@@ -480,9 +472,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 5),
 
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 3))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 3),
-                    requiredFluid(GasList.Radon, 1000 * 12 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_UV_Empty, 1))
                 .eut(RECIPE_UV)
                 .duration(180 * SECONDS)
@@ -520,9 +509,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 5),
 
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 3))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 3),
-                    requiredFluid(GasList.Radon, 1000 * 12 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_UV, 1))
                 .eut(RECIPE_UV)
                 .duration(360 * SECONDS)
@@ -624,9 +610,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Titansteel_Ingot.copy(), 64 * 2 + 2),
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 28))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 40),
-                    requiredFluid(GasList.Radon, 1000 * 22 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_UHV_Empty, 1))
                 .eut(RECIPE_UHV)
                 .duration(180 * SECONDS)
@@ -663,9 +646,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Titansteel_Ingot.copy(), 64 * 2 + 2),
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 28))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 40),
-                    requiredFluid(GasList.Radon, 1000 * 22 + 500))
                 .itemOutputs(setStackSize(GTPPList.Charge_Pack_UHV, 1))
                 .eut(RECIPE_UHV)
                 .duration(360 * SECONDS)
@@ -688,13 +668,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(GTItemList.Reinforced_Glass_Tube.copy(), 16),
 
                     setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 8),
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 4),
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 8),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16))
+                    setStackSize(IngotList.HSSS_Ingot.copy(), 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 2),
-                    requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 500),
-                    requiredFluid(FluidList.UU_Matter, 500))
+                    requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 500))
                 .itemOutputs(setStackSize(CircuitList.Bio_Processing_Unit, 1))
                 .eut(RECIPE_UHV)
                 .duration(30 * SECONDS)
@@ -715,13 +691,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(GTItemList.Reinforced_Glass_Tube.copy(), 16),
 
                     setStackSize(IngotList.Enriched_Naquadah_Ingot.copy(), 2),
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 4),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.Growth_Catalyst_Medium, 250),
-                    requiredFluid(FluidList.UU_Matter, 250),
-                    requiredFluid(FluidList.IC2_Coolant, 1000))
+                    requiredFluid(FluidList.Growth_Catalyst_Medium, 250))
                 .itemOutputs(setStackSize(CircuitList.Neuro_Processing_Unit, 1))
                 .eut(RECIPE_ZPM)
                 .duration(30 * SECONDS)
@@ -758,11 +730,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.Wetware_Supercomputer.copy(), 2),
 
                             setStackSize(IngotList.Indalloy_140_Ingot.copy(), 20),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                             setStackSize(IngotList.Tritanium_Ingot.copy(), 4))
-                        .fluidInputs(
-                            requiredFluid(FluidList.IC2_Coolant, 1000 * 10),
-                            requiredFluid(GasList.Radon, 1000 * 2 + 500))
                         .itemOutputs(setStackSize(CircuitList.Wetware_Mainframe, 1))
                         .eut(RECIPE_UV)
                         .duration(100 * SECONDS)
@@ -787,11 +755,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.Wetware_Supercomputer.copy(), 2),
 
                             setStackSize(IngotList.Indalloy_140_Ingot.copy(), 20),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                             setStackSize(IngotList.Tritanium_Ingot.copy(), 4))
-                        .fluidInputs(
-                            requiredFluid(FluidList.IC2_Coolant, 1000 * 10),
-                            requiredFluid(GasList.Radon, 1000 * 2 + 500))
                         .itemOutputs(setStackSize(CircuitList.Wetware_Mainframe, 1))
                         .eut(RECIPE_UV)
                         .duration(100 * SECONDS)
@@ -832,12 +796,10 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.Random_Access_Memory_Chip.copy(), 64),
                             setStackSize(CircuitList.Ultra_Bio_Mutated_Circuit_Board.copy(), 2),
 
-                            setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16))
+                            setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4))
                         .fluidInputs(
                             requiredFluid(FluidList.Mutated_Living_Solder, 144 * 10),
-                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 10),
-                            requiredFluid(FluidList.Super_Coolant, 1000 * 10))
+                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 10))
                         .itemOutputs(setStackSize(CircuitList.Bioware_Supercomputer, 1))
                         .eut(RECIPE_UV)
                         .duration(200 * SECONDS)
@@ -870,13 +832,10 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.Bioware_Supercomputer.copy(), 2),
                             setStackSize(CircuitList.Random_Access_Memory_Chip.copy(), 64),
 
-                            setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 16),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                             setStackSize(IngotList.Tritanium_Ingot.copy(), 8))
                         .fluidInputs(
                             requiredFluid(FluidList.Mutated_Living_Solder, 144 * 20),
-                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 20),
-                            requiredFluid(FluidList.Super_Coolant, 1000 * 20))
+                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 20))
                         .itemOutputs(setStackSize(CircuitList.Bioware_Mainframe, 1))
                         .eut(RECIPE_UHV)
                         .duration(300 * SECONDS)
@@ -900,13 +859,10 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.Optical_SMD_Transistor.copy(), 6),
                             setStackSize(CircuitList.Random_Access_Memory_Chip.copy(), 64),
 
-                            setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 16),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                             setStackSize(IngotList.Tritanium_Ingot.copy(), 8))
                         .fluidInputs(
                             requiredFluid(FluidList.Mutated_Living_Solder, 144 * 20),
-                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 20),
-                            requiredFluid(FluidList.Super_Coolant, 1000 * 20))
+                            requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 144 * 20))
                         .itemOutputs(setStackSize(CircuitList.Bioware_Mainframe, 1))
                         .eut(RECIPE_UHV)
                         .duration(300 * SECONDS)
@@ -930,11 +886,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(CircuitList.Optical_SMD_Resistor.copy(), 20),
                         setStackSize(CircuitList.Random_Access_Memory_Chip.copy(), 64),
 
-                        setStackSize(IngotList.Lumiium_Ingot.copy(), 3),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16))
+                        setStackSize(IngotList.Lumiium_Ingot.copy(), 3))
                     .fluidInputs(
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 10),
-                        requiredFluid(FluidList.Super_Coolant, 1000 * 10),
                         requiredFluid(GasList.Oganesson, 500),
                         requiredFluid(PlasmaList.Radon_Plasma, 144 * 10))
                     .itemOutputs(setStackSize(CircuitList.Optical_Assembly, 1))
@@ -960,12 +914,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(CircuitList.Optical_SMD_Resistor.copy(), 24),
                         setStackSize(CircuitList.Optical_SMD_Transistor.copy(), 24),
 
-                        setStackSize(IngotList.Lumiium_Ingot.copy(), 4),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 16),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16))
+                        setStackSize(IngotList.Lumiium_Ingot.copy(), 4))
                     .fluidInputs(
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 20),
-                        requiredFluid(FluidList.Super_Coolant, 1000 * 20),
                         requiredFluid(GasList.Oganesson, 1000),
                         requiredFluid(PlasmaList.Radon_Plasma, 144 * 20))
                     .itemOutputs(setStackSize(CircuitList.Optical_Supercomputer, 1))
@@ -998,12 +949,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             setStackSize(CircuitList.ASoC_Chip.copy(), 64),
                             setStackSize(CircuitList.Optical_Supercomputer.copy(), 4),
 
-                            setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 32),
-                            setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 32),
                             setStackSize(IngotList.Tritanium_Ingot.copy(), 16))
                         .fluidInputs(
                             requiredFluid(FluidList.Mutated_Living_Solder, 144 * 40),
-                            requiredFluid(FluidList.Super_Coolant, 1000 * 40),
                             requiredFluid(GasList.Oganesson, 1000 * 2),
                             requiredFluid(PlasmaList.Radon_Plasma, 144 * 40))
                         .itemOutputs(setStackSize(CircuitList.Optical_Mainframe, 1))
@@ -1032,13 +980,10 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Draconium_Ingot.copy(), 32),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 28),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 16),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 16),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * 20),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Nano_Circuit, 1))
                     .eut(RECIPE_UIV)
@@ -1064,11 +1009,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Lanthanum_Ingot.copy(), 8),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 2),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 8),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 4),
                         setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 4))
                     .fluidInputs(
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 8))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Pico_Circuit, 1))
                     .eut(RECIPE_UMV)
                     .duration(500 * SECONDS)
@@ -1096,8 +1039,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 4))
                     .fluidInputs(
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 24))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Quantum_Circuit, 1))
                     .eut(RECIPE_UMV)
                     .duration(1000 * SECONDS)
@@ -1144,10 +1086,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_3.copy(), 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.CN3H7O3_Rocket_Fuel, 1000 * 4),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 5),
-                    requiredFluid(GasList.Radon, 1000 * 27))
+                    requiredFluid(FluidList.CN3H7O3_Rocket_Fuel, 1000 * 4))
                 .itemOutputs(setStackSize(GTItemList.Drone_Level_2.copy(), 4))
                 .eut(RECIPE_UV)
                 .duration(60 * SECONDS)
@@ -1187,10 +1126,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 32))
                 .fluidInputs(
-                    requiredFluid(FluidList.Ethyl_Cyanoacrylate_Super_Glue, 1000 * 2),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 64 * 2),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 11 + 24)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 9 + 16)))
+                    requiredFluid(FluidList.Ethyl_Cyanoacrylate_Super_Glue, 1000 * 2))
                 .itemOutputs(setStackSize(GTItemList.Drone_Level_3, 1))
                 .eut(RECIPE_UHV)
                 .duration(60 * SECONDS)
@@ -1236,10 +1172,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 48),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 32))
                 .fluidInputs(
-                    requiredFluid(FluidList.Ethyl_Cyanoacrylate_Super_Glue, 1000 * 66),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 64 * 2),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 13 + 24)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 14 + 36)))
+                    requiredFluid(FluidList.Ethyl_Cyanoacrylate_Super_Glue, 1000 * (64 + 2)))
                 .itemOutputs(setStackSize(GTItemList.Drone_Remote_Interface, 1))
                 .eut(RECIPE_UHV)
                 .duration(60 * SECONDS)
@@ -1279,10 +1212,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
                 .fluidInputs(
                     requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Crude_Catalyst, 1000 * 8),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 32),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 4 + 48)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 24)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 13 + 18)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 24)))
                 .itemOutputs(setStackSize(GTItemList.Drone_Level_4, 1))
                 .eut(RECIPE_UEV)
                 .duration(60 * SECONDS)
@@ -1298,42 +1228,57 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(GTNHIntergalacticList.Corona_Resistant_Drone_Case.copy(), 0),
 
                     getMaterialInput(OrePrefixes.circuit, Materials.LuV, 20),
+                    getMaterialInput(OrePrefixes.circuit, Materials.EV, 32),
+                    getMaterialInput(OrePrefixes.circuit, Materials.HV, 64),
 
                     setStackSize(CircuitList.Advanced_SMD_Capacitor.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Diode.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Resistor.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Transistor.copy(), 32),
                     setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 4),
-
                     setStackSize(CircuitList.High_Power_IC_Chip.copy(), 64 * 4),
                     setStackSize(CircuitList.Multilayer_Fiber_Reinforced_Circuit_Board.copy(), 4),
+                    setStackSize(CircuitList.Power_IC_Chip.copy(), 8),
+                    setStackSize(CircuitList.SMD_Inductor.copy(), 32),
 
+                    setStackSize(GemList.Diamond.copy(), 24),
+                    setStackSize(GemList.Lapis_Lazuli.copy(), 64),
                     setStackSize(GemList.Nether_Star.copy(), 16),
 
-                    setStackSize(GTItemList.Gravitation_Engine.copy(), 4),
-
+                    setStackSize(IngotList.Aluminium_Ingot.copy(), 64 * 4 + 32),
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 8),
+                    setStackSize(IngotList.Bronze_Ingot.copy(), 64 * 2),
+                    setStackSize(IngotList.Callisto_Ice_Ingot.copy(), 8),
+                    setStackSize(IngotList.Copper_Ingot.copy(), 64 * 21),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
                     setStackSize(IngotList.Draconium_Ingot.copy(), 18),
+                    setStackSize(IngotList.Gold_Ingot.copy(), 40),
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 20),
                     setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64),
-
                     setStackSize(IngotList.Infinity_Ingot.copy(), 34),
+                    setStackSize(IngotList.Iron_Ingot.copy(), 64 * 2 + 16),
+                    setStackSize(IngotList.Lead_Ingot.copy(), 64 * 2 + 16),
+                    setStackSize(IngotList.Magnetic_Steel_Ingot.copy(), 24),
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 32),
                     setStackSize(IngotList.Platinum_Ingot.copy(), 32),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 36),
-
+                    setStackSize(IngotList.Silver_Ingot.copy(), 64 * 2 + 32),
+                    setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 12),
+                    setStackSize(IngotList.Tin_Ingot.copy(), 64 * 2 + 56),
                     setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 8),
+                    setStackSize(IngotList.Tungsten_Ingot.copy(), 12),
+                    setStackSize(IngotList.Tungstensteel_Ingot.copy(), 32),
+                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 4),
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 1),
 
                     setStackSize(OpenComputersList.Drone_Case_Tier3.copy(), 4),
-                    setStackSize(OpenComputersList.Navigation_Upgrade.copy(), 64))
+                    setStackSize(OpenComputersList.Navigation_Upgrade.copy(), 64),
+
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 + 32))
                 .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 4),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 41),
-                    requiredFluid(GasList.Radon, 1000 * 24),
                     requiredFluid(PlasmaList.Xenon_Plasma, 1000))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Corona_Resistant_Drone_Case, 1))
                 .eut(RECIPE_UHV)
@@ -1370,9 +1315,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 4))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000),
-                    requiredFluid(FluidList.Lubricant, 1000 * 4),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 41),
-                    requiredFluid(GasList.Radon, 1000 * 24))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 41))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Magnetically_Shielded_Femtocontroller, 1))
                 .eut(RECIPE_UHV)
                 .duration(5 * SECONDS)
@@ -1387,59 +1330,70 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
                     getMaterialInput(OrePrefixes.circuit, Materials.UHV, 2),
                     getMaterialInput(OrePrefixes.circuit, Materials.LuV, 56),
+                    getMaterialInput(OrePrefixes.circuit, Materials.EV, 32),
+                    getMaterialInput(OrePrefixes.circuit, Materials.HV, 64),
 
                     setStackSize(CircuitList.Advanced_SMD_Capacitor.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Diode.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Resistor.copy(), 32),
                     setStackSize(CircuitList.Advanced_SMD_Transistor.copy(), 32),
                     setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 4),
-
                     setStackSize(CircuitList.Femto_Power_IC_Chip.copy(), 4),
                     setStackSize(CircuitList.High_Power_IC_Chip.copy(), 64 * 4),
                     setStackSize(CircuitList.Multilayer_Fiber_Reinforced_Circuit_Board.copy(), 4),
                     setStackSize(CircuitList.Optically_Perfected_CPU.copy(), 1),
+                    setStackSize(CircuitList.Power_IC_Chip.copy(), 8),
+                    setStackSize(CircuitList.SMD_Inductor.copy(), 32),
 
                     setStackSize(DustList.Enriched_Naquadah_Dust.copy(), 64 * 6),
                     setStackSize(DustList.Tiberium_Dust.copy(), 64 * 8),
 
                     setStackSize(FoilList.Naquarite_Universal_Insulator_Foil.copy(), 4),
 
+                    setStackSize(GemList.Diamond.copy(), 24),
+                    setStackSize(GemList.Lapis_Lazuli.copy(), 64),
                     setStackSize(GemList.Nether_Star.copy(), 40),
 
                     setStackSize(GTItemList.Energised_Tesseract.copy(), 1),
-                    setStackSize(GTItemList.Gravitation_Engine.copy(), 4),
 
                     setStackSize(GTNHIntergalacticList.Hyperfine_TrNq_Radioisomer_Pellet.copy(), 1),
                     setStackSize(GTNHIntergalacticList.Ultra_Durable_Solar_Sail.copy(), 4),
 
-                    setStackSize(IngotList.Aluminium_Ingot.copy(), 32),
+                    setStackSize(IngotList.Aluminium_Ingot.copy(), 64 * 5),
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 16),
+                    setStackSize(IngotList.Bronze_Ingot.copy(), 64 * 2),
+                    setStackSize(IngotList.Callisto_Ice_Ingot.copy(), 8),
+                    setStackSize(IngotList.Copper_Ingot.copy(), 64 * 21),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 2),
                     setStackSize(IngotList.Draconium_Ingot.copy(), 36),
                     setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 24),
-
+                    setStackSize(IngotList.Gold_Ingot.copy(), 40),
                     setStackSize(IngotList.HSSG_Ingot.copy(), 32),
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 4),
                     setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64 * 2),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 64 + 4),
                     setStackSize(IngotList.Iridium_Ingot.copy(), 64 * 13 + 32),
-
-                    setStackSize(IngotList.Lead_Ingot.copy(), 64 * 5),
+                    setStackSize(IngotList.Iron_Ingot.copy(), 64 * 2 + 16),
+                    setStackSize(IngotList.Lead_Ingot.copy(), 64 * 7 + 16),
+                    setStackSize(IngotList.Magnetic_Steel_Ingot.copy(), 24),
                     setStackSize(IngotList.Maraging_Steel_350_Ingot.copy(), 16),
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 3),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64),
                     setStackSize(IngotList.Niobium_Carbide_Ingot.copy(), 16),
-
                     setStackSize(IngotList.Nitinol_60_Ingot.copy(), 8),
                     setStackSize(IngotList.Osmiridium_Ingot.copy(), 24),
                     setStackSize(IngotList.Platinum_Ingot.copy(), 64 * 2 + 40),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 + 11),
+                    setStackSize(IngotList.Silver_Ingot.copy(), 64 * 2 + 32),
+                    setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 12),
                     setStackSize(IngotList.Steel_Ingot.copy(), 32),
-
+                    setStackSize(IngotList.Tin_Ingot.copy(), 64 * 2 + 56),
                     setStackSize(IngotList.Titanium_Ingot.copy(), 64 + 8),
                     setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 8),
                     setStackSize(IngotList.Trinium_Ingot.copy(), 24),
-                    setStackSize(IngotList.Tungstensteel_Ingot.copy(), 64 * 30),
+                    setStackSize(IngotList.Tungsten_Ingot.copy(), 12),
+                    setStackSize(IngotList.Tungstensteel_Ingot.copy(), 64 * 30 + 32),
+                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 4),
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 1),
 
@@ -1447,16 +1401,13 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(OpenComputersList.Microcontroller_Case_Tier3.copy(), 4),
                     setStackSize(OpenComputersList.Navigation_Upgrade.copy(), 64),
 
-                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 4))
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 + 32),
+                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 4)
+                )
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000),
                     requiredFluid(FluidList.Gelid_Cryotheum, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 8),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 3 + 18)),
-                    requiredFluid(FluidList.Prismatic_Naquadah_Composite_Slurry, 1000 * 12),
-
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 16),
-                    requiredFluid(GasList.Radon, 1000 * 48),
                     requiredFluid(PlasmaList.Xenon_Plasma, 1000))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Dyson_Swarm_Module.copy(), 64))
                 .eut(RECIPE_UHV)
@@ -1490,10 +1441,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 48),
 
                     setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 8),
-                    requiredFluid(FluidList.Lubricant, 1000 * 2),
-                    requiredFluid(GasList.Radon, 1000 * 17))
                 .itemOutputs(setStackSize(GTItemList.Steel_Electromagnet, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -1522,10 +1469,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 4),
 
                     setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 64 * 2))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 6),
-                    requiredFluid(GasList.Radon, 1000 * 25))
                 .itemOutputs(setStackSize(GTItemList.Neodymium_Electromagnet, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -1553,10 +1496,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 4 + 16),
 
                     setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 64 * 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 32),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 + 16)),
-                    requiredFluid(GasList.Radon, 1000 * 45))
                 .itemOutputs(setStackSize(GTItemList.Samarium_Electromagnet, 1))
                 .eut(RECIPE_UV)
                 .duration(60 * SECONDS)
@@ -1586,10 +1525,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 64),
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 8))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 64),
-                    requiredFluid(FluidList.Lubricant, 1000 * 32),
-                    requiredFluid(GasList.Radon, 1000 * (64 + 36)))
                 .itemOutputs(setStackSize(GTItemList.Tengam_Electromagnet, 1))
                 .eut(RECIPE_UHV)
                 .duration(60 * SECONDS)
@@ -1618,9 +1553,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                 setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 2 + 34),
                 setStackSize(IngotList.Tritanium_Ingot.copy(), 64 + 40))
             .fluidInputs(
-                requiredFluid(FluidList.Lubricant, 1000 * 16),
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 34)),
-                requiredFluid(GasList.Radon, 1000 * (64 + 44)))
+                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 34)))
             .itemOutputs(setStackSize(GTItemList.Empty_Quark_Release_Catalyst_Housing, 1))
             .eut(RECIPE_UIV)
             .duration(60 * SECONDS)
@@ -1721,10 +1654,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadah_Ingot.copy(), 16),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 3 + 32),
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 48))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 2),
-                    requiredFluid(GasList.Radon, 1000 * 17))
                 .itemOutputs(setStackSize(BatteryList.Energy_Module_Empty, 1))
                 .eut(RECIPE_ZPM)
                 .duration(100 * SECONDS)
@@ -1754,10 +1683,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadah_Ingot.copy(), 16),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 3 + 32),
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 48))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 2),
-                    requiredFluid(GasList.Radon, 1000 * 17))
                 .itemOutputs(setStackSize(BatteryList.Energy_Module, 1))
                 .eut(RECIPE_ZPM)
                 .duration(200 * SECONDS)
@@ -1786,10 +1711,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 6),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 6),
-                    requiredFluid(GasList.Radon, 1000 * 25))
                 .itemOutputs(setStackSize(BatteryList.Energy_Cluster_Empty, 1))
                 .eut(RECIPE_UV)
                 .duration(100 * SECONDS)
@@ -1818,10 +1739,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 6),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 6),
-                    requiredFluid(GasList.Radon, 1000 * 25))
                 .itemOutputs(setStackSize(BatteryList.Energy_Cluster, 1))
                 .eut(RECIPE_UV)
                 .duration(200 * SECONDS)
@@ -1852,10 +1769,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3 + 16),
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 + 16)),
-                    requiredFluid(GasList.Radon, 1000 * 45))
                 .itemOutputs(setStackSize(BatteryList.Ultimate_Battery_Empty, 1))
                 .eut(RECIPE_UV)
                 .duration(150 * SECONDS)
@@ -1886,10 +1799,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3 + 16),
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 + 16)),
-                    requiredFluid(GasList.Radon, 1000 * 45))
                 .itemOutputs(setStackSize(BatteryList.Ultimate_Battery, 1))
                 .eut(RECIPE_UV)
                 .duration(300 * SECONDS)
@@ -1922,10 +1831,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
                 .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 32),
-                    requiredFluid(FluidList.Lubricant, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 32),
-                    requiredFluid(GasList.Radon, 1000 * (64 + 26)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 32))
                 .itemOutputs(setStackSize(BatteryList.Really_Ultimate_Battery_Empty, 1))
                 .eut(RECIPE_UHV)
                 .duration(200 * SECONDS)
@@ -1958,10 +1864,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
                 .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 32),
-                    requiredFluid(FluidList.Lubricant, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 32),
-                    requiredFluid(GasList.Radon, 1000 * (64 + 26)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 32))
                 .itemOutputs(setStackSize(BatteryList.Really_Ultimate_Battery, 1))
                 .eut(RECIPE_UHV)
                 .duration(400 * SECONDS)
@@ -1996,10 +1899,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 6 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 3 + 24)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 6 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Extremely_Ultimate_Battery_Empty, 1))
                 .eut(RECIPE_UEV)
                 .duration(250 * SECONDS)
@@ -2034,10 +1934,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 6 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 3 + 24)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 6 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Extremely_Ultimate_Battery, 1))
                 .eut(RECIPE_UEV)
                 .duration(500 * SECONDS)
@@ -2076,8 +1973,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 8))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 7 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64 * 2))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 7 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Insanely_Ultimate_Battery_Empty, 1))
                 .eut(RECIPE_UIV)
                 .duration(300 * SECONDS)
@@ -2116,8 +2012,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 8))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 7 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64 * 2))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 7 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Insanely_Ultimate_Battery, 1))
                 .eut(RECIPE_UIV)
                 .duration(600 * SECONDS)
@@ -2155,8 +2050,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 64))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64 * 4))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Mega_Ultimate_Battery_Empty, 1))
                 .eut(RECIPE_UMV)
                 .duration(360 * SECONDS)
@@ -2194,8 +2088,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 64))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 32),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9 + 4)),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 64 * 4))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9 + 4)))
                 .itemOutputs(setStackSize(BatteryList.Mega_Ultimate_Battery, 1))
                 .eut(RECIPE_UMV)
                 .duration(720 * SECONDS)
@@ -2218,13 +2111,11 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 16),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 64 + 8),
-                    setStackSize(IngotList.Polycaprolactam_PCL_Bar.copy(), 8),
                     setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 36),
 
                     setStackSize(IngotList.Steel_Ingot.copy(), 52),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 8))
-                .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T3, 1))
                 .eut(RECIPE_LuV)
                 .duration(20 * SECONDS)
@@ -2247,11 +2138,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 2),
                     setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 32),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 3 + 16),
-                    setStackSize(IngotList.Styrene_Butadiene_Rubber_SBR_Bar.copy(), 16),
 
                     setStackSize(IngotList.Titanium_Ingot.copy(), 36),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 64 * 6 + 32))
-                .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 16))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T4, 1))
                 .eut(RECIPE_ZPM)
                 .duration(20 * SECONDS)
@@ -2284,16 +2173,11 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 16),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 64),
 
-                    setStackSize(IngotList.Polycaprolactam_PCL_Bar.copy(), 64 + 56),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 16),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 8),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 13),
                     setStackSize(IngotList.Titanium_Ingot.copy(), 64 * 12 + 2),
 
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 3 + 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 + 12)),
-                    requiredFluid(GasList.Radon, 1000 * (64 + 4)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T5, 1))
                 .eut(RECIPE_UV)
                 .duration(20 * SECONDS)
@@ -2331,10 +2215,8 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 16),
                     setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 4),
                     setStackSize(IngotList.Platinum_Ingot.copy(), 64 * 2),
-                    setStackSize(IngotList.Polytetrafluoroethylene_PTFE_Bar.copy(), 64 * 2),
 
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 2),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 40),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 13),
                     setStackSize(IngotList.Titanium_Ingot.copy(), 2),
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 48),
@@ -2343,9 +2225,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 64 * 8),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 34),
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 2 + 12)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 3 + 8)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T6, 1))
                 .eut(RECIPE_UHV)
                 .duration(20 * SECONDS)
@@ -2389,14 +2268,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 8),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 8),
 
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 2),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 2 + 21),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 52),
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 96),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 69))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 3 + 60)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 6 + 16)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T7, 1))
                 .eut(RECIPE_UEV)
                 .duration(20 * SECONDS)
@@ -2440,14 +2314,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 16),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 16),
 
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 4),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 12 + 32),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 52),
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 192),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 136))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 3)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 71 + 16)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T8, 1))
                 .eut(RECIPE_UIV)
                 .duration(20 * SECONDS)
@@ -2488,14 +2357,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 54 + 48),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 41 + 32),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 16),
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 4),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 11 + 32),
 
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 52),
                     setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 10))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 9 + 32)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 2 + 52)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T9, 1))
                 .eut(RECIPE_UMV)
                 .duration(20 * SECONDS)
@@ -2536,17 +2400,13 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 104 + 19),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 66),
                     setStackSize(IngotList.Osmium_Ingot.copy(), 32),
-                    setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 8),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 4 + 56),
 
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 23 + 4),
                     setStackSize(IngotList.SpaceTime_Ingot.copy(), 8),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 52),
                     setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 30))
                 .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 16 + 44)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 4 + 32)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 6)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 4 + 32)))
                 .itemOutputs(setStackSize(GoodGeneratorList.Fluid_Storage_Core_T10, 1))
                 .eut(RECIPE_UXV)
                 .duration(20 * SECONDS)
@@ -2577,8 +2437,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                 setStackSize(IngotList.Iron_Ingot.copy(), 36),
                 setStackSize(IngotList.Lead_Ingot.copy(), 36),
                 setStackSize(IngotList.Magnetic_Steel_Ingot.copy(), 6),
-                setStackSize(IngotList.Polyethylene_PE_Bar.copy(), 8),
-                setStackSize(IngotList.Polytetrafluoroethylene_PTFE_Bar.copy(), 2),
 
                 setStackSize(IngotList.Silver_Ingot.copy(), 40),
                 setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 3),
@@ -2609,7 +2467,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 1))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 250))
                     .itemOutputs(setStackSize(GTItemList.Electric_Motor_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2627,9 +2484,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 1),
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 500))
                     .itemOutputs(setStackSize(GTItemList.Electric_Pump_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2645,9 +2500,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Indalloy_140_Ingot.copy(), 3),
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 32),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 10),
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 3))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 750))
                     .itemOutputs(setStackSize(GTItemList.Conveyor_Module_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2664,7 +2517,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 3))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 500))
                     .itemOutputs(setStackSize(GTItemList.Electric_Piston_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2685,7 +2537,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 48),
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 8))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 + 250))
                     .itemOutputs(setStackSize(GTItemList.Robot_Arm_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2709,7 +2560,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 48),
 
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 24))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000), requiredFluid(GasList.Radon, 1000 * 8 + 500))
                     .itemOutputs(setStackSize(GTItemList.Field_Generator_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2732,7 +2582,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 20),
 
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 5))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 250), requiredFluid(GasList.Radon, 1000 + 250))
                     .itemOutputs(setStackSize(GTItemList.Emitter_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2755,7 +2604,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Ruridit_Ingot.copy(), 24),
 
                         setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 5))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 250), requiredFluid(GasList.Radon, 1000 + 250))
                     .itemOutputs(setStackSize(GTItemList.Sensor_LuV, 1))
                     .eut(RECIPE_IV)
                     .duration(30 * SECONDS)
@@ -2775,7 +2623,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 7),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 4))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 750))
                     .itemOutputs(setStackSize(GTItemList.Electric_Motor_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2793,9 +2640,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 2),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 8))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 + 500))
                     .itemOutputs(setStackSize(GTItemList.Electric_Pump_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2811,9 +2656,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Indalloy_140_Ingot.copy(), 6),
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 21),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 20),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 12))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 2 + 250))
                     .itemOutputs(setStackSize(GTItemList.Conveyor_Module_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2830,7 +2673,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 26),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 12))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 + 500))
                     .itemOutputs(setStackSize(GTItemList.Electric_Piston_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2851,7 +2693,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 51),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 32))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 3 + 750))
                     .itemOutputs(setStackSize(GTItemList.Robot_Arm_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2876,9 +2717,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 3),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 2))
-                    .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 3),
-                        requiredFluid(GasList.Radon, 1000 * 12 + 500))
                     .itemOutputs(setStackSize(GTItemList.Field_Generator_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2902,7 +2740,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Trinium_Ingot.copy(), 48),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 28))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 750), requiredFluid(GasList.Radon, 1000 * 2 + 500))
                     .itemOutputs(setStackSize(GTItemList.Emitter_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2926,7 +2763,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Trinium_Ingot.copy(), 48),
                         setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 18))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 750), requiredFluid(GasList.Radon, 1000 * 2 + 500))
                     .itemOutputs(setStackSize(GTItemList.Sensor_ZPM, 1))
                     .eut(RECIPE_LuV)
                     .duration(30 * SECONDS)
@@ -2948,7 +2784,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 9),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 9))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 2))
                     .itemOutputs(setStackSize(GTItemList.Electric_Motor_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -2967,9 +2802,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
 
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
-                        setStackSize(IngotList.Neutronium_Ingot.copy(), 22),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 4))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4))
+                        setStackSize(IngotList.Neutronium_Ingot.copy(), 22))
                     .itemOutputs(setStackSize(GTItemList.Electric_Pump_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -2987,9 +2820,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 12),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 27),
 
-                        setStackSize(IngotList.Neutronium_Ingot.copy(), 25),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 40))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 6))
+                        setStackSize(IngotList.Neutronium_Ingot.copy(), 25))
                     .itemOutputs(setStackSize(GTItemList.Conveyor_Module_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3008,7 +2839,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 28))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4))
                     .itemOutputs(setStackSize(GTItemList.Electric_Piston_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3031,7 +2861,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 45),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 57))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 10))
                     .itemOutputs(setStackSize(GTItemList.Robot_Arm_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3055,9 +2884,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 4 + 17),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 40))
-                    .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 40),
-                        requiredFluid(GasList.Radon, 1000 * 22 + 500))
                     .itemOutputs(setStackSize(GTItemList.Field_Generator_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3080,7 +2906,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 2),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 23))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 10), requiredFluid(GasList.Radon, 1000 * 5))
                     .itemOutputs(setStackSize(GTItemList.Emitter_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3103,7 +2928,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 2),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 27))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 10), requiredFluid(GasList.Radon, 1000 * 5))
                     .itemOutputs(setStackSize(GTItemList.Sensor_UV, 1))
                     .eut(RECIPE_ZPM)
                     .duration(30 * SECONDS)
@@ -3125,7 +2949,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4))
                     .itemOutputs(setStackSize(GTItemList.Electric_Motor_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3143,9 +2966,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 4),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
 
-                        setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 12),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 8))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 8))
+                        setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 12))
                     .itemOutputs(setStackSize(GTItemList.Electric_Pump_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3163,9 +2984,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 8),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 54),
 
-                        setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 2),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 40))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 12))
+                        setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 2))
                     .itemOutputs(setStackSize(GTItemList.Conveyor_Module_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3184,7 +3003,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 8))
                     .itemOutputs(setStackSize(GTItemList.Electric_Piston_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3207,7 +3025,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 26),
 
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 20))
                     .itemOutputs(setStackSize(GTItemList.Robot_Arm_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3232,7 +3049,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 2 + 34),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 6 + 8))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 16), requiredFluid(GasList.Radon, 1000 * 45))
                     .itemOutputs(setStackSize(GTItemList.Field_Generator_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3256,7 +3072,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 16))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4), requiredFluid(GasList.Radon, 1000 * 10))
                     .itemOutputs(setStackSize(GTItemList.Emitter_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3280,7 +3095,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 16))
-                    .fluidInputs(requiredFluid(FluidList.Lubricant, 1000 * 4), requiredFluid(GasList.Radon, 1000 * 10))
                     .itemOutputs(setStackSize(GTItemList.Sensor_UHV, 1))
                     .eut(RECIPE_UV)
                     .duration(50 * SECONDS)
@@ -3301,7 +3115,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Infinity_Ingot.copy(), 24),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 18))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 4),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 18))
                     .itemOutputs(setStackSize(GTItemList.Electric_Motor_UEV, 1))
                     .eut(RECIPE_UHV)
@@ -3320,11 +3133,8 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
                         setStackSize(IngotList.Draconium_Ingot.copy(), 8),
                         setStackSize(IngotList.Infinity_Ingot.copy(), 50),
-                        setStackSize(IngotList.Quantium_Ingot.copy(), 39),
-
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16))
+                        setStackSize(IngotList.Quantium_Ingot.copy(), 39))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 8),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                     .itemOutputs(setStackSize(GTItemList.Electric_Pump_UEV, 1))
                     .eut(RECIPE_UHV)
@@ -3341,11 +3151,8 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 2),
                         setStackSize(IngotList.Draconium_Ingot.copy(), 12),
                         setStackSize(IngotList.Infinity_Ingot.copy(), 56),
-                        setStackSize(IngotList.Quantium_Ingot.copy(), 54),
-
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 2))
+                        setStackSize(IngotList.Quantium_Ingot.copy(), 54))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 12),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 54))
                     .itemOutputs(setStackSize(GTItemList.Conveyor_Module_UEV, 1))
                     .eut(RECIPE_UHV)
@@ -3364,7 +3171,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Infinity_Ingot.copy(), 56),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 39))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 8),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                     .itemOutputs(setStackSize(GTItemList.Electric_Piston_UEV, 1))
                     .eut(RECIPE_UHV)
@@ -3387,7 +3193,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Infinity_Ingot.copy(), 64 + 62),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 + 26))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 20),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 26)))
                     .itemOutputs(setStackSize(GTItemList.Robot_Arm_UEV, 1))
                     .eut(RECIPE_UHV)
@@ -3415,9 +3220,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 2 + 34),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 16),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 34)),
-                        requiredFluid(GasList.Radon, 1000 * (64 + 44)))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 34)))
                     .itemOutputs(setStackSize(GTItemList.Field_Generator_UEV, 1))
                     .eut(RECIPE_UHV)
                     .duration(50 * SECONDS)
@@ -3442,9 +3245,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 32),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 36))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 4),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36),
-                        requiredFluid(GasList.Radon, 1000 * 24))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                     .itemOutputs(setStackSize(GTItemList.Emitter_UEV, 1))
                     .eut(RECIPE_UHV)
                     .duration(50 * SECONDS)
@@ -3469,9 +3270,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 32),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 39))
                     .fluidInputs(
-                        requiredFluid(FluidList.Lubricant, 1000 * 4),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36),
-                        requiredFluid(GasList.Radon, 1000 * 24))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                     .itemOutputs(setStackSize(GTItemList.Sensor_UEV, 1))
                     .eut(RECIPE_UHV)
                     .duration(50 * SECONDS)
@@ -3512,7 +3311,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 12),
                         setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
                         setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
 
                         setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 48))
                     .fluidInputs(
@@ -3533,7 +3331,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
                         setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 12),
                         setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 2),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 + 16),
 
                         setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 56))
                     .fluidInputs(
@@ -3706,7 +3503,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Infinity_Ingot.copy(), 12),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 8),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 48))
                     .fluidInputs(
                         requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 8),
@@ -3726,7 +3522,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 12),
                         setStackSize(IngotList.Hypogen_Ingot.copy(), 64 * 2 + 12),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 12),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 + 16),
 
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 56))
                     .fluidInputs(
@@ -3897,7 +3692,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Kevlar_Ingot.copy(), 16),
                         setStackSize(IngotList.Magmatter_Ingot.copy(), 36),
                         setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 8),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 16),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 36),
 
                         setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 16),
@@ -3920,7 +3714,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Kevlar_Ingot.copy(), 64 + 16),
                         setStackSize(IngotList.Magmatter_Ingot.copy(), 32),
                         setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 36),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 + 16),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 32),
 
                         setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 32),
@@ -4138,7 +3931,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Steel_Ingot.copy(), 12),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 12))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Heavy_Duty_Alloy_Ingot_T4.copy(), 4))
                 .eut(RECIPE_LuV)
                 .duration(15 * SECONDS)
@@ -4166,7 +3958,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 2),
                     setStackSize(IngotList.Steel_Ingot.copy(), 12),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 12))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Heavy_Duty_Alloy_Ingot_T5.copy(), 4))
                 .eut(RECIPE_ZPM)
                 .duration(15 * SECONDS)
@@ -4198,7 +3989,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 4),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 32))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Heavy_Duty_Alloy_Ingot_T6.copy(), 4))
                 .eut(RECIPE_UV)
                 .duration(15 * SECONDS)
@@ -4232,7 +4022,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Steel_Ingot.copy(), 12),
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 4),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 32))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Heavy_Duty_Alloy_Ingot_T7.copy(), 4))
                 .eut(RECIPE_UHV)
                 .duration(15 * SECONDS)
@@ -4267,7 +4056,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Steel_Ingot.copy(), 12),
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 4),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 32))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Heavy_Duty_Alloy_Ingot_T8.copy(), 4))
                 .eut(RECIPE_UEV)
                 .duration(15 * SECONDS)
@@ -4298,14 +4086,12 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Platinum_Ingot.copy(), 2),
 
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 + 32),
-                    setStackSize(IngotList.Radox_Polymer_Bar.copy(), 16),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 2),
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 2),
                     setStackSize(IngotList.Steel_Ingot.copy(), 12),
 
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 4),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 2))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 32))
                 .itemOutputs(setStackSize(NewHorizonsCoreModList.Lightweight_Alloy_Ingot.copy(), 4))
                 .eut(RECIPE_UEV)
                 .duration(15 * SECONDS)
@@ -4337,7 +4123,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Platinum_Ingot.copy(), 8),
 
                     setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 12))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 16))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Power_Core_MKII, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -4355,7 +4140,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 16),
 
                     setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 18))
-                .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 32))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Computer_Core_MKII, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -4369,24 +4153,41 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
                     getMaterialInput(OrePrefixes.circuit, Materials.LuV, 24),
+                    getMaterialInput(OrePrefixes.circuit, Materials.EV, 32),
+                    getMaterialInput(OrePrefixes.circuit, Materials.HV, 64),
 
+                    setStackSize(CircuitList.Power_IC_Chip.copy(), 8),
+                    setStackSize(CircuitList.SMD_Inductor.copy(), 32),
+
+                    setStackSize(GemList.Diamond.copy(), 24),
+                    setStackSize(GemList.Lapis_Lazuli.copy(), 64),
                     setStackSize(GemList.Nether_Star.copy(), 12),
 
-                    setStackSize(GTItemList.Gravitation_Engine.copy(), 4),
-
+                    setStackSize(IngotList.Aluminium_Ingot.copy(), 64 * 4 + 32),
+                    setStackSize(IngotList.Bronze_Ingot.copy(), 64 * 2),
+                    setStackSize(IngotList.Callisto_Ice_Ingot.copy(), 8),
+                    setStackSize(IngotList.Copper_Ingot.copy(), 64 * 21),
                     setStackSize(IngotList.Duranium_Ingot.copy(), 8),
                     setStackSize(IngotList.Gallium_Ingot.copy(), 64 * 4 + 32),
+                    setStackSize(IngotList.Gold_Ingot.copy(), 40),
                     setStackSize(IngotList.HSSS_Ingot.copy(), 38),
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 48),
+                    setStackSize(IngotList.Iron_Ingot.copy(), 64 * 2 + 16),
+                    setStackSize(IngotList.Lead_Ingot.copy(), 64 * 2 + 16),
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 6),
-
+                    setStackSize(IngotList.Magnetic_Steel_Ingot.copy(), 24),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 18),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 2 + 24),
-                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 34))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 32),
-                    requiredFluid(FluidList.Lubricant, 1000 + 500),
-                    requiredFluid(GasList.Radon, 1000 * 14))
+                    setStackSize(IngotList.Silver_Ingot.copy(), 64 * 2 + 32),
+                    setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 12),
+                    setStackSize(IngotList.Tin_Ingot.copy(), 64 * 2 + 56),
+                    setStackSize(IngotList.Tungsten_Ingot.copy(), 12),
+                    setStackSize(IngotList.Tungstensteel_Ingot.copy(), 32),
+                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 4),
+                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 34),
+
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 + 32)
+                )
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Teleporter_Core_MKII, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -4412,9 +4213,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 2 + 48),
 
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 2 + 500),
-                    requiredFluid(GasList.Radon, 1000 * 8 + 500))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Lens_Assembly_MKII, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -4448,11 +4246,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 48),
 
                     setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 24))
-                .fluidInputs(
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * 16),
-                    requiredFluid(FluidList.Lubricant, 1000 * 2),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 32),
-                    requiredFluid(GasList.Radon, 1000 * 17))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Power_Core_MKIII, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4470,7 +4263,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 8),
 
                     setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 30))
-                .fluidInputs(requiredFluid(FluidList.Super_Coolant, 1000 * 64))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Computer_Core_MKIII, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4484,28 +4276,43 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
                     getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 24),
+                    getMaterialInput(OrePrefixes.circuit, Materials.EV, 64 * 2),
+                    getMaterialInput(OrePrefixes.circuit, Materials.HV, 64 * 4),
 
+                    setStackSize(CircuitList.Power_IC_Chip.copy(), 32),
+                    setStackSize(CircuitList.SMD_Inductor.copy(), 64 * 2),
+
+                    setStackSize(GemList.Diamond.copy(), 64 + 32),
+                    setStackSize(GemList.Lapis_Lazuli.copy(), 64 * 4),
                     setStackSize(GemList.Nether_Star.copy(), 18),
 
-                    setStackSize(GTItemList.Gravitation_Engine.copy(), 16),
                     setStackSize(GTItemList.Stable_Baryon_Containment_Unit.copy(), 8),
                     setStackSize(GTItemList.Stable_Lepton_Containment_Unit.copy(), 8),
 
+                    setStackSize(IngotList.Aluminium_Ingot.copy(), 64 * 18),
+                    setStackSize(IngotList.Bronze_Ingot.copy(), 64 * 8),
+                    setStackSize(IngotList.Callisto_Ice_Ingot.copy(), 32),
+                    setStackSize(IngotList.Copper_Ingot.copy(), 64 * 84),
                     setStackSize(IngotList.Europium_Ingot.copy(), 64 * 2 + 48),
+                    setStackSize(IngotList.Gold_Ingot.copy(), 64 * 2 + 32),
                     setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 20),
+                    setStackSize(IngotList.Iron_Ingot.copy(), 64 * 9),
+                    setStackSize(IngotList.Lead_Ingot.copy(), 64 * 9),
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 6),
+                    setStackSize(IngotList.Magnetic_Steel_Ingot.copy(), 64 + 32),
                     setStackSize(IngotList.Mysterious_Crystal_Ingot.copy(), 18),
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 62),
-
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 8),
                     setStackSize(IngotList.Osmiridium_Ingot.copy(), 24),
+                    setStackSize(IngotList.Silver_Ingot.copy(), 64 * 10),
+                    setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 48),
+                    setStackSize(IngotList.Tin_Ingot.copy(), 64 * 11 + 32),
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 4 + 38),
                     setStackSize(IngotList.Tritanium_Ingot.copy(), 16),
-                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 2 + 56))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 4 + 500),
-                    requiredFluid(FluidList.Super_Coolant, 1000 * 32),
-                    requiredFluid(GasList.Radon, 1000 * 22 + 500))
+                    setStackSize(IngotList.Tungsten_Ingot.copy(), 48),
+                    setStackSize(IngotList.Tungstensteel_Ingot.copy(), 64 * 2),
+                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 3 + 8),
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 * 6))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Teleporter_Core_MKIII, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4532,9 +4339,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 3),
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 2 + 28))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * 6 + 750),
-                    requiredFluid(GasList.Radon, 1000 * 12 + 500))
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Lens_Assembly_MKIII, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4556,10 +4360,13 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(AE2FluidCraftingList.ME_Dual_Interface.copy(), 1),
 
-                    setStackSize(GTItemList.Conveyor_Module_ZPM.copy(), 2),
-                    setStackSize(GTItemList.Electric_Pump_ZPM.copy(), 2),
-
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 32))
+                    setStackSize(IngotList.Enderium_Ingot.copy(), 12),
+                    setStackSize(IngotList.Europium_Ingot.copy(), 64 * 2 + 16),
+                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 52),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 6),
+                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 + 18),
+                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 40)
+                )
                 .itemOutputs(setStackSize(MatterManipulatorList.Matter_Manipulator_Quantum_Downlink, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4587,7 +4394,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(MatterManipulatorList.Blank_Manipulator_Upgrade, 1),
 
                     setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1))
-                .fluidInputs(requiredFluid(FluidList.Super_Coolant, 1000 * 64 * 4))
                 .itemOutputs(setStackSize(MatterManipulatorList.Energy_Tunnel_Manipulator_Upgrade, 1))
                 .eut(RECIPE_UEV)
                 .duration(10 * SECONDS)
@@ -4623,7 +4429,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Trinium_Ingot.copy(), 32),
 
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 16))
-                .fluidInputs(requiredFluid(FluidList.Drilling_Fluid, 1000 * 16))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKIV_EV, 1))
                 .eut(RECIPE_EV)
                 .duration(60 * SECONDS)
@@ -4659,9 +4464,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 16),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 + 32),
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * 32),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 + 32)))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKV_IV, 1))
                 .eut(RECIPE_IV)
                 .duration(60 * SECONDS)
@@ -4705,11 +4507,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 2 + 24),
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_3.copy(), 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * 64),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 + 32)),
-                    requiredFluid(FluidList.Lubricant, 1000 * 14),
-                    requiredFluid(GasList.Radon, 1000 * 27))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKVI_LuV, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
@@ -4757,11 +4554,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 10 + 16),
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_3.copy(), 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 2)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.Lubricant, 1000 * 42),
-                    requiredFluid(GasList.Radon, 1000 * 45))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKVII_ZPM, 1))
                 .eut(RECIPE_ZPM)
                 .duration(60 * SECONDS)
@@ -4809,11 +4601,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Tungstensteel_Ingot.copy(), 16),
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 4))
-                .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 3 + 48)),
-                    requiredFluid(GasList.Radon, 1000 * 64))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKVIII_UV, 1))
                 .eut(RECIPE_UV)
                 .duration(60 * SECONDS)
@@ -4864,11 +4651,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 4))
                 .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 3 + 4)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 20),
-                    requiredFluid(GasList.Radon, 1000 * (64 + 46)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 20))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKIX_UHV, 1))
                 .eut(RECIPE_UHV)
                 .duration(60 * SECONDS)
@@ -4912,7 +4695,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Platinum_Ingot.copy(), 16),
 
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 33 + 22),
-                    setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 2),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 16),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 + 32),
@@ -4922,11 +4704,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 8))
                 .fluidInputs(
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 8)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 4)),
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 3 + 32)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 21 + 8)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 5 + 24)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 21 + 8)))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKX_UEV, 1))
                 .eut(RECIPE_UEV)
                 .duration(60 * SECONDS)
@@ -4975,7 +4753,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 42),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 24 + 20),
 
-                    setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 4),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 32),
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 32),
                     setStackSize(IngotList.Steel_Ingot.copy(), 64 * 3),
@@ -4987,8 +4764,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 16))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 3 + 32)),
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 8)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 8)),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 21 + 28)))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKXI_UIV, 1))
                 .eut(RECIPE_UEV)
@@ -5034,7 +4809,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 57),
                     setStackSize(IngotList.Quantum_Ingot.copy(), 64 * 4),
-                    setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 8),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64),
                     setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 23 + 48),
 
@@ -5047,8 +4821,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 32))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 3 + 32)),
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 8)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 16)),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 22 + 4)))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKXII_UMV, 1))
                 .eut(RECIPE_UMV)
@@ -5095,7 +4867,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Platinum_Ingot.copy(), 64 * 2),
                     setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 96),
 
-                    setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 16),
                     setStackSize(IngotList.Ruridit_Ingot.copy(), 64 * 2),
                     setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 26 + 40),
                     setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 64 * 2),
@@ -5109,8 +4880,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_4.copy(), 64))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 7)),
-                    requiredFluid(FluidList.Drilling_Fluid, 1000 * (64 * 8)),
-                    requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 32)),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 28 + 8)),
                     requiredFluid(FluidList.Spatially_Enlarged_Fluid, 144 * 4))
                 .itemOutputs(setStackSize(GTNHIntergalacticList.Mining_Drone_MKXIII_UXV, 1))
@@ -5264,7 +5033,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 48),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 88 + 32),
                     setStackSize(IngotList.Octiron_Ingot.copy(), 64),
-                    setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 41),
 
                     setStackSize(OreList.Cadmium_Ore_Stone.copy(), 64),
                     setStackSize(OreList.Caesium_Ore_Stone.copy(), 64),
@@ -5273,9 +5041,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     setStackSize(OreList.Samarium_Ore_Stone.copy(), 64),
 
                     setStackSize(OreList.Tartarite_Ore_Stone.copy(), 64))
-                .fluidInputs(
-                    requiredFluid(FluidList.Lubricant, 1000 * (64 * 6 + 32)),
-                    requiredFluid(GasList.Radon, 1000 * (64 * 6 + 56)))
                 .itemOutputs(setStackSize(AmunRaList.Shuttle_Schematic, 1))
                 .eut(RECIPE_UEV)
                 .duration(360 * SECONDS)
@@ -5303,14 +5068,11 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Draconium_Ingot.copy(), 32),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 32),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 16),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 16),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 26),
 
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 16),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
-                    .fluidInputs(requiredFluid(FluidList.IC2_Coolant, 1000 * 20))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Nano_Circuit_of_Split_Origin, 1))
                     .eut(RECIPE_UEV)
                     .duration(400 * SECONDS)
@@ -5345,9 +5107,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 31 + 32),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 24 + 32),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 10 + 48),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 4),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 4),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 6 + 32),
                         setStackSize(IngotList.Superconductor_Base_ZPM_Ingot.copy(), 64 * 4),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64 * 8),
@@ -5356,9 +5116,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 32))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 5)),
-                        requiredFluid(FluidList.Lubricant, 1000 * (64 * 2 + 32)),
-                        requiredFluid(GasList.Radon, 1000 * (64 + 16)),
                         requiredFluid(PlasmaList.Silver_Plasma, 144 * (64 * 4)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Plate_of_Split_Origin, 1))
                     .eut(RECIPE_UHV)
@@ -5394,17 +5151,13 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 16),
                         setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 29 + 32),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 17),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 8),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 8),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 13),
                         setStackSize(IngotList.Superconductor_Base_ZPM_Ingot.copy(), 64),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64 * 9),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 64))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 10)),
-                        requiredFluid(FluidList.Lubricant, 1000 * (64 * 66)),
                         requiredFluid(PlasmaList.Silver_Plasma, 144 * 64))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Chevron_of_Split_Origin, 1))
                     .eut(RECIPE_UHV)
@@ -5462,17 +5215,12 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
 
                         setStackSize(IngotList.Osmium_Ingot.copy(), 12),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 32),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 32),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 + 14),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 32),
 
                         setStackSize(NewHorizonsCoreModList.Pico_Wafer.copy(), 4),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 4))
-                    .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * 40),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 8))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Pico_Circuit_of_Polychrome_Contest, 1))
                     .eut(RECIPE_UEV)
                     .duration(500 * SECONDS)
@@ -5510,8 +5258,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 36),
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 24),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 40),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64),
 
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 2 + 54),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64),
@@ -5519,9 +5265,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(NewHorizonsCoreModList.Pico_Wafer.copy(), 8),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 8))
-                    .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 + 16)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 40))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Quantum_Circuit_of_Polychrome_Contest, 1))
                     .eut(RECIPE_UIV)
                     .duration(1000 * SECONDS)
@@ -5569,10 +5312,8 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 21),
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 64 * 6),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 10),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 16),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 9 + 48),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 16),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 45 + 32),
                         setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 4),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64 * 20),
@@ -5583,11 +5324,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 128))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 20)),
-                        requiredFluid(FluidList.Lubricant, 1000 * 64),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 10)),
-                        requiredFluid(GasList.Radon, 1000 * (64 * 6)),
                         requiredFluid(PlasmaList.Silver_Plasma, 144 * 64 * 4))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Plate_of_Polychrome_Contest, 1))
                     .eut(RECIPE_UIV)
@@ -5636,10 +5373,8 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 19),
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 64 * 12),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 20),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 32),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 27 + 48),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 32),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 91),
                         setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 64 * 33),
@@ -5648,10 +5383,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 256))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 40)),
-                        requiredFluid(FluidList.Lubricant, 1000 * (64 * 6)),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 27)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 20)),
                         requiredFluid(PlasmaList.Silver_Plasma, 144 * 64))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Chevron_of_Polychrome_Contest, 1))
                     .eut(RECIPE_UIV)
@@ -5704,17 +5436,13 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
 
                         setStackSize(IngotList.Osmium_Ingot.copy(), 12),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 32),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 32),
                         setStackSize(IngotList.Tritanium_Ingot.copy(), 32),
 
                         setStackSize(NewHorizonsCoreModList.Pico_Wafer.copy(), 4),
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 4))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * 40),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 14)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 8))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 14)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Pico_Circuit_of_Dimensional_Duplicity, 1))
                     .eut(RECIPE_UMV)
                     .duration(500 * SECONDS)
@@ -5746,8 +5474,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 24),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 40),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 26),
 
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 4),
@@ -5757,9 +5483,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 8))
                     .fluidInputs(
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 + 16)),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 28)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 40))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 28)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Quantum_Circuit_of_Dimensional_Duplicity, 1))
                     .eut(RECIPE_UXV)
                     .duration(1000 * SECONDS)
@@ -5801,11 +5525,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 64 * 6),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 10),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 16),
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 9),
                         setStackSize(IngotList.Quantum_Ingot.copy(), 64 * 8),
 
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 16),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 6 + 32),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 37 + 32),
                         setStackSize(IngotList.Superconductor_Base_UMV_Ingot.copy(), 64 * 16),
@@ -5823,9 +5545,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     .fluidInputs(
                         requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 2)),
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 144 * (64 * 16)),
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 20)),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 57)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 10)))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 57)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Plate_of_Dimensional_Duplicity, 1))
                     .eut(RECIPE_UXV)
                     .duration(3600 * SECONDS)
@@ -5874,11 +5594,9 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 64 * 12),
                         setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 2 + 16),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 20),
-                        setStackSize(IngotList.Polybenzimidazole_PBI_Bar.copy(), 64 * 32),
 
                         setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 38),
                         setStackSize(IngotList.Quantum_Ingot.copy(), 64 * 16),
-                        setStackSize(IngotList.Silicone_Rubber_Bar.copy(), 64 * 32),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 13),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 128 + 32),
 
@@ -5894,9 +5612,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     .fluidInputs(
                         requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 16)),
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 144 * 64 * 16),
-                        requiredFluid(FluidList.IC2_Coolant, 1000 * (64 * 40)),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 172 + 32)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 20)))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 172 + 32)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Chevron_of_Dimensional_Duplicity, 1))
                     .eut(RECIPE_UXV)
                     .duration(3600 * SECONDS)
@@ -5969,7 +5685,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 38),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3618),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 16),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 4),
                         setStackSize(IngotList.Shirabon_Ingot.copy(), 64 * 27 + 8),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 13),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 58 + 8),
@@ -5984,8 +5699,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     .fluidInputs(
                         requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 4)),
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 144 * (64 * 16)),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 63)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 10)))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 63)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Plate_of_Harmonic_Breakthrough, 1))
                     .eut(RECIPE_UMV)
                     .duration(125_000 * SECONDS)
@@ -6027,7 +5741,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                             64 * 146 + 8),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3618),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 16),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 4),
                         setStackSize(IngotList.Shirabon_Ingot.copy(), 64 * 18 + 8),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 13),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 131 + 32),
@@ -6041,8 +5754,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                     .fluidInputs(
                         requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 20)),
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 144 * 64 * 16),
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 151)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 20)))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 151)))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Chevron_of_Harmonic_Breakthrough, 1))
                     .eut(RECIPE_UMV)
                     .duration(125_000 * SECONDS)
@@ -6099,13 +5811,11 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Lanthanum_Ingot.copy(), 8),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 2),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 8),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 4),
                         setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 4),
 
                         setStackSize(NewHorizonsCoreModList.Pico_Wafer.copy(), 4))
                     .fluidInputs(
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 8))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 26))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Pico_Circuit_of_Heavenly_Fire, 1))
                     .eut(RECIPE_UMV)
                     .duration(500 * SECONDS)
@@ -6132,7 +5842,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Lanthanum_Ingot.copy(), 18),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 36),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 32),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 8),
 
                         setStackSize(IngotList.Shirabon_Ingot.copy(), 16),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 26),
@@ -6141,8 +5850,7 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
 
                         setStackSize(NewHorizonsCoreModList.Pico_Wafer.copy(), 8))
                     .fluidInputs(
-                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 52),
-                        requiredFluid(FluidList.UU_Matter, 1000 * 40))
+                        requiredFluid(FluidList.Mutated_Living_Solder, 144 * 52))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Quantum_Circuit_of_Heavenly_Fire, 1))
                     .eut(RECIPE_UMV)
                     .duration(1000 * SECONDS)
@@ -6183,7 +5891,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 38),
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 9),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 8),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 2),
                         setStackSize(IngotList.Shirabon_Ingot.copy(), 64 * 4),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 6 + 32),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 39),
@@ -6203,7 +5910,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 64 * 8),
                         requiredFluid(FluidList.Lossless_Phonon_Transfer_Medium, 1000 * 64 * 4),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 63)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 10)),
                         requiredFluid(PlasmaList.Degenerate_Quark_Gluon_Plasma, 1000 * 64 * 16))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Plate_of_Heavenly_Fire, 1))
                     .eut(RECIPE_UXV)
@@ -6244,7 +5950,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 18),
                         setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 2 + 16),
                         setStackSize(IngotList.Osmium_Ingot.copy(), 64 * 16),
-                        setStackSize(IngotList.Radox_Polymer_Bar.copy(), 64 * 4),
                         setStackSize(IngotList.Shirabon_Ingot.copy(), 64 * 8),
                         setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 13),
                         setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 115),
@@ -6262,7 +5967,6 @@ public class ChaosAssemblyLine_ItemRecipe_Item {
                         requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 64 * 8),
                         requiredFluid(FluidList.Lossless_Phonon_Transfer_Medium, 1000 * 64 * 4),
                         requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 151)),
-                        requiredFluid(FluidList.UU_Matter, 1000 * (64 * 20)),
                         requiredFluid(PlasmaList.Degenerate_Quark_Gluon_Plasma, 1000 * 64 * 16))
                     .itemOutputs(setStackSize(NewHorizonsCoreModList.Stargate_Chevron_of_Heavenly_Fire, 1))
                     .eut(RECIPE_UXV)

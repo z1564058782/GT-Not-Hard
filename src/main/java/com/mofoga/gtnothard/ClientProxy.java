@@ -2,11 +2,22 @@ package com.mofoga.gtnothard;
 
 import net.minecraftforge.common.MinecraftForge;
 
+import Tools.MaterialDataExport;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import hatch.SuperHatchCreativeFilter;
 import hatch.SuperInputBlockRenderer;
 
 public class ClientProxy extends CommonProxy {
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        super.init(event);
+        if (Loader.isModLoaded("NotEnoughItems") && Loader.isModLoaded("neicustomdiagram")) {
+            MaterialDataExport.registerCommands();
+        }
+    }
 
     // Override CommonProxy methods here, if you want a different behaviour on the client (e.g. registering renders).
     // Don't forget to call the super methods as well.

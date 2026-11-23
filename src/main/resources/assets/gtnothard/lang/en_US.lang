@@ -58,3 +58,9 @@ GT5U.gui.text.recipe_result.chaos_big_output_invalid=Invalid output buffer data;
 gtnothard.chaos.big_output_running=Wireless outputs (available when this recipe completes):
 gtnothard.chaos.big_output_ready=Pending outputs (next recipe waits until delivery):
 gtnothard.chaos.big_output_invalid=Output buffer data could not be loaded. Processing is paused; original data is preserved.
+
+# XVII demand-driven physical input buffer
+GT5U.gui.text.recipe_result.superinput_preparing=Preparing real inputs; parallel is reduced when current supply is insufficient
+gtnothard.superInputMe.big_demand=XVII: recipe demand x theoretical parallel; persistent BigInteger input buffer
+gtnothard.superInputMe.big_stored=XVII real input buffer (stored / current target):
+gtnothard.superInputMe.big_invalid=Invalid XVII input buffer; original data preserved
