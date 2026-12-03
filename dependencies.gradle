@@ -1,24 +1,24 @@
 dependencies {
-    api('com.github.GTNewHorizons:GT5-Unofficial:5.09.54.277:dev') {
+    api('com.github.GTNewHorizons:GT5-Unofficial:5.09.55.51:dev') {
         version { strictly '5.09.54.277' }
     }
-    implementation('com.github.GTNewHorizons:GTNHLib:0.11.58:dev') {
+    implementation('com.github.GTNewHorizons:GTNHLib:0.12.13:dev') {
         version { strictly '0.11.58' }
     }
-    implementation('com.github.GTNewHorizons:Galacticraft:3.4.39-GTNH:dev') {
+    implementation('com.github.GTNewHorizons:Galacticraft:3.5.3-GTNH:dev') {
         version { strictly '3.4.39-GTNH' }
     }
-    implementation('com.github.GTNewHorizons:NewHorizonsCoreMod:2.9.106:dev') {
+    implementation('com.github.GTNewHorizons:NewHorizonsCoreMod:2.10.21:dev') {
         version { strictly '2.9.106' }
     }
-    implementation('com.github.GTNewHorizons:Avaritia:1.100:dev') {
+    implementation('com.github.GTNewHorizons:Avaritia:2.0.1:dev') {
         version { strictly '1.100' }
     }
-    implementation('com.github.GTNewHorizons:NotEnoughItems:2.8.176-GTNH:dev') {
+    implementation('com.github.GTNewHorizons:NotEnoughItems:2.9.25-GTNH:dev') {
         version { strictly '2.8.176-GTNH' }
     }
 }
 
 configurations.configureEach {
-    resolutionStrategy.force 'com.github.GTNewHorizons:GTNHLib:0.11.58'
+    resolutionStrategy.force 'com.github.GTNewHorizons:GTNHLib:0.12.13'
 }
