@@ -33,11 +33,7 @@ public class ItemUtils {
 
     public static ItemStack getItemStack(ItemStack baseStack, String aNBTString, ItemStack aReplacement) {
         if (baseStack == null) return aReplacement;
-        try {
-            baseStack.stackTagCompound = (NBTTagCompound) JsonToNBT.func_150315_a(aNBTString);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        baseStack.stackTagCompound = parseNbt(aNBTString);
         return baseStack;
     }
 
@@ -48,11 +44,7 @@ public class ItemUtils {
             return null;
         }
 
-        try {
-            s.stackTagCompound = (NBTTagCompound) JsonToNBT.func_150315_a(aNBTString);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        s.stackTagCompound = parseNbt(aNBTString);
         return s;
     }
 
@@ -63,11 +55,7 @@ public class ItemUtils {
             return null;
         }
 
-        try {
-            s.stackTagCompound = (NBTTagCompound) JsonToNBT.func_150315_a(aNBTString);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        s.stackTagCompound = parseNbt(aNBTString);
         return s;
     }
 
@@ -75,12 +63,34 @@ public class ItemUtils {
         ItemStack aReplacement) {
         ItemStack itemStack = GTModHandler.getModItem(aModID, aItem, aAmount, aMeta);
         if (itemStack == null) return aReplacement;
+        itemStack.stackTagCompound = parseNbt(aNBTString);
+        return itemStack;
+    }
+
+    /** 给刚生成的 FluidStack 设置完整 SNBT，与物品标签共用同一解析逻辑。 */
+    public static FluidStack getFluidStack(FluidStack baseStack, String snbt) {
+        if (baseStack == null) return null;
+        baseStack.tag = parseNbt(snbt);
+        return baseStack;
+    }
+
+    /** 带引号的首个根键采用标准 SNBT。保留旧调用中无引号根键的 1.7.10 解析语义。 */
+    private static NBTTagCompound parseNbt(String snbt) {
         try {
-            itemStack.stackTagCompound = (NBTTagCompound) JsonToNBT.func_150315_a(aNBTString);
+            String normalized = snbt.trim();
+            if (normalized.startsWith("{")) {
+                int firstKey = 1;
+                while (firstKey < normalized.length() && Character.isWhitespace(normalized.charAt(firstKey)))
+                    firstKey++;
+                if (firstKey < normalized.length()) {
+                    char quote = normalized.charAt(firstKey);
+                    if (quote == '"' || quote == '\'') return SnbtCodec.parse(normalized);
+                }
+            }
+            return (NBTTagCompound) JsonToNBT.func_150315_a(snbt);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        return itemStack;
     }
 
     public static FluidStack getFluidFromItemFluidDisplay(ItemStack stack) {

@@ -99,6 +99,31 @@ public class ChaosAssemblyLine_ItemRecipe_Normal {
             .duration(50 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);
 
+        // "Astral Array Fabricator"
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_ItemRecipe_Normal#1")
+            .itemInputsUnsafe(
+                setStackSize(FrameBoxList.White_Dwarf_Matter_Frame_Box.copy(), 8),
+                setStackSize(FrameBoxList.Black_Dwarf_Matter_Frame_Box.copy(), 8),
+                setStackSize(GTItemList.Energised_Tesseract.copy(), 32),
+                setStackSize(GTItemList.Eternity_Nanites.copy(), 16),
+
+                setStackSize(TecTechList.Gallifreyan_Spacetime_Compression_Field_Generator.copy(), 64 * 2 + 10),
+                setStackSize(TecTechList.Gallifreyan_Time_Dilation_Field_Generator.copy(), 64 * 2 + 40),
+                setStackSize(TecTechList.Gallifreyan_Stabilisation_Field_Generator.copy(), 48),
+                setStackSize(TecTechList.Infinite_Spacetime_Energy_Boundary_Casing.copy(), 32),
+
+                setStackSize(TecTechList.Reinforced_Temporal_Structure_Casing.copy(), 64),
+                setStackSize(TecTechList.Reinforced_Spatial_Structure_Casing.copy(), 64),
+                setStackSize(GTItemList.Field_Generator_UMV.copy(), 16))
+            .fluidInputs(
+                requiredFluid(FluidList.Spatially_Enlarged_Fluid, 144 * (64 * 227 + 35) + 80),
+                requiredFluid(MoltenList.Molten_Eternity, 144 * (64 * 113 + 49) + 112),
+                requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * (64 * 8 + 12)))
+            .itemOutputs(setStackSize(TecTechList.Astral_Array_Fabricator.copy(), 1))
+            .eut(RECIPE_UXV)
+            .duration(300 * SECONDS)
+            .addTo(AssemblyLineNormalRecipe);
+
         // "Bio Processing Unit"
         ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_ItemRecipe_Normal#2")
             .itemInputsUnsafe(
@@ -4436,5 +4461,29 @@ public class ChaosAssemblyLine_ItemRecipe_Normal {
                     .addTo(AssemblyLineNormalRecipe);
             }
         }
+
+        // "Transdimensional Alignment Matrix"
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_ItemRecipe_Normal#189")
+            .itemInputsUnsafe(
+                setStackSize(TecTechList.Infinite_Spacetime_Energy_Boundary_Casing.copy(), 1),
+                setStackSize(GTPPList.SpaceTime_Continuum_Ripper.copy(), 4),
+                setStackSize(GTItemList.Robot_Arm_UMV.copy(), 64),
+                setStackSize(GTItemList.Sensor_UMV.copy(), 16),
+
+                setStackSize(GTItemList.Field_Generator_UMV.copy(), 4),
+                setStackSize(BatteryList.Insanely_Ultimate_Battery_Empty.copy(), 1),
+                setStackSize(GTItemList.Energised_Tesseract.copy(), 32),
+                setStackSize(GTItemList.Transcendent_Metal_Nanites.copy(), 16),
+
+                setStackSize(DensePlateList.Dense_Flerovium_Plate.copy(), 64),
+                setStackSize(DensePlateList.Dense_Metastable_Oganesson_Plate.copy(), 32))
+            .fluidInputs(
+                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 16)),
+                requiredFluid(PlasmaList.Lead_Plasma, 144 * 64),
+                requiredFluid(FluidList.Spatially_Enlarged_Fluid, 144 * 64))
+            .itemOutputs(setStackSize(GTItemList.Transdimensional_Alignment_Matrix.copy(), 1))
+            .eut(RECIPE_UMV)
+            .duration(50 * SECONDS)
+            .addTo(AssemblyLineNormalRecipe);
     }
 }

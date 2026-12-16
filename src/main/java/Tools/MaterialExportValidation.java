@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.world.WorldSettings;
-import net.minecraft.world.WorldType;
 import net.minecraftforge.client.ClientCommandHandler;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -20,9 +19,14 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 
-@Mod(modid = "materialexportvalidation", name = "Material Export Validation", version = "1",
-    dependencies = "after:gtnothard;after:neicustomdiagram", acceptableRemoteVersions = "*")
+@Mod(
+    modid = "materialexportvalidation",
+    name = "Material Export Validation",
+    version = "1",
+    dependencies = "after:gtnothard;after:neicustomdiagram",
+    acceptableRemoteVersions = "*")
 public final class MaterialExportValidation {
+
     private final Path output = Paths.get(System.getProperty("material.export.test.output"));
     private boolean launched;
     private boolean failed;
@@ -31,7 +35,9 @@ public final class MaterialExportValidation {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        FMLCommonHandler.instance().bus().register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
     }
 
     @SubscribeEvent
@@ -43,11 +49,19 @@ public final class MaterialExportValidation {
             Object mc = method(Minecraft.class, "getMinecraft", "func_71410_x").invoke(null);
             Object player = field(Minecraft.class, "thePlayer", "field_71439_g").get(mc);
             Object screen = field(Minecraft.class, "currentScreen", "field_71462_r").get(mc);
-            if (!launched && player == null && screen != null && (screen instanceof GuiMainMenu
-                || screen.getClass().getName().equals("lumien.custommainmenu.gui.GuiCustom"))) {
+            if (!launched && player == null
+                && screen != null
+                && (screen instanceof GuiMainMenu || screen.getClass()
+                    .getName()
+                    .equals("lumien.custommainmenu.gui.GuiCustom"))) {
                 launched = true;
                 System.out.println("Material export validation is loading its isolated test world");
-                method(Minecraft.class, "launchIntegratedServer", "func_71371_a", String.class, String.class,
+                method(
+                    Minecraft.class,
+                    "launchIntegratedServer",
+                    "func_71371_a",
+                    String.class,
+                    String.class,
                     WorldSettings.class).invoke(mc, "New World", "New World", null);
             }
             if (player == null) {
@@ -78,7 +92,11 @@ public final class MaterialExportValidation {
     }
 
     private void command(ICommandSender sender, String command) throws ReflectiveOperationException {
-        Method execute = method(ClientCommandHandler.class, "executeCommand", "func_71556_a", ICommandSender.class,
+        Method execute = method(
+            ClientCommandHandler.class,
+            "executeCommand",
+            "func_71556_a",
+            ICommandSender.class,
             String.class);
         Object result = execute.invoke(ClientCommandHandler.instance, sender, "/" + command + " " + output);
         commands++;

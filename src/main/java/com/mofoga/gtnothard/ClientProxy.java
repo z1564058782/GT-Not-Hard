@@ -1,9 +1,10 @@
 package com.mofoga.gtnothard;
 
-import Tools.MobDataExport;
 import net.minecraftforge.common.MinecraftForge;
 
+import Tools.ExportTool;
 import Tools.MaterialDataExport;
+import Tools.MobDataExport;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -15,6 +16,10 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        // 按 NEI 页面名导出的两条命令使用客户端已注册的 handler。
+        if (Loader.isModLoaded("NotEnoughItems")) {
+            ExportTool.registerCommands();
+        }
         if (Loader.isModLoaded("NotEnoughItems") && Loader.isModLoaded("neicustomdiagram")) {
             MaterialDataExport.registerCommands();
         }

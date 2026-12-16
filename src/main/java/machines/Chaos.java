@@ -1,5 +1,7 @@
 package machines;
 
+import static Recipes.ChaosRecipes.ChaosOreRecipes.addFakeChaosOreRecipes;
+import static Recipes.ChaosRecipes.ChaosRecipeMap.AssemblyLineNormalRecipe;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
@@ -690,8 +692,8 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 3006, 3008, 12735, 13532, 15513, 15548, 15550, 31021,
-        32018 };
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 15513, 15548, 15550,
+        15564, 31021, 32018 };
 
     private boolean getSpecialMachine() {
         try {
@@ -813,6 +815,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             case 995 -> {
                 return Utupu_Tanuri_Mode_Recipes[Math.min(mode, 1)];
             }
+            case 1170 -> {
+                return AssemblyLineNormalRecipe;
+            }
             case 3006 -> {
                 return Hot_Isostatic_Pressurization_Unit_Mode_Recipes[Math.min(mode, 1)];
             }
@@ -833,6 +838,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 15550 -> {
                 return Ore_Washing_Plant_Mode_Recipes[Math.min(mode, 1)];
+            }
+            case 15564 -> {
+                return addFakeChaosOreRecipes;
             }
             case 31021 -> {
                 return Dangote_Distillus_Mode_Recipes[Math.min(mode, 1)];

@@ -235,7 +235,7 @@ public class ChaosAssemblyLine_MachineRecipe_Normal {
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 64 * 8),
                     requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 1000 * 1000),
                     requiredFluid(MoltenList.Molten_SpaceTime, 144 * 32))
-                .itemOutputs(setStackSize(MultiMachineControllerList.Bose_Einstein_Condensate_Observation_Array, 1))
+                .itemOutputs(setStackSize(MultiMachineControllerList.Observation_Array_Teleportation_Node, 1))
                 .eut(RECIPE_UMV)
                 .duration(150 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
@@ -1918,7 +1918,7 @@ public class ChaosAssemblyLine_MachineRecipe_Normal {
                     requiredFluid(MoltenList.Molten_Hastelloy_X, 144 * 8),
                     requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 8),
                     requiredFluid(FluidList.Lubricant, 1000 * 16))
-                .itemOutputs(setStackSize(MultiMachineControllerList.Clarifier_Purification_Unit, 1))
+                .itemOutputs(setStackSize(MultiMachineControllerList.Ozonation_Purification_Unit, 1))
                 .eut(RECIPE_LuV)
                 .duration(60 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);

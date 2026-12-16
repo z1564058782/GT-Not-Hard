@@ -195,6 +195,7 @@ public class FineWireList {
     public static final ItemStack Fine_Universium_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19139);
     public static final ItemStack Fine_Eternity_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19141);
     public static final ItemStack Fine_Magmatter_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19143);
+    public static final ItemStack Fine_Six_Phased_Copper_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19147);
     public static final ItemStack Fine_Mellion_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19148);
     public static final ItemStack Fine_Creon_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19149);
     public static final ItemStack Fine_Hot_Proto_Halkonite_Steel_Wire = getModItem(
@@ -430,12 +431,12 @@ public class FineWireList {
         Fine_Thorium_Wire, Fine_Uranium_235_Wire, Fine_Uranium_238_Wire, Fine_Plutonium_239_Wire,
         Fine_Plutonium_241_Wire, Fine_Americium_Wire, Fine_Purified_Tengam_Wire, Fine_Attuned_Tengam_Wire,
         Fine_Neutronium_Wire, Fine_Superconductor_Base_UIV_Wire, Fine_Superconductor_Base_UMV_Wire,
-        Fine_Universium_Wire, Fine_Eternity_Wire, Fine_Magmatter_Wire, Fine_Mellion_Wire, Fine_Creon_Wire,
-        Fine_Hot_Proto_Halkonite_Steel_Wire, Fine_Proto_Halkonite_Steel_Wire, Fine_Hot_Exo_Halkonite_Steel_Wire,
-        Fine_Exo_Halkonite_Steel_Wire, Fine_Shijima_Wire, Fine_Churitsu_Wire, Fine_Bronze_Wire, Fine_Brass_Wire,
-        Fine_Invar_Wire, Fine_Electrum_Wire, Fine_Cast_Iron_Wire, Fine_Steel_Wire, Fine_Stainless_Steel_Wire,
-        Fine_Pig_Iron_Wire, Fine_Red_Alloy_Wire, Fine_Blue_Alloy_Wire, Fine_Cupronickel_Wire, Fine_Nichrome_Wire,
-        Fine_Kanthal_Wire, Fine_Magnalium_Wire, Fine_Soldering_Alloy_Wire, Fine_Battery_Alloy_Wire,
+        Fine_Universium_Wire, Fine_Eternity_Wire, Fine_Magmatter_Wire, Fine_Six_Phased_Copper_Wire, Fine_Mellion_Wire,
+        Fine_Creon_Wire, Fine_Hot_Proto_Halkonite_Steel_Wire, Fine_Proto_Halkonite_Steel_Wire,
+        Fine_Hot_Exo_Halkonite_Steel_Wire, Fine_Exo_Halkonite_Steel_Wire, Fine_Shijima_Wire, Fine_Churitsu_Wire,
+        Fine_Bronze_Wire, Fine_Brass_Wire, Fine_Invar_Wire, Fine_Electrum_Wire, Fine_Cast_Iron_Wire, Fine_Steel_Wire,
+        Fine_Stainless_Steel_Wire, Fine_Pig_Iron_Wire, Fine_Red_Alloy_Wire, Fine_Blue_Alloy_Wire, Fine_Cupronickel_Wire,
+        Fine_Nichrome_Wire, Fine_Kanthal_Wire, Fine_Magnalium_Wire, Fine_Soldering_Alloy_Wire, Fine_Battery_Alloy_Wire,
         Fine_Tungstensteel_Wire, Fine_Osmiridium_Wire, Fine_Sunnarium_Wire, Fine_Adamantium_Wire,
         Fine_Fluxed_Electrum_Wire, Fine_Enderium_Wire, Fine_Infused_Gold_Wire, Fine_Naquadah_Wire,
         Fine_Naquadah_Alloy_Wire, Fine_Enriched_Naquadah_Wire, Fine_Naquadria_Wire, Fine_Duranium_Wire,

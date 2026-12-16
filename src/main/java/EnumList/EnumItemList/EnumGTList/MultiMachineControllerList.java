@@ -207,7 +207,7 @@ public class MultiMachineControllerList {
     public static final ItemStack TFFT = getModItem(GregTech.ID, "gt.blockmachines", 1L, 13104);
     public static final ItemStack Lapotronic_Supercapacitor = getModItem(GregTech.ID, "gt.blockmachines", 1L, 13106);
     public static final ItemStack Miniature_Wormhole_Generator = getModItem(GregTech.ID, "gt.blockmachines", 1L, 13115);
-    public static final ItemStack Mega_Oil_Cracker = getModItem(GregTech.ID, "gt.blockmachines", 1L, 13367);
+    public static final ItemStack Mega_Oil_Cracker = getModItem(GregTech.ID, "gt.blockmachines", 1L, 15569);
     public static final ItemStack Advanced_Assembly_Line = getModItem(GregTech.ID, "gt.blockmachines", 1L, 13532);
     public static final ItemStack Dyson_Swarm_Ground_Unit = getModItem(GregTech.ID, "gt.blockmachines", 1L, 14001);
     public static final ItemStack Space_Elevator = getModItem(GregTech.ID, "gt.blockmachines", 1L, 14003);

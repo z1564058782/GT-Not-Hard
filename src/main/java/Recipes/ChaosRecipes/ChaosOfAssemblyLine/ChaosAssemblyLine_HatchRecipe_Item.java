@@ -1,7 +1,13 @@
 package Recipes.ChaosRecipes.ChaosOfAssemblyLine;
 
 import static Recipes.ChaosRecipes.ChaosRecipeMap.AssemblyLineItemRecipe;
+import static gregtech.api.enums.TierEU.RECIPE_EV;
+import static gregtech.api.enums.TierEU.RECIPE_HV;
+import static gregtech.api.enums.TierEU.RECIPE_IV;
+import static gregtech.api.enums.TierEU.RECIPE_LV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
+import static gregtech.api.enums.TierEU.RECIPE_MAX;
+import static gregtech.api.enums.TierEU.RECIPE_MV;
 import static gregtech.api.enums.TierEU.RECIPE_UEV;
 import static gregtech.api.enums.TierEU.RECIPE_UHV;
 import static gregtech.api.enums.TierEU.RECIPE_UIV;
@@ -14,28 +20,12 @@ import static util.ChaosAssemblyRecipeBuilder.requiredFluid;
 import static util.Utils.getMaterialInput;
 import static util.Utils.setStackSize;
 
-import net.minecraft.item.ItemStack;
-
 import EnumList.EnumFluidList.FluidList;
-import EnumList.EnumFluidList.GasList;
 import EnumList.EnumItemList.EnumGTList.CircuitList;
-import EnumList.EnumItemList.EnumGTList.GTBlockList;
 import EnumList.EnumItemList.EnumGTList.GTItemList;
-import EnumList.EnumItemList.EnumGTList.GTPPList;
 import EnumList.EnumItemList.EnumGTList.HatchList;
-import EnumList.EnumItemList.EnumGTList.MachineList;
 import EnumList.EnumItemList.EnumGTList.MultiMachineCasingList;
-import EnumList.EnumItemList.EnumGTList.MultiMachineControllerList;
 import EnumList.EnumItemList.EnumGTList.WireList;
-import EnumList.EnumItemList.EnumModList.AE2FluidCraftingList;
-import EnumList.EnumItemList.EnumModList.AmunRaList;
-import EnumList.EnumItemList.EnumModList.Appliedenergistics2List;
-import EnumList.EnumItemList.EnumModList.GTNHIntergalacticList;
-import EnumList.EnumItemList.EnumModList.GTNHLanthanidesList;
-import EnumList.EnumItemList.EnumModList.GoodGeneratorList;
-import EnumList.EnumItemList.EnumModList.OpenComputersList;
-import EnumList.EnumItemList.EnumModList.TecTechList;
-import EnumList.EnumItemList.EnumOreProductList.GemList;
 import EnumList.EnumItemList.EnumOreProductList.IngotList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
@@ -51,41 +41,20 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Antimatter_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 16),
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 + 8),
-                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 32),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 * 2),
+                setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 4),
 
-                setStackSize(GemList.Nether_Star.copy(), 64 * 6 + 8),
-
-                setStackSize(HatchList.Output_Hatch_UIV.copy(), 1),
-
-                setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 3 + 8),
-                setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 48),
-                setStackSize(IngotList.Bedrockium_Ingot.copy(), 64 * 2 + 48),
-                setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 32),
-                setStackSize(IngotList.Cobalt_Ingot.copy(), 64),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 19 + 24),
-
-                setStackSize(IngotList.Draconium_Ingot.copy(), 64 * 5 + 32),
-                setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 64 * 8),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 5 + 4),
-                setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64 * 16),
+                // Ingot List
+                setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 4),
                 setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 9),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 48),
-
-                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 5 + 20),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 21 + 16),
-                setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 5 + 8),
-                setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 10 + 8),
-
-                setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 3),
-                setStackSize(IngotList.Tritanium_Ingot.copy(), 64 * 5),
-
-                setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 8))
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64),
+                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 6),
+                setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 6),
+                setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 4))
             .fluidInputs(
-                requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 33),
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 12 + 24)),
-                requiredFluid(FluidList.Protomatter, 250))
+                requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 64),
+                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 13)))
             .itemOutputs(setStackSize(HatchList.Antimatter_Hatch.copy(), 1))
             .eut(RECIPE_UIV)
             .duration(300 * SECONDS)
@@ -97,35 +66,19 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Auto_Taping_Maintenance_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 6),
-                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 8),
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 16),
-                getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
-                getMaterialInput(OrePrefixes.circuit, Materials.EV, 16),
-
-                setStackSize(CircuitList.Advanced_SMD_Capacitor.copy(), 8),
-                setStackSize(CircuitList.Advanced_SMD_Diode.copy(), 8),
-                setStackSize(CircuitList.Advanced_SMD_Resistor.copy(), 8),
-                setStackSize(CircuitList.Advanced_SMD_Transistor.copy(), 8),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 64),
                 setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64),
-                setStackSize(CircuitList.High_Power_IC_Chip.copy(), 64),
-                setStackSize(CircuitList.Multilayer_Fiber_Reinforced_Circuit_Board.copy(), 1),
 
-                setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                setStackSize(IngotList.Americium_Ingot.copy(), 64 * 4 + 40),
-                setStackSize(IngotList.Carbon_Ingot.copy(), 32),
-                setStackSize(IngotList.HSSS_Ingot.copy(), 64 + 8),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 2),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 18),
-                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 + 4),
-
-                setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
-                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 26),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 40),
+                // Ingot List
+                setStackSize(IngotList.Americium_Ingot.copy(), 64 * 5),
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64),
+                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64),
+                setStackSize(IngotList.Naquadah_Ingot.copy(), 64),
+                setStackSize(IngotList.Naquadria_Ingot.copy(), 64),
+                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 2),
                 setStackSize(IngotList.Platinum_Ingot.copy(), 8),
-                setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 32),
-
+                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
                 setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 16))
             .itemOutputs(setStackSize(HatchList.Auto_Taping_Maintenance_Hatch.copy(), 1))
             .eut(RECIPE_UV)
@@ -138,23 +91,18 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Beam_Input_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
 
-                setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                setStackSize(GTNHLanthanidesList.Capillary_Exchange.copy(), 2),
-
-                setStackSize(IngotList.HSSS_Ingot.copy(), 15),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 2),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
-                setStackSize(IngotList.Mu_metal_Ingot.copy(), 8),
-                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
-                setStackSize(IngotList.Osmiridium_Ingot.copy(), 1),
-
-                setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
-                setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 + 1),
-                setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 8),
-                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
+                // Ingot List
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 6),
+                setStackSize(IngotList.Osmiridium_Ingot.copy(), 2),
+                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                setStackSize(IngotList.Titanium_Ingot.copy(), 12),
+                setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 16),
+                setStackSize(IngotList.Tungstensteel_Ingot.copy(), 8),
+                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 6))
             .itemOutputs(setStackSize(HatchList.Beam_Input_Hatch.copy(), 1))
             .eut(RECIPE_LuV)
             .duration(120 * SECONDS)
@@ -166,25 +114,19 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Beam_Output_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 6),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.IV, 16),
+                setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 16),
 
-                setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                setStackSize(GTNHLanthanidesList.Capillary_Exchange.copy(), 4),
-
-                setStackSize(IngotList.HSSS_Ingot.copy(), 38),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 8),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 6),
-                setStackSize(IngotList.Mu_metal_Ingot.copy(), 12),
-                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
-                setStackSize(IngotList.Osmiridium_Ingot.copy(), 1),
-
-                setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 32),
-                setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 + 1),
-                setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 8),
-                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 8),
-
-                setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 8))
+                // Ingot List
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 10),
+                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 12),
+                setStackSize(IngotList.Osmiridium_Ingot.copy(), 2),
+                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                setStackSize(IngotList.Titanium_Ingot.copy(), 24),
+                setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 16),
+                setStackSize(IngotList.Tungstensteel_Ingot.copy(), 16),
+                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 16))
             .itemOutputs(setStackSize(HatchList.Beam_Output_Hatch.copy(), 1))
             .eut(RECIPE_LuV)
             .duration(240 * SECONDS)
@@ -198,44 +140,20 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Bose_Einstein_Condensate_Hatch.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 10),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 1),
 
-                    setStackSize(GemList.Nether_Star.copy(), 16),
-
-                    setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 2),
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
-                    setStackSize(GTNHLanthanidesList.Capillary_Exchange.copy(), 6),
-
+                    // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
-                    setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 24),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 28),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 32),
-                    setStackSize(IngotList.Churitsu_Ingot.copy(), 5),
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 53),
-
                     setStackSize(IngotList.Hypogen_Ingot.copy(), 1),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 10),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 16),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 7),
-                    setStackSize(IngotList.Mu_metal_Ingot.copy(), 20),
-                    setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 6),
-
-                    setStackSize(IngotList.Osmiridium_Ingot.copy(), 2),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 13),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 2),
-                    setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 48),
                     setStackSize(IngotList.Shijima_Ingot.copy(), 5),
-                    setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 2 + 2),
-
-                    setStackSize(IngotList.Tairitsu_Ingot.copy(), 5),
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 + 32),
-                    setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 16),
-                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 10),
-
-                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 8))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 2))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9 + 8)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9)))
                 .itemOutputs(setStackSize(HatchList.Bose_Einstein_Condensate_Hatch.copy(), 1))
                 .eut(RECIPE_UIV)
                 .duration(30 * SECONDS)
@@ -247,34 +165,19 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Nanite_Tier_Detector_Hatch.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 8),
 
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 2 + 18),
-
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
-                    setStackSize(HatchList.Electrode_Detector_Hatch.copy(), 1),
-
-                    setStackSize(IngotList.Arceus_Alloy_2B_Ingot.copy(), 16),
+                    // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 16),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 20),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 32),
-                    setStackSize(IngotList.Churitsu_Ingot.copy(), 4),
-                    setStackSize(IngotList.Cinobite_A243_Ingot.copy(), 16),
-
                     setStackSize(IngotList.Hypogen_Ingot.copy(), 2),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 8),
-                    setStackSize(IngotList.Lafium_Compound_Ingot.copy(), 16),
-                    setStackSize(IngotList.Neutronium_Ingot.copy(), 16),
-                    setStackSize(IngotList.Pikyonium_64B_Ingot.copy(), 16),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64),
-
                     setStackSize(IngotList.Shijima_Ingot.copy(), 4),
-                    setStackSize(IngotList.Tairitsu_Ingot.copy(), 4),
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 40))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 4),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 8 + 36)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9)))
                 .itemOutputs(setStackSize(HatchList.Nanite_Tier_Detector_Hatch.copy(), 1))
                 .eut(RECIPE_UIV)
                 .duration(30 * SECONDS)
@@ -286,52 +189,20 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Bose_Einstein_Condensate_Detector_Hatch.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 10),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 8),
 
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 2 + 34),
-
-                    setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 2),
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 3),
-
-                    setStackSize(GTNHLanthanidesList.Capillary_Exchange.copy(), 6),
-
-                    setStackSize(HatchList.Electrode_Detector_Hatch.copy(), 1),
-
-                    setStackSize(IngotList.Arceus_Alloy_2B_Ingot.copy(), 16),
+                    // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 48),
-                    setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 64 + 24),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 64 + 32),
-                    setStackSize(IngotList.Churitsu_Ingot.copy(), 28),
-                    setStackSize(IngotList.Cinobite_A243_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 53),
                     setStackSize(IngotList.Hypogen_Ingot.copy(), 3),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 10),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 24),
-                    setStackSize(IngotList.Lafium_Compound_Ingot.copy(), 16),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 7),
-
-                    setStackSize(IngotList.Mu_metal_Ingot.copy(), 20),
-                    setStackSize(IngotList.Neutronium_Ingot.copy(), 16),
-                    setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 6),
-                    setStackSize(IngotList.Osmiridium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Pikyonium_64B_Ingot.copy(), 16),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 13),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 3),
-
-                    setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 48),
                     setStackSize(IngotList.Shijima_Ingot.copy(), 12),
-                    setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 * 2 + 2),
-                    setStackSize(IngotList.Tairitsu_Ingot.copy(), 12),
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 2),
-
-                    setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 16),
-                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 10),
-
-                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 8))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 2))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 20),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 25 + 44)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 26)))
                 .itemOutputs(setStackSize(HatchList.Bose_Einstein_Condensate_Detector_Hatch.copy(), 1))
                 .eut(RECIPE_UIV)
                 .duration(30 * SECONDS)
@@ -343,25 +214,23 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Line_Of_Sight_Connector_Hatch.copy(), 0),
 
-                    setStackSize(GemList.Nether_Star.copy(), 13),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 56),
+                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 6),
+                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 4),
 
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
+                    // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 28),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 32),
-                    setStackSize(IngotList.Churitsu_Ingot.copy(), 1),
+                    setStackSize(IngotList.Enriched_Naquadah_Ingot.copy(), 20),
                     setStackSize(IngotList.Hypogen_Ingot.copy(), 16),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64 + 16),
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 22),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 2),
-
                     setStackSize(IngotList.Shijima_Ingot.copy(), 1),
-                    setStackSize(IngotList.Tairitsu_Ingot.copy(), 1),
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 56),
-
-                    setStackSize(MultiMachineCasingList.Dimensional_Bridge.copy(), 2))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 12),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 8 + 54)))
+                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 11)))
                 .itemOutputs(setStackSize(HatchList.Line_Of_Sight_Connector_Hatch.copy(), 1))
                 .eut(RECIPE_UIV)
                 .duration(30 * SECONDS)
@@ -373,15 +242,14 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Teleportation_Node_Controller_Hatch.copy(), 0),
 
-                    setStackSize(Appliedenergistics2List.ME_Controller.copy(), 1),
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-                    setStackSize(HatchList.Degasser_Control_Hatch.copy(), 1),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
 
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 16),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 32),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 16),
-
-                    setStackSize(MachineList.Teleporter.copy(), 1))
+                    // Ingot List
+                    setStackSize(IngotList.Infinity_Ingot.copy(), 20),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 14),
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 8))
                 .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 64 * 8))
                 .itemOutputs(setStackSize(HatchList.Teleportation_Node_Controller_Hatch.copy(), 1))
                 .eut(RECIPE_UIV)
@@ -395,37 +263,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Bulk_Catalyst_Housing.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 21),
-                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 16),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 32),
 
-                setStackSize(GemList.Nether_Star.copy(), 64 + 26),
-
-                setStackSize(GTBlockList.Machine_Hull_UEV.copy(), 2),
-
-                setStackSize(GTPPList.Quantum_Anomaly.copy(), 4),
-
-                setStackSize(IngotList.Abyssal_Alloy_Ingot.copy(), 64 * 2),
-                setStackSize(IngotList.Americium_Ingot.copy(), 64 * 3 + 51),
+                // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 48),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 70),
-                setStackSize(IngotList.Draconium_Ingot.copy(), 64 + 36),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 52),
-
-                setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64 * 36),
-                setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 19 + 8),
+                setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 19 + 16),
                 setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 8),
                 setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 + 24),
-                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 4 + 17),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3 + 56),
-
-                setStackSize(IngotList.Octiron_Ingot.copy(), 64 * 4),
-                setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 3 + 24),
-                setStackSize(IngotList.Quantum_Ingot.copy(), 32),
-                setStackSize(IngotList.Tritanium_Ingot.copy(), 64))
-            .fluidInputs(
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 4 + 24)))
+                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 4 + 17))
+            .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 4 + 24)))
             .itemOutputs(setStackSize(HatchList.Bulk_Catalyst_Housing.copy(), 1))
             .eut(RECIPE_UEV)
             .duration(30 * SECONDS)
@@ -437,23 +284,12 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Cloud_Computation_Client_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UXV, 1),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
+                setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 4),
 
-                setStackSize(GTBlockList.Optical_Fiber_Cable.copy(), 64),
-
-                setStackSize(GTItemList.Energised_Tesseract.copy(), 1),
-
-                setStackSize(HatchList.Optical_Reception_Connector.copy(), 1),
-
-                setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 9),
-                setStackSize(IngotList.Shirabon_Ingot.copy(), 16),
-
-                setStackSize(MultiMachineControllerList.Static_Network_Switch_With_QoS.copy(), 1),
-
-                setStackSize(OpenComputersList.Internet_Card.copy(), 1))
-            .fluidInputs(
-                requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 500),
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 9))
+                // Ingot List
+                setStackSize(IngotList.Shirabon_Ingot.copy(), 16))
             .itemOutputs(setStackSize(HatchList.Cloud_Computation_Client_Hatch.copy(), 1))
             .eut(RECIPE_UMV)
             .duration(30 * SECONDS)
@@ -465,23 +301,12 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Cloud_Computation_Server_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UXV, 1),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
+                setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 4),
 
-                setStackSize(GTBlockList.Optical_Fiber_Cable.copy(), 64),
-
-                setStackSize(GTItemList.Energised_Tesseract.copy(), 1),
-
-                setStackSize(HatchList.Optical_Transmission_Connector.copy(), 1),
-
-                setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 9),
-                setStackSize(IngotList.Shirabon_Ingot.copy(), 16),
-
-                setStackSize(MultiMachineControllerList.Static_Network_Switch_With_QoS.copy(), 1),
-
-                setStackSize(OpenComputersList.Internet_Card.copy(), 1))
-            .fluidInputs(
-                requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 500),
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 9))
+                // Ingot List
+                setStackSize(IngotList.Shirabon_Ingot.copy(), 16))
             .itemOutputs(setStackSize(HatchList.Cloud_Computation_Server_Hatch.copy(), 1))
             .eut(RECIPE_UMV)
             .duration(30 * SECONDS)
@@ -493,14 +318,12 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Crafting_Input_Bus_ME.copy(), 0),
 
-                setStackSize(Appliedenergistics2List.ME_Controller.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Interface.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Storage_Component_4096k.copy(), 1),
-                setStackSize(Appliedenergistics2List.Pattern_Capacity_Card.copy(), 3),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.IV, 36),
 
-                setStackSize(HatchList.Stocking_Input_Bus_ME.copy(), 1),
-
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 8))
+                // Ingot List
+                setStackSize(IngotList.Platinum_Ingot.copy(), 14),
+                setStackSize(IngotList.Titanium_Ingot.copy(), 64 + 29))
             .itemOutputs(setStackSize(HatchList.Crafting_Input_Bus_ME.copy(), 1))
             .eut(RECIPE_LuV)
             .duration(30 * SECONDS)
@@ -512,21 +335,17 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Data_Orb_Repository.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 32),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.IV, 64 + 40),
 
-                setStackSize(GTItemList.Data_Orb.copy(), 32),
-                setStackSize(GTItemList.Field_Generator_EV.copy(), 4),
-
-                setStackSize(GTPPList.Energy_Core_EV.copy(), 2),
-                setStackSize(GTPPList.Integral_Framework_III.copy(), 2),
-
-                setStackSize(IngotList.Arcanite_Ingot.copy(), 8),
-                setStackSize(IngotList.Babbit_Alloy_Ingot.copy(), 64),
-                setStackSize(IngotList.Energy_Crystal_Ingot.copy(), 8),
-                setStackSize(IngotList.Inconel_625_Ingot.copy(), 8),
-                setStackSize(IngotList.Pikyonium_64B_Ingot.copy(), 8),
+                // Ingot List
+                setStackSize(IngotList.Cinobite_A243_Ingot.copy(), 32),
+                setStackSize(IngotList.Iridium_Ingot.copy(), 16),
+                setStackSize(IngotList.Pikyonium_64B_Ingot.copy(), 56),
+                setStackSize(IngotList.Platinum_Ingot.copy(), 64 * 2),
+                setStackSize(IngotList.Titanium_Ingot.copy(), 11),
                 setStackSize(IngotList.Trinium_Naquadah_Carbonite_Ingot.copy(), 2),
-
+                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 8),
                 setStackSize(IngotList.Zeron_100_Ingot.copy(), 18))
             .itemOutputs(setStackSize(HatchList.Data_Orb_Repository.copy(), 1))
             .eut(RECIPE_LuV)
@@ -539,47 +358,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Energized_Wireless_Dynamo_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UXV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.UMV, 20),
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 12),
-                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 32),
-
-                setStackSize(CircuitList.Advanced_SMD_Diode.copy(), 64),
-                setStackSize(CircuitList.ASoC_Wafer.copy(), 32),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3),
+                setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 36),
                 setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 16),
-                setStackSize(CircuitList.UHPIC_Wafer.copy(), 64 * 2),
 
-                setStackSize(GemList.Nether_Star.copy(), 64 * 11 + 8),
-
-                setStackSize(HatchList.Laser_Source_Hatch65536_UMV.copy(), 1),
-
-                setStackSize(IngotList.Astral_Titanium_Ingot.copy(), 64),
-                setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 2),
-                setStackSize(IngotList.Bedrockium_Ingot.copy(), 64 * 2 + 48),
-                setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 64 + 36),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 2 + 24),
-                setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 64 * 8),
-
-                setStackSize(IngotList.Hypogen_Ingot.copy(), 64 * 5 + 36),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 5 + 4),
-                setStackSize(IngotList.Infinity_Ingot.copy(), 40),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 32),
+                // Ingot List
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 6 + 4),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 14 + 16),
-
-                setStackSize(IngotList.Quantium_Ingot.copy(), 64 + 24),
-                setStackSize(IngotList.Quantum_Ingot.copy(), 64),
                 setStackSize(IngotList.Shirabon_Ingot.copy(), 20),
-                setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 2 + 40),
-                setStackSize(IngotList.Titansteel_Ingot.copy(), 64),
-
-                setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
-
-                setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2))
-            .fluidInputs(
-                requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
-                requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 8),
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 3 + 22)))
+                setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 22 + 48))
+            .fluidInputs(requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 8))
             .itemOutputs(setStackSize(HatchList.Energized_Wireless_Dynamo_Hatch.copy(), 1))
             .eut(RECIPE_UMV)
             .duration(30 * SECONDS)
@@ -593,21 +381,14 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_LuV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                    setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Ultra_High_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                    setStackSize(GTItemList.Ludicrous_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 15),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 7),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
+                    // Ingot List
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
                     setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.Superconductor_Base_LuV_Ingot.copy(), 1),
+                    setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
                     setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_LuV.copy(), 1))
                 .eut(RECIPE_LuV)
@@ -620,22 +401,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_ZPM.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Nano_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_ZPM.copy(), 1),
-
-                    setStackSize(GTItemList.ZPM_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Enderium_Ingot.copy(), 6),
-                    setStackSize(IngotList.Europium_Ingot.copy(), 24),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 14),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
+                    // Ingot List
+                    setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                    setStackSize(IngotList.Iridium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20),
-
-                    setStackSize(IngotList.Superconductor_Base_ZPM_Ingot.copy(), 1),
-                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 8))
+                    setStackSize(IngotList.Naquadah_Ingot.copy(), 1))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_ZPM.copy(), 1))
                 .eut(RECIPE_ZPM)
                 .duration(30 * SECONDS)
@@ -647,23 +422,19 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
+                    setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Piko_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UV.copy(), 1),
-
-                    setStackSize(GTItemList.Ultimate_Voltage_Coil.copy(), 2),
-
+                    // Ingot List
                     setStackSize(IngotList.Americium_Ingot.copy(), 48),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 38),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 8),
+                    setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 4),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 12),
                     setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
-
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 22),
-                    setStackSize(IngotList.Superconductor_Base_UV_Ingot.copy(), 1))
+                    setStackSize(IngotList.Osmium_Ingot.copy(), 8))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_UV.copy(), 1))
                 .eut(RECIPE_UV)
                 .duration(40 * SECONDS)
@@ -675,22 +446,15 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UHV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
+                    setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 10),
 
-                    setStackSize(CircuitList.Quantum_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UHV.copy(), 1),
-
-                    setStackSize(GTItemList.Highly_Ultimate_Voltage_Coil.copy(), 2),
-
+                    // Ingot List
                     setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 15),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 4),
-                    setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
-                    setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 12),
-
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 1))
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 39))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_UHV.copy(), 1))
                 .eut(RECIPE_UHV)
                 .duration(50 * SECONDS)
@@ -702,25 +466,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UEV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
+                    setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Femto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GemList.Nether_Star.copy(), 12),
-
-                    setStackSize(GTBlockList.Machine_Hull_UEV.copy(), 1),
-
-                    setStackSize(GTItemList.Extremely_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 8),
+                    // Ingot List
+                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 9),
+                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 4),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
-                    setStackSize(IngotList.Draconium_Ingot.copy(), 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 50),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 39),
-
-                    setStackSize(IngotList.Superconductor_Base_UEV_Ingot.copy(), 1))
-                .fluidInputs(
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    setStackSize(IngotList.Infinity_Ingot.copy(), 58))
+                .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_UEV.copy(), 1))
                 .eut(RECIPE_UEV)
                 .duration(50 * SECONDS)
@@ -732,23 +487,14 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UIV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
+                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Atto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GemList.Nether_Star.copy(), 8),
-
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
-                    setStackSize(GTItemList.Insanely_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 16),
-                    setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 12),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
+                    // Ingot List
+                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 17),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64),
-                    setStackSize(IngotList.Superconductor_Base_UIV_Ingot.copy(), 1),
-
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 48))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 56))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 8),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
@@ -763,25 +509,12 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UMV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
+                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 2),
 
-                    setStackSize(CircuitList.Zepto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UMV.copy(), 1),
-
-                    setStackSize(GTItemList.Mega_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64 + 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 12),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 8),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 48),
-                    setStackSize(IngotList.Superconductor_Base_UMV_Ingot.copy(), 1))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 8),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 12)))
+                    // Ingot List
+                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 56))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_UMV.copy(), 1))
                 .eut(RECIPE_UMV)
                 .duration(50 * SECONDS)
@@ -793,27 +526,15 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Dynamo_Hatch_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 4),
 
-                    setStackSize(CircuitList.Yocto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 1),
-                    setStackSize(GTItemList.Extended_Mega_Ultimate_Voltage_Coil.copy(), 2),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 8),
-
-                    setStackSize(IngotList.Kevlar_Ingot.copy(), 16),
-                    setStackSize(IngotList.Magmatter_Ingot.copy(), 36),
-                    setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 8),
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 36),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.Superconductor_Base_UMV_Ingot.copy(), 2),
-                    setStackSize(IngotList.Universium_Ingot.copy(), 52))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 80))
+                    // Ingot List
+                    setStackSize(IngotList.Kevlar_Ingot.copy(), 20),
+                    setStackSize(IngotList.Magmatter_Ingot.copy(), 41),
+                    setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 12),
+                    setStackSize(IngotList.Universium_Ingot.copy(), 56))
                 .itemOutputs(setStackSize(HatchList.Dynamo_Hatch_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(50 * SECONDS)
@@ -825,23 +546,15 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_LuV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                    setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 4),
 
-                    setStackSize(CircuitList.Ultra_High_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                    setStackSize(GTItemList.Ludicrous_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 15),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 7),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
+                    // Ingot List
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
                     setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Ruridit_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2),
-
-                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 2))
+                    setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_LuV.copy(), 1))
                 .eut(RECIPE_LuV)
                 .duration(20 * SECONDS)
@@ -853,23 +566,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_ZPM.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 8),
 
-                    setStackSize(CircuitList.Nano_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_ZPM.copy(), 1),
-
-                    setStackSize(GTItemList.ZPM_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Enderium_Ingot.copy(), 6),
-                    setStackSize(IngotList.Europium_Ingot.copy(), 24),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 14),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 1),
-                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20),
-
-                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 8),
-
-                    setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4))
+                    // Ingot List
+                    setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                    setStackSize(IngotList.Iridium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                    setStackSize(IngotList.Naquadah_Ingot.copy(), 1),
+                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_ZPM.copy(), 1))
                 .eut(RECIPE_ZPM)
                 .duration(30 * SECONDS)
@@ -881,24 +587,18 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
+                    setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 8),
 
-                    setStackSize(CircuitList.Piko_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UV.copy(), 1),
-
-                    setStackSize(GTItemList.Ultimate_Voltage_Coil.copy(), 2),
-
+                    // Ingot List
                     setStackSize(IngotList.Americium_Ingot.copy(), 48),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 38),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 8),
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 12),
                     setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
-
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 22),
-
-                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 4))
+                    setStackSize(IngotList.Osmium_Ingot.copy(), 8))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_UV.copy(), 1))
                 .eut(RECIPE_UV)
                 .duration(40 * SECONDS)
@@ -910,22 +610,15 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UHV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
+                    setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 24),
 
-                    setStackSize(CircuitList.Quantum_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UHV.copy(), 1),
-
-                    setStackSize(GTItemList.Highly_Ultimate_Voltage_Coil.copy(), 2),
-
+                    // Ingot List
                     setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 15),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 4),
-                    setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
-                    setStackSize(IngotList.Neutronium_Ingot.copy(), 64 + 12),
-
-                    setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 8))
+                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 39))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_UHV.copy(), 1))
                 .eut(RECIPE_UHV)
                 .duration(50 * SECONDS)
@@ -937,25 +630,16 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UEV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
+                    setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 16),
 
-                    setStackSize(CircuitList.Femto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GemList.Nether_Star.copy(), 12),
-
-                    setStackSize(GTBlockList.Machine_Hull_UEV.copy(), 1),
-
-                    setStackSize(GTItemList.Extremely_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 8),
+                    // Ingot List
+                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 9),
+                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 4),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
-                    setStackSize(IngotList.Draconium_Ingot.copy(), 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 50),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 39),
-
-                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8))
-                .fluidInputs(
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    setStackSize(IngotList.Infinity_Ingot.copy(), 58))
+                .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_UEV.copy(), 1))
                 .eut(RECIPE_UEV)
                 .duration(50 * SECONDS)
@@ -967,23 +651,14 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UIV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
+                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 16),
 
-                    setStackSize(CircuitList.Atto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GemList.Nether_Star.copy(), 8),
-
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
-                    setStackSize(GTItemList.Insanely_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 16),
-                    setStackSize(IngotList.Awakened_Draconium_Ingot.copy(), 12),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
+                    // Ingot List
+                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 17),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64),
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 48),
-
-                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 8))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 56))
                 .fluidInputs(
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 8),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
@@ -998,26 +673,12 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UMV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
+                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 16),
 
-                    setStackSize(CircuitList.Zepto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UMV.copy(), 1),
-
-                    setStackSize(GTItemList.Mega_Ultimate_Voltage_Coil.copy(), 2),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64 + 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 12),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 8),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 48),
-
-                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 8))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 8),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 12)))
+                    // Ingot List
+                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 56))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_UMV.copy(), 1))
                 .eut(RECIPE_UMV)
                 .duration(50 * SECONDS)
@@ -1029,28 +690,15 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Energy_Hatch_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 2),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 32),
 
-                    setStackSize(CircuitList.Yocto_Power_IC_Chip.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 1),
-                    setStackSize(GTItemList.Extended_Mega_Ultimate_Voltage_Coil.copy(), 2),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 8),
-
-                    setStackSize(IngotList.Kevlar_Ingot.copy(), 16),
-                    setStackSize(IngotList.Magmatter_Ingot.copy(), 36),
-                    setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 8),
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 36),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.Universium_Ingot.copy(), 52),
-
-                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 80))
+                    // Ingot List
+                    setStackSize(IngotList.Kevlar_Ingot.copy(), 20),
+                    setStackSize(IngotList.Magmatter_Ingot.copy(), 41),
+                    setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 16),
+                    setStackSize(IngotList.Universium_Ingot.copy(), 56))
                 .itemOutputs(setStackSize(HatchList.Energy_Hatch_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(50 * SECONDS)
@@ -1063,35 +711,20 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Filtered_Beam_Output_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 32),
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 6),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 64 + 3),
+                setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
 
-                setStackSize(GemList.Nether_Star.copy(), 32),
-
-                setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                setStackSize(GTItemList.Activated_Carbon_Filter_Mesh.copy(), 32),
-
-                setStackSize(GTNHLanthanidesList.Capillary_Exchange.copy(), 4),
-
+                // Ingot List
                 setStackSize(IngotList.Americium_Ingot.copy(), 64 * 6),
-                setStackSize(IngotList.HSSS_Ingot.copy(), 38),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 3 + 16),
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 22),
-                setStackSize(IngotList.Mu_metal_Ingot.copy(), 12),
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 26),
                 setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 2 + 16),
-
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 8 + 16),
                 setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 3 + 8),
-                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
-                setStackSize(IngotList.Osmiridium_Ingot.copy(), 1),
-                setStackSize(IngotList.Ruridit_Ingot.copy(), 64 + 32),
-
-                setStackSize(IngotList.Soldering_Alloy_Ingot.copy(), 64 + 1),
-                setStackSize(IngotList.Tungstencarbide_Ingot.copy(), 8),
-                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 8),
-
-                setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 8))
+                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 12),
+                setStackSize(IngotList.Osmiridium_Ingot.copy(), 2),
+                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 16))
             .itemOutputs(setStackSize(HatchList.Filtered_Beam_Output_Hatch.copy(), 1))
             .eut(RECIPE_UV)
             .duration(60 * SECONDS)
@@ -1103,36 +736,23 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Nanite_Containment_Bus.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 21),
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 16),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UV, 64 * 2 + 42),
+                setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 16),
+                setStackSize(GTItemList.Carbon_Nanites.copy(), 16),
+                setStackSize(GTItemList.Neutronium_Nanites.copy(), 16),
 
-                setStackSize(AmunRaList.Nanite_Control_Module.copy(), 4),
-
-                setStackSize(GemList.Nether_Star.copy(), 46),
-
-                setStackSize(GTBlockList.Machine_Hull_UHV.copy(), 1),
-
-                setStackSize(HatchList.Input_Bus_UHV.copy(), 1),
-
-                setStackSize(IngotList.Bedrockium_Ingot.copy(), 64 + 36),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 5 + 40),
-                setStackSize(IngotList.Enriched_Naquadah_Alloy_Ingot.copy(), 36),
-                setStackSize(IngotList.Europium_Ingot.copy(), 64 * 2 + 3),
-                setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 64 * 4),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 4 + 8),
-
-                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 28),
-                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 44),
-                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 3 + 24),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 8 + 8),
-                setStackSize(IngotList.Osmiridium_Ingot.copy(), 16),
-
-                setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 3),
-                setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 2))
-            .fluidInputs(
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 16))
+                // Ingot List
+                setStackSize(IngotList.Bedrockium_Ingot.copy(), 64 * 4),
+                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 8 + 28),
+                setStackSize(IngotList.Enriched_Naquadah_Alloy_Ingot.copy(), 64 + 36),
+                setStackSize(IngotList.Europium_Ingot.copy(), 64 * 4 + 6),
+                setStackSize(IngotList.Infinity_Ingot.copy(), 4),
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64 + 8),
+                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 + 24),
+                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 9 + 6),
+                setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 3))
+            .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 32))
             .itemOutputs(setStackSize(HatchList.Nanite_Containment_Bus.copy(), 1))
             .eut(RECIPE_UHV)
             .duration(30 * SECONDS)
@@ -1144,24 +764,20 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Quantum_Uplink_ME_Connector_Hatch.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 6),
-                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 8),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 38),
 
-                setStackSize(AE2FluidCraftingList.ME_Dual_Interface.copy(), 1),
-
-                setStackSize(Appliedenergistics2List.Blank_Pattern.copy(), 64),
-                setStackSize(Appliedenergistics2List.ME_Pattern_Terminal.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Storage_Component_16384k.copy(), 1),
-
-                setStackSize(HatchList.Optical_Reception_Connector.copy(), 1),
-
+                // Ingot List
                 setStackSize(IngotList.Americium_Ingot.copy(), 64 * 2 + 16),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 20),
+                setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 1),
+                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 1),
+                setStackSize(IngotList.Iridium_Ingot.copy(), 23),
                 setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 6),
                 setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 32),
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 61),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 57))
+                setStackSize(IngotList.Neutronium_Ingot.copy(), 57),
+                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
+                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8))
             .itemOutputs(setStackSize(HatchList.Quantum_Uplink_ME_Connector_Hatch.copy(), 1))
             .eut(RECIPE_UV)
             .duration(60 * SECONDS)
@@ -1173,29 +789,17 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Wireless_Assembly_line_Reception_Connector.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 2),
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 18),
+                setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 16),
 
-                setStackSize(GemList.Nether_Star.copy(), 16),
-
-                setStackSize(GTBlockList.Optical_Fiber_Cable.copy(), 64),
-
-                setStackSize(HatchList.Assembly_line_Reception_Connector.copy(), 1),
-
+                // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 8),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
-                setStackSize(IngotList.Draconium_Ingot.copy(), 18),
+                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 + 1),
                 setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64),
                 setStackSize(IngotList.Infinity_Ingot.copy(), 50),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 4 + 32),
-
-                setStackSize(IngotList.Quantium_Ingot.copy(), 39),
-
-                setStackSize(MultiMachineControllerList.Data_Bank.copy(), 1),
-
-                setStackSize(OpenComputersList.Internet_Card.copy(), 1))
-            .fluidInputs(
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 44))
+                setStackSize(IngotList.Naquadah_Ingot.copy(), 8))
+            .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 44))
             .itemOutputs(setStackSize(HatchList.Wireless_Assembly_line_Reception_Connector.copy(), 1))
             .eut(RECIPE_UEV)
             .duration(30 * SECONDS)
@@ -1207,29 +811,17 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Wireless_Data_Bank_Transmission_Connector.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 2),
-                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UHV, 18),
+                setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 16),
 
-                setStackSize(GemList.Nether_Star.copy(), 16),
-
-                setStackSize(GTBlockList.Optical_Fiber_Cable.copy(), 64),
-
-                setStackSize(HatchList.Data_Bank_Transmission_Connector.copy(), 1),
-
+                // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 8),
-                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64),
-                setStackSize(IngotList.Draconium_Ingot.copy(), 18),
+                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 + 1),
                 setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64),
                 setStackSize(IngotList.Infinity_Ingot.copy(), 50),
-                setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 4 + 32),
-
-                setStackSize(IngotList.Quantium_Ingot.copy(), 36),
-
-                setStackSize(MultiMachineControllerList.Data_Bank.copy(), 1),
-
-                setStackSize(OpenComputersList.Internet_Card.copy(), 1))
-            .fluidInputs(
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 44))
+                setStackSize(IngotList.Naquadah_Ingot.copy(), 8))
+            .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 44))
             .itemOutputs(setStackSize(HatchList.Wireless_Data_Bank_Transmission_Connector.copy(), 1))
             .eut(RECIPE_UEV)
             .duration(30 * SECONDS)
@@ -1239,543 +831,1269 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
         {
             // 1A Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Energy_Hatch_ULV,
-                    HatchList.Energy_Hatch_LV.copy(), HatchList.Energy_Hatch_MV.copy(),
-                    HatchList.Energy_Hatch_HV.copy(), HatchList.Energy_Hatch_EV.copy(),
-                    HatchList.Energy_Hatch_IV.copy(), HatchList.Energy_Hatch_LuV.copy(),
-                    HatchList.Energy_Hatch_ZPM.copy(), HatchList.Energy_Hatch_UV.copy(),
-                    HatchList.Energy_Hatch_UHV.copy(), HatchList.Energy_Hatch_UEV.copy(),
-                    HatchList.Energy_Hatch_UIV.copy(), HatchList.Energy_Hatch_UMV.copy(),
-                    HatchList.Energy_Hatch_UXV.copy() };
+                // "ULV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#37")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_ULV.copy(), 0),
 
-                final ItemStack[] Circuit_List = new ItemStack[] {
-                    getMaterialInput(OrePrefixes.circuit, Materials.LV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.MV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.HV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.EV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.MAX, 4) };
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.ULV, 9),
 
-                final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] { HatchList.Wireless_Energy_Hatch_ULV.copy(),
-                    HatchList.Wireless_Energy_Hatch_LV.copy(), HatchList.Wireless_Energy_Hatch_MV.copy(),
-                    HatchList.Wireless_Energy_Hatch_HV.copy(), HatchList.Wireless_Energy_Hatch_EV.copy(),
-                    HatchList.Wireless_Energy_Hatch_IV.copy(), HatchList.Wireless_Energy_Hatch_LuV.copy(),
-                    HatchList.Wireless_Energy_Hatch_ZPM.copy(), HatchList.Wireless_Energy_Hatch_UV.copy(),
-                    HatchList.Wireless_Energy_Hatch_UHV.copy(), HatchList.Wireless_Energy_Hatch_UEV.copy(),
-                    HatchList.Wireless_Energy_Hatch_UIV.copy(), HatchList.Wireless_Energy_Hatch_UMV.copy(),
-                    HatchList.Wireless_Energy_Hatch_UXV.copy() };
+                        // Ingot List
+                        setStackSize(IngotList.Cast_Iron_Ingot.copy(), 8),
+                        setStackSize(IngotList.Iron_Ingot.copy(), 1),
+                        setStackSize(IngotList.Lead_Ingot.copy(), 11))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_ULV.copy(), 1))
+                    .eut(RECIPE_LV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier
-                    < 14; Wireless_Energy_Hatch_Tier++) {
-                    ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#37")
-                        .itemInputsUnsafe(
-                            GTUtility.getIntegratedCircuit(1),
-                            setStackSize(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier], 0),
+                // "LV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#38")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_LV.copy(), 0),
 
-                            Energy_Hatch[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GoodGeneratorList.Ameliorated_Superconduct_Coil.copy(), 1),
-                            setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 1),
-                            setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.LV, 9),
 
-                            setStackSize(TecTechList.High_Power_Casing.copy(), 2),
-                            setStackSize(IngotList.SpaceTime_Ingot.copy(), 1),
-                            setStackSize(IngotList.Infinity_Ingot.copy(), 9),
-                            Circuit_List[Wireless_Energy_Hatch_Tier],
+                        // Ingot List
+                        setStackSize(IngotList.Iron_Ingot.copy(), 1),
+                        setStackSize(IngotList.Steel_Ingot.copy(), 12),
+                        setStackSize(IngotList.Tin_Ingot.copy(), 2))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_LV.copy(), 1))
+                    .eut(RECIPE_MV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                            setStackSize(GTItemList.Energised_Tesseract.copy(), 1))
-                        .fluidInputs(
-                            requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 500),
-                            requiredFluid(FluidList.Mutated_Living_Solder, 144 * 9))
-                        .itemOutputs(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier])
-                        .eut(RECIPE_UMV)
-                        .duration(20 * SECONDS)
-                        .addTo(AssemblyLineItemRecipe);
-                }
+                // "MV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#39")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_MV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.MV, 9),
+
+                        // Ingot List
+                        setStackSize(IngotList.Aluminium_Ingot.copy(), 12),
+                        setStackSize(IngotList.Steel_Ingot.copy(), 1))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_MV.copy(), 1))
+                    .eut(RECIPE_HV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "HV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#40")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_HV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.HV, 9),
+
+                        // Ingot List
+                        setStackSize(IngotList.Stainless_Steel_Ingot.copy(), 8),
+                        setStackSize(IngotList.Steel_Ingot.copy(), 1))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_HV.copy(), 1))
+                    .eut(RECIPE_EV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "EV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#41")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_EV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.EV, 9),
+
+                        // Ingot List
+                        setStackSize(IngotList.Titanium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 4))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_EV.copy(), 1))
+                    .eut(RECIPE_IV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "IV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#42")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_IV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.IV, 9),
+                        setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 1),
+
+                        // Ingot List
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 4),
+                        setStackSize(IngotList.Tungsten_Ingot.copy(), 1),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 8))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_IV.copy(), 1))
+                    .eut(RECIPE_LuV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "LuV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#43")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_LuV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.LuV, 10),
+                        setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_LuV.copy(), 1))
+                    .eut(RECIPE_ZPM)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "ZPM Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#44")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_ZPM.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 10),
+                        setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 1),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_ZPM.copy(), 1))
+                    .eut(RECIPE_UV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#45")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UV, 10),
+                        setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 12),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 18))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UV.copy(), 1))
+                    .eut(RECIPE_UHV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UHV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#46")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UHV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UHV, 10),
+                        setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 12),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 39))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UHV.copy(), 1))
+                    .eut(RECIPE_UEV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UEV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#47")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UEV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UEV, 10),
+                        setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 9),
+                        setStackSize(IngotList.Infinity_Ingot.copy(), 58))
+                    .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UEV.copy(), 1))
+                    .eut(RECIPE_UIV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UIV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#48")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UIV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 10),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UIV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UMV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#49")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UMV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UMV, 10),
+                        setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 8))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UMV.copy(), 1))
+                    .eut(RECIPE_UXV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#50")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UXV, 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 20),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 41),
+                        setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 16),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch_UXV.copy(), 1))
+                    .eut(RECIPE_MAX)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
             }
 
             // 4A Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Energy_Hatch4_EV.copy(),
-                    HatchList.Energy_Hatch4_IV.copy(), HatchList.Energy_Hatch4_LuV.copy(),
-                    HatchList.Energy_Hatch4_ZPM.copy(), HatchList.Energy_Hatch4_UV.copy(),
-                    HatchList.Energy_Hatch4_UHV.copy(), HatchList.Energy_Hatch4_UEV.copy(),
-                    HatchList.Energy_Hatch4_UIV.copy(), HatchList.Energy_Hatch4_UMV.copy(),
-                    HatchList.Energy_Hatch4_UXV.copy() };
+                // "EV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#51")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_EV.copy(), 0),
 
-                final ItemStack[] Circuit_List = new ItemStack[] {
-                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.MAX, 4) };
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.EV, 8),
 
-                final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] { HatchList.Wireless_Energy_Hatch4_EV.copy(),
-                    HatchList.Wireless_Energy_Hatch4_IV.copy(), HatchList.Wireless_Energy_Hatch4_LuV.copy(),
-                    HatchList.Wireless_Energy_Hatch4_ZPM.copy(), HatchList.Wireless_Energy_Hatch4_UV.copy(),
-                    HatchList.Wireless_Energy_Hatch4_UHV.copy(), HatchList.Wireless_Energy_Hatch4_UEV.copy(),
-                    HatchList.Wireless_Energy_Hatch4_UIV.copy(), HatchList.Wireless_Energy_Hatch4_UMV.copy(),
-                    HatchList.Wireless_Energy_Hatch4_UXV.copy() };
+                        // Ingot List
+                        setStackSize(IngotList.Titanium_Ingot.copy(), 10),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 4))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_EV.copy(), 1))
+                    .eut(RECIPE_IV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier
-                    < 10; Wireless_Energy_Hatch_Tier++) {
-                    ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#38")
-                        .itemInputsUnsafe(
-                            GTUtility.getIntegratedCircuit(1),
-                            setStackSize(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier], 0),
+                // "IV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#52")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_IV.copy(), 0),
 
-                            Energy_Hatch[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GoodGeneratorList.Compact_Fusion_Coil.copy(), 1),
-                            setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 1),
-                            setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                        setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 1),
 
-                            setStackSize(TecTechList.High_Power_Casing.copy(), 4),
-                            setStackSize(IngotList.SpaceTime_Ingot.copy(), 2),
-                            setStackSize(IngotList.Shirabon_Ingot.copy(), 4),
-                            setStackSize(IngotList.Flerovium_Ingot.copy(), 36),
+                        // Ingot List
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 4),
+                        setStackSize(IngotList.Tungsten_Ingot.copy(), 5),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 10))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_IV.copy(), 1))
+                    .eut(RECIPE_LuV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                            Circuit_List[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GTItemList.Energised_Tesseract.copy(), 1))
-                        .fluidInputs(
-                            requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 1000 * 2),
-                            requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
-                        .itemOutputs(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier])
-                        .eut(RECIPE_UMV)
-                        .duration(20 * SECONDS)
-                        .addTo(AssemblyLineItemRecipe);
-                }
+                // "LuV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#53")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_LuV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.LuV, 10),
+                        setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 2),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 10),
+                        setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_LuV.copy(), 1))
+                    .eut(RECIPE_ZPM)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "ZPM 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#54")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_ZPM.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 10),
+                        setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 10),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 6),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 20))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_ZPM.copy(), 1))
+                    .eut(RECIPE_UV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#55")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UV, 10),
+                        setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 16),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
+                        setStackSize(IngotList.Trinium_Ingot.copy(), 1))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UV.copy(), 1))
+                    .eut(RECIPE_UHV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UHV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#56")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UHV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UHV, 10),
+                        setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 24),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 1),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 39),
+                        setStackSize(IngotList.Samarium_Ingot.copy(), 1))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UHV.copy(), 1))
+                    .eut(RECIPE_UEV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UEV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#57")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UEV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UEV, 10),
+                        setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 10),
+                        setStackSize(IngotList.Infinity_Ingot.copy(), 64 + 4))
+                    .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UEV.copy(), 1))
+                    .eut(RECIPE_UIV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UIV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#58")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UIV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 10),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 58))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UIV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UMV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#59")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UMV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UMV, 10),
+                        setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 8))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UMV.copy(), 1))
+                    .eut(RECIPE_UXV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 4A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#60")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UXV, 10),
+
+                        // Ingot List
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 20),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 42),
+                        setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 17),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4_UXV.copy(), 1))
+                    .eut(RECIPE_MAX)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
             }
 
             // 16A Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Energy_Hatch16_EV.copy(),
-                    HatchList.Energy_Hatch16_IV.copy(), HatchList.Energy_Hatch16_LuV.copy(),
-                    HatchList.Energy_Hatch16_ZPM.copy(), HatchList.Energy_Hatch16_UV.copy(),
-                    HatchList.Energy_Hatch16_UHV.copy(), HatchList.Energy_Hatch16_UEV.copy(),
-                    HatchList.Energy_Hatch16_UIV.copy(), HatchList.Energy_Hatch16_UMV.copy(),
-                    HatchList.Energy_Hatch16_UXV.copy() };
+                // "EV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#61")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_EV.copy(), 0),
 
-                final ItemStack[] Circuit_List = new ItemStack[] {
-                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.MAX, 4) };
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.EV, 8),
 
-                final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] { HatchList.Wireless_Energy_Hatch16_EV.copy(),
-                    HatchList.Wireless_Energy_Hatch16_IV.copy(), HatchList.Wireless_Energy_Hatch16_LuV.copy(),
-                    HatchList.Wireless_Energy_Hatch16_ZPM.copy(), HatchList.Wireless_Energy_Hatch16_UV.copy(),
-                    HatchList.Wireless_Energy_Hatch16_UHV.copy(), HatchList.Wireless_Energy_Hatch16_UEV.copy(),
-                    HatchList.Wireless_Energy_Hatch16_UIV.copy(), HatchList.Wireless_Energy_Hatch16_UMV.copy(),
-                    HatchList.Wireless_Energy_Hatch16_UXV.copy() };
+                        // Ingot List
+                        setStackSize(IngotList.Titanium_Ingot.copy(), 22),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 4))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_EV.copy(), 1))
+                    .eut(RECIPE_IV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier
-                    < 10; Wireless_Energy_Hatch_Tier++) {
-                    ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#39")
-                        .itemInputsUnsafe(
-                            GTUtility.getIntegratedCircuit(1),
-                            setStackSize(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier], 0),
+                // "IV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#61")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_IV.copy(), 0),
 
-                            Energy_Hatch[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GoodGeneratorList.Advanced_Compact_Fusion_Coil.copy(), 1),
-                            setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 1),
-                            setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                        setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 1),
 
-                            setStackSize(TecTechList.High_Power_Casing.copy(), 16),
-                            setStackSize(IngotList.SpaceTime_Ingot.copy(), 8),
-                            setStackSize(IngotList.Shirabon_Ingot.copy(), 48),
-                            setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 36),
+                        // Ingot List
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 4),
+                        setStackSize(IngotList.Tungsten_Ingot.copy(), 16),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 22))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_IV.copy(), 1))
+                    .eut(RECIPE_LuV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                            Circuit_List[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GTItemList.Energised_Tesseract.copy(), 1))
-                        .fluidInputs(
-                            requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 1000 * 8),
-                            requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 16)))
-                        .itemOutputs(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier])
-                        .eut(RECIPE_UMV)
-                        .duration(20 * SECONDS)
-                        .addTo(AssemblyLineItemRecipe);
-                }
+                // "LuV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#62")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_LuV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.LuV, 12),
+                        setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 1),
+                        setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 22),
+                        setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_LuV.copy(), 1))
+                    .eut(RECIPE_ZPM)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "ZPM 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#63")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_ZPM.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 10),
+                        setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 22),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 21),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 21))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_ZPM.copy(), 1))
+                    .eut(RECIPE_UV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#64")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UV, 10),
+                        setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 1),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 30),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
+                        setStackSize(IngotList.Trinium_Ingot.copy(), 5))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UV.copy(), 1))
+                    .eut(RECIPE_UHV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UHV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#65")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UHV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UHV, 10),
+                        setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 56),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
+                        setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 5),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 39))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UHV.copy(), 1))
+                    .eut(RECIPE_UEV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UEV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#66")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UEV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UEV, 10),
+                        setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 9),
+                        setStackSize(IngotList.Infinity_Ingot.copy(), 64 + 8))
+                    .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UEV.copy(), 1))
+                    .eut(RECIPE_UIV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UIV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#67")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UIV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 10),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 8),
+
+                        // Ingot List
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 + 6))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UIV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UMV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#68")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UMV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UMV, 10),
+                        setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 8))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UMV.copy(), 1))
+                    .eut(RECIPE_UXV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 16A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#69")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UXV, 10),
+
+                        // Ingot List
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 24),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 48),
+                        setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 23),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16_UXV.copy(), 1))
+                    .eut(RECIPE_MAX)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
             }
 
             // 64A Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Energy_Hatch64_EV.copy(),
-                    HatchList.Energy_Hatch64_IV.copy(), HatchList.Energy_Hatch64_LuV.copy(),
-                    HatchList.Energy_Hatch64_ZPM.copy(), HatchList.Energy_Hatch64_UV.copy(),
-                    HatchList.Energy_Hatch64_UHV.copy(), HatchList.Energy_Hatch64_UEV.copy(),
-                    HatchList.Energy_Hatch64_UIV.copy(), HatchList.Energy_Hatch64_UMV.copy(),
-                    HatchList.Energy_Hatch64_UXV.copy() };
+                // "EV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#70")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_EV.copy(), 0),
 
-                final ItemStack[] Circuit_List = new ItemStack[] {
-                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.MAX, 4) };
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.EV, 8),
 
-                final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] { HatchList.Wireless_Energy_Hatch64_EV.copy(),
-                    HatchList.Wireless_Energy_Hatch64_IV.copy(), HatchList.Wireless_Energy_Hatch64_LuV.copy(),
-                    HatchList.Wireless_Energy_Hatch64_ZPM.copy(), HatchList.Wireless_Energy_Hatch64_UV.copy(),
-                    HatchList.Wireless_Energy_Hatch64_UHV.copy(), HatchList.Wireless_Energy_Hatch64_UEV.copy(),
-                    HatchList.Wireless_Energy_Hatch64_UIV.copy(), HatchList.Wireless_Energy_Hatch64_UMV.copy(),
-                    HatchList.Wireless_Energy_Hatch64_UXV.copy() };
+                        // Ingot List
+                        setStackSize(IngotList.Titanium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Tungsten_Ingot.copy(), 8),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 4))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_EV.copy(), 1))
+                    .eut(RECIPE_IV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier
-                    < 10; Wireless_Energy_Hatch_Tier++) {
-                    ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#40")
-                        .itemInputsUnsafe(
-                            GTUtility.getIntegratedCircuit(1),
-                            setStackSize(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier], 0),
+                // "IV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#71")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_IV.copy(), 0),
 
-                            Energy_Hatch[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GoodGeneratorList.Compact_Fusion_Coil_MKII_Prototype.copy(), 1),
-                            setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 1),
-                            setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                        setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 1),
 
-                            setStackSize(TecTechList.High_Power_Casing.copy(), 64),
-                            setStackSize(IngotList.SpaceTime_Ingot.copy(), 32),
-                            setStackSize(IngotList.Shirabon_Ingot.copy(), 64 * 3),
-                            setStackSize(IngotList.Metastable_Oganesson_Ingot.copy(), 36),
+                        // Ingot List
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 4),
+                        setStackSize(IngotList.Tungsten_Ingot.copy(), 56),
+                        setStackSize(IngotList.Tungstensteel_Ingot.copy(), 36))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_IV.copy(), 1))
+                    .eut(RECIPE_LuV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                            Circuit_List[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GTItemList.Energised_Tesseract.copy(), 1))
-                        .fluidInputs(
-                            requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Exotic_Catalyst, 1000 * 32),
-                            requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 9)))
-                        .itemOutputs(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier])
-                        .eut(RECIPE_UMV)
-                        .duration(20 * SECONDS)
-                        .addTo(AssemblyLineItemRecipe);
-                }
+                // "LuV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#72")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_LuV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.LuV, 12),
+                        setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 2),
+
+                        // Ingot List
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 8),
+                        setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_LuV.copy(), 1))
+                    .eut(RECIPE_ZPM)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "ZPM 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#73")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_ZPM.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 10),
+                        setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Europium_Ingot.copy(), 28),
+                        setStackSize(IngotList.Iridium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 64 + 13),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 28))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_ZPM.copy(), 1))
+                    .eut(RECIPE_UV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#74")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UV, 10),
+                        setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 4),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 7),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 3),
+                        setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 + 9),
+                        setStackSize(IngotList.Naquadah_Ingot.copy(), 12),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
+                        setStackSize(IngotList.Trinium_Ingot.copy(), 21))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UV.copy(), 1))
+                    .eut(RECIPE_UHV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UHV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#75")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UHV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UHV, 10),
+                        setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 2 + 4),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 2),
+
+                        // Ingot List
+                        setStackSize(IngotList.Bedrockium_Ingot.copy(), 16),
+                        setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 36),
+                        setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 21),
+                        setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 5),
+                        setStackSize(IngotList.Naquadria_Ingot.copy(), 39))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UHV.copy(), 1))
+                    .eut(RECIPE_UEV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UEV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#76")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UEV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UEV, 10),
+                        setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 2),
+
+                        // Ingot List
+                        setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 9),
+                        setStackSize(IngotList.Infinity_Ingot.copy(), 64 + 22))
+                    .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 56))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UEV.copy(), 1))
+                    .eut(RECIPE_UIV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UIV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#77")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UIV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 10),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 8),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 3),
+
+                        // Ingot List
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 + 20))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UIV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UMV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#78")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UMV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UMV, 10),
+                        setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 8),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 3))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UMV.copy(), 1))
+                    .eut(RECIPE_UXV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 64A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#79")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch64_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UXV, 10),
+
+                        // Ingot List
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 28),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 55),
+                        setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 + 30),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 57))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch64_UXV.copy(), 1))
+                    .eut(RECIPE_MAX)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
             }
 
             // UXV Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Laser_Source_Hatch256_UXV.copy(),
-                    HatchList.Laser_Source_Hatch1024_UXV.copy(), HatchList.Laser_Source_Hatch4096_UXV.copy(),
-                    HatchList.Laser_Source_Hatch16384_UXV.copy(), HatchList.Laser_Source_Hatch65536_UXV.copy(),
-                    HatchList.Laser_Source_Hatch262144_UXV.copy(), HatchList.Laser_Source_Hatch1048576_UXV.copy() };
+                // "UXV 256A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#80")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch256_UXV.copy(), 0),
 
-                final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] {
-                    HatchList.Wireless_Energy_Hatch256_UXV.copy(), HatchList.Wireless_Energy_Hatch1024_UXV.copy(),
-                    HatchList.Wireless_Energy_Hatch4096_UXV.copy(), HatchList.Wireless_Energy_Hatch16384_UXV.copy(),
-                    HatchList.Wireless_Energy_Hatch65536_UXV.copy(), HatchList.Wireless_Energy_Hatch262144_UXV.copy(),
-                    HatchList.Wireless_Energy_Hatch1048576_UXV.copy() };
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3 + 16),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 3),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 20),
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier < 7; Wireless_Energy_Hatch_Tier++) {
-                    ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#41")
-                        .itemInputsUnsafe(
-                            GTUtility.getIntegratedCircuit(1),
-                            setStackSize(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier], 0),
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 20),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 + 8),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 4 + 36),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 9 + 32),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 + 56))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch256_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
 
-                            Energy_Hatch[Wireless_Energy_Hatch_Tier],
-                            setStackSize(GoodGeneratorList.Compact_Fusion_Coil_MKII_Finaltype.copy(), 1),
-                            setStackSize(
-                                GTNHIntergalacticList.Dyson_Swarm_Module_Deployment_Unit_Superconducting_Magnet,
-                                1),
-                            setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
+                // "UXV 1,024A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#81")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch1024_UXV.copy(), 0),
 
-                            setStackSize(TecTechList.High_Power_Casing.copy(), 64),
-                            setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 8),
-                            setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
-                            setStackSize(
-                                IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
-                                64 * 2 + 16),
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3 + 32),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2 + 16),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 40),
 
-                            getMaterialInput(OrePrefixes.circuit, Materials.MAX, 8),
-                            setStackSize(GTItemList.Energised_Tesseract.copy(), 1))
-                        .fluidInputs(
-                            requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32),
-                            requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 36)))
-                        .itemOutputs(Wireless_Energy_Hatch[Wireless_Energy_Hatch_Tier])
-                        .eut(RECIPE_UMV)
-                        .duration(20 * SECONDS)
-                        .addTo(AssemblyLineItemRecipe);
-                }
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 36),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 2 + 12),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 6 + 52),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 11),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 3 + 48))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch1024_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 4,096A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#82")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4096_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 4),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2 + 32),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 + 16),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 4 + 20),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 11 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 14),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 7 + 32))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4096_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 16,384A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#83")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch16384_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 5),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 3),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 2 + 32),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 2 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 8 + 36),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 20 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 20),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 15))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch16384_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 65,536A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#84")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch65536_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 7),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 4),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 5),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 4 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 17 + 4),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 38 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 32),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 30))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch65536_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 262,144A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#85")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch262144_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 11),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 6),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 10),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 8 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 34 + 4),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 74 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 56),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 60))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch262144_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 262,144A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#86")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch1048576_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 19),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 10),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 20),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 16 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 68 + 4),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 146 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 104),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 120))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch1048576_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 4,194,304A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#87")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch4194304_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 35),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 18),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 40),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 32 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 132 + 4),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 290 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 200),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 240))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch4194304_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
+
+                // "UXV 16,777,216A Wireless Energy Hatch"
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#88")
+                    .itemInputsUnsafe(
+                        GTUtility.getIntegratedCircuit(1),
+                        setStackSize(HatchList.Wireless_Energy_Hatch1677216_UXV.copy(), 0),
+
+                        // Item List
+                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 67),
+                        setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 34),
+                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 9),
+                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
+                        setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 80),
+
+                        // Ingot List
+                        setStackSize(IngotList.Eternity_Ingot.copy(), 64 * 4 + 32),
+                        setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 64 + 4),
+                        setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 264 + 4),
+                        setStackSize(
+                            IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(),
+                            64 * 578 + 20),
+                        setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 392),
+                        setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 32),
+                        setStackSize(IngotList.Universium_Ingot.copy(), 64 * 480))
+                    .fluidInputs(
+                        requiredFluid(FluidList.Excited_Dimensionally_Transcendent_Stellar_Catalyst, 1000 * 32))
+                    .itemOutputs(setStackSize(HatchList.Wireless_Energy_Hatch1677216_UXV.copy(), 1))
+                    .eut(RECIPE_UMV)
+                    .duration(20 * SECONDS)
+                    .addTo(AssemblyLineItemRecipe);
             }
         }
 
         // Special Laser Hatch
         {
             // "UMV 4,194,304A/t Laser Source Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#42")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#89")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Source_Hatch4194304_UMV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 8),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 16),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 2),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 256),
-
-                    setStackSize(GTBlockList.Machine_Hull_UMV.copy(), 1),
-
-                    setStackSize(IngotList.Astral_Titanium_Ingot.copy(), 64 * 32),
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 128),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 64 * 64),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64 * 288),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 40),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 56),
-
-                    setStackSize(IngotList.Quantum_Ingot.copy(), 64 * 32),
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 160),
-                    setStackSize(IngotList.Titansteel_Ingot.copy(), 64 * 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 24)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 180)))
+                    // Ingot List
+                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 160 + 8))
                 .itemOutputs(setStackSize(HatchList.Laser_Source_Hatch4194304_UMV.copy(), 1))
                 .eut(RECIPE_UMV)
                 .duration(100 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "UXV 4,194,304A/t Laser Source Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#43")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#90")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Source_Hatch4194304_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 8),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 16),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 8),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 2),
-
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 2048),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 4),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 40),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 4),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 128),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 32),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 136),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 288),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 192),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 64),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 248))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 48)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 236)))
                 .itemOutputs(setStackSize(HatchList.Laser_Source_Hatch4194304_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(100 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "UXV 16,777,216A/t Laser Source Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#44")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#91")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Source_Hatch1677216_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 16),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 32),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 16),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 4),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 4096),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 8),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 80),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 256),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 64),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 272),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 576),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 384),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 128),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 496))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 96)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 472)))
                 .itemOutputs(setStackSize(HatchList.Laser_Source_Hatch1677216_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(110 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Legendary Laser Source Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#45")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#92")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Source_Hatch_Legendary.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 32),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 64),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 32),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 8),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 8192),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 16),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 160),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 16),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 512),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 128),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 554),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 1152),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 768),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 256),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 960))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 192)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 74528)))
                 .itemOutputs(setStackSize(HatchList.Laser_Source_Hatch_Legendary.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(120 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "UMV 4,194,304A/t Laser Target Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#46")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#93")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Target_Hatch4194304_UMV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 8),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 16),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 2),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 256),
-
-                    setStackSize(GTBlockList.Machine_Hull_UMV.copy(), 1),
-
-                    setStackSize(IngotList.Astral_Titanium_Ingot.copy(), 64 * 32),
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 128),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 64 * 64),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64 * 288),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 40),
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 64 * 56),
-
-                    setStackSize(IngotList.Quantum_Ingot.copy(), 64 * 32),
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 160),
-                    setStackSize(IngotList.Titansteel_Ingot.copy(), 64 * 32))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 24)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 180)))
+                    // Ingot List
+                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 160))
                 .itemOutputs(setStackSize(HatchList.Laser_Target_Hatch4194304_UMV.copy(), 1))
                 .eut(RECIPE_UMV)
                 .duration(100 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "UXV 4,194,304A/t Laser Target Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#47")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#94")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Target_Hatch4194304_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 8),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 16),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 8),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 2),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 2048),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 4),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 40),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 4),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 128),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 32),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 136),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 288),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 192),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 64),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 240))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 48)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 236)))
                 .itemOutputs(setStackSize(HatchList.Laser_Target_Hatch4194304_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(100 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "UXV 16,777,216A/t Laser Target Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#48")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#95")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Target_Hatch1677216_UXV.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 16),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 32),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 16),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 4),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 4096),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 8),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 80),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 256),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 64),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 272),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 576),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 384),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 128),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 580))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 96)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 472)))
                 .itemOutputs(setStackSize(HatchList.Laser_Target_Hatch1677216_UXV.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(110 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Legendary Laser Target Hatch"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#49")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#96")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Laser_Target_Hatch_Legendary.copy(), 0),
 
-                    getMaterialInput(OrePrefixes.circuit, Materials.UXV, 64 * 32),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 64 * 64),
+                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 64 * 32),
 
-                    setStackSize(GemList.Diamond.copy(), 64 * 8),
-                    setStackSize(GemList.Nether_Star.copy(), 64 * 8192),
-
-                    setStackSize(GTBlockList.Machine_Hull_UXV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 64 * 16),
-                    setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 160),
-
-                    setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 64 * 16),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 512),
+                    // Ingot List
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 128),
                     setStackSize(IngotList.Magmatter_Ingot.copy(), 64 * 554),
                     setStackSize(IngotList.Magnetohydrodynamically_Constrained_Star_Matter_Ingot.copy(), 64 * 1152),
-
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 64 * 768),
-                    setStackSize(IngotList.Superconductor_Base_UHV_Ingot.copy(), 64 * 256),
                     setStackSize(IngotList.Universium_Ingot.copy(), 64 * 960))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * (64 * 192)),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 944)))
                 .itemOutputs(setStackSize(HatchList.Laser_Target_Hatch_Legendary.copy(), 1))
                 .eut(RECIPE_UXV)
                 .duration(120 * SECONDS)
@@ -1785,35 +2103,32 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
         // ME Bus/Hatch
         {
             // "Advanced Stocking Input Bus (ME)"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#50")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#97")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Advanced_Stocking_Input_Bus_ME.copy(), 0),
 
-                    setStackSize(Appliedenergistics2List.Acceleration_Card.copy(), 4),
-                    setStackSize(Appliedenergistics2List.ME_Interface.copy(), 1),
-                    setStackSize(GTItemList.Conveyor_Module_IV.copy(), 1),
-                    setStackSize(HatchList.Input_Bus_LuV.copy(), 1),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 2))
+                    // Ingot List
+                    setStackSize(IngotList.Platinum_Ingot.copy(), 8),
+                    setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Titanium_Ingot.copy(), 24))
                 .itemOutputs(setStackSize(HatchList.Advanced_Stocking_Input_Bus_ME.copy(), 1))
                 .eut(RECIPE_LuV)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Crafting Input Bus (ME)"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#51")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#98")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Crafting_Input_Bus_ME.copy(), 0),
 
-                    setStackSize(Appliedenergistics2List.ME_Storage_Component_4096k.copy(), 1),
-                    setStackSize(Appliedenergistics2List.ME_Controller.copy(), 1),
-                    setStackSize(Appliedenergistics2List.ME_Interface_Terminal.copy(), 1),
-                    setStackSize(Appliedenergistics2List.Pattern_Capacity_Card.copy(), 3),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.IV, 43),
 
-                    setStackSize(HatchList.Stocking_Input_Bus_ME.copy(), 1),
-
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 8))
+                    // Ingot List
+                    setStackSize(IngotList.Platinum_Ingot.copy(), 14),
+                    setStackSize(IngotList.Titanium_Ingot.copy(), 64 + 29))
                 .itemOutputs(setStackSize(HatchList.Crafting_Input_Bus_ME.copy(), 1))
                 .eut(RECIPE_LuV)
                 .duration(30 * SECONDS)
@@ -1823,177 +2138,127 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
         // Neutron Accelerator
         {
             // "Neutron Accelerator LuV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#52")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#99")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_LuV.copy(), 0),
 
-                    setStackSize(GemList.Nether_Star.copy(), 1),
+                    // Item List
+                    setStackSize(WireList.Superconductor_IV_Wire_1x.copy(), 32),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
-
-                    setStackSize(IngotList.HSSS_Ingot.copy(), 4),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 2),
-                    setStackSize(IngotList.Magnetic_Neodymium_Ingot.copy(), 8),
+                    // Ingot List
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 2),
-                    setStackSize(IngotList.Ruridit_Ingot.copy(), 32),
-
-                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2),
-
-                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 16))
+                    setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 8),
+                    setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 2))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_LuV.copy(), 1))
                 .eut(RECIPE_LuV)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator ZPM"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#53")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#100")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_ZPM.copy(), 0),
 
-                    setStackSize(GemList.Nether_Star.copy(), 1),
+                    // Item List
+                    setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 32),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 2),
-
-                    setStackSize(GTBlockList.Machine_Hull_ZPM.copy(), 1),
-
+                    // Ingot List
                     setStackSize(IngotList.Europium_Ingot.copy(), 48),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 4),
+                    setStackSize(IngotList.Iridium_Ingot.copy(), 8),
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 10),
                     setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 14),
-                    setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 8),
-
-                    setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 16))
+                    setStackSize(IngotList.Naquadah_Ingot.copy(), 1))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_ZPM.copy(), 1))
                 .eut(RECIPE_ZPM)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator UV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#54")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#101")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_UV.copy(), 0),
 
-                    setStackSize(GemList.Nether_Star.copy(), 2),
+                    // Item List
+                    setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 32),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 4),
-
-                    setStackSize(GTBlockList.Machine_Hull_UV.copy(), 1),
-
-                    setStackSize(GTItemList.ZPM_Voltage_Coil.copy(), 8),
-
+                    // Ingot List
                     setStackSize(IngotList.Americium_Ingot.copy(), 64 + 32),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 18),
+                    setStackSize(IngotList.Europium_Ingot.copy(), 16),
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 4),
-                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 8),
+                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 16),
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 18),
                     setStackSize(IngotList.Neutronium_Ingot.copy(), 18),
-
-                    setStackSize(IngotList.Nickel_Zinc_Ferrite_Ingot.copy(), 16),
-
-                    setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 16))
-                .fluidInputs(requiredFluid(GasList.Oganesson, 1000 * 3))
+                    setStackSize(IngotList.Osmium_Ingot.copy(), 16),
+                    setStackSize(IngotList.Samarium_Ingot.copy(), 4))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_UV.copy(), 1))
                 .eut(RECIPE_UV)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator UHV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#55")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#102")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_UHV.copy(), 0),
 
-                    setStackSize(GemList.Orundum.copy(), 2),
+                    // Item List
+                    setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 40),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 8),
-
-                    setStackSize(GTBlockList.Machine_Hull_UHV.copy(), 1),
-
-                    setStackSize(GTItemList.Ultimate_Voltage_Coil.copy(), 8),
-
+                    // Ingot List
                     setStackSize(IngotList.Bedrockium_Ingot.copy(), 8),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 22),
-                    setStackSize(IngotList.Indalloy_140_Ingot.copy(), 36),
+                    setStackSize(IngotList.Fluxed_Electrum_Ingot.copy(), 16),
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 24),
                     setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 8),
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 36),
-
-                    setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 2 + 16),
-
-                    setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Extreme_Temperature_Treated_Water_Grade_5, 1000 * 16),
-                    requiredFluid(GasList.Oganesson, 1000 * 12))
+                    setStackSize(IngotList.Samarium_Ingot.copy(), 4))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_UHV.copy(), 1))
                 .eut(RECIPE_UHV)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator UEV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#56")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#103")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_UEV.copy(), 0),
 
-                    setStackSize(GemList.Orundum.copy(), 8),
+                    // Item List
+                    setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 32),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 16),
-
-                    setStackSize(GTBlockList.Machine_Hull_UEV.copy(), 1),
-
-                    setStackSize(GTItemList.Highly_Ultimate_Voltage_Coil.copy(), 8),
-
+                    // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 2),
-                    setStackSize(IngotList.Draconium_Ingot.copy(), 8),
-                    setStackSize(IngotList.Infinity_Ingot.copy(), 48),
+                    setStackSize(IngotList.Infinity_Ingot.copy(), 56),
                     setStackSize(IngotList.Kevlar_Ingot.copy(), 64 * 2 + 16),
                     setStackSize(IngotList.Metastable_Oganesson_Ingot.copy(), 3),
-
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 36),
-
-                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36),
-                    requiredFluid(FluidList.Ultraviolet_Treated_Electrically_Neutral_Water_Grade_6, 1000 * 16))
+                    setStackSize(IngotList.Samarium_Ingot.copy(), 4))
+                .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_UEV.copy(), 1))
                 .eut(RECIPE_UEV)
                 .duration(15 * SECONDS)
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator UIV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#57")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#104")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_UIV.copy(), 0),
 
-                    setStackSize(GemList.Nether_Star.copy(), 8),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UEV, 24),
+                    setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 4 + 16),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 32),
-
-                    setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 1),
-
-                    setStackSize(GTItemList.Extremely_Ultimate_Voltage_Coil.copy(), 8),
-                    setStackSize(GTItemList.Raw_Tesseract.copy(), 8),
-                    setStackSize(GTItemList.Tengam_Electromagnet.copy(), 1),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 8),
+                    // Ingot List
+                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 44),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 16),
-                    setStackSize(IngotList.Metastable_Oganesson_Ingot.copy(), 12),
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 5 + 20),
                     setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 2),
-
-                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 44),
-
-                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 16))
+                    setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 52))
                 .fluidInputs(
-                    requiredFluid(FluidList.Degassed_Decontaminant_Free_Water_Grade_7, 1000 * 16),
                     requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 12),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_UIV.copy(), 1))
@@ -2002,35 +2267,19 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 .addTo(AssemblyLineItemRecipe);
 
             // "Neutron Accelerator UMV"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#58")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#105")
                 .itemInputsUnsafe(
                     GTUtility.getIntegratedCircuit(1),
                     setStackSize(HatchList.Neutron_Accelerator_UMV.copy(), 0),
 
-                    setStackSize(GoodGeneratorList.Inverter.copy(), 64),
+                    // Item List
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 12),
+                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2 + 32),
 
-                    setStackSize(GTBlockList.Machine_Hull_UMV.copy(), 1),
-
-                    setStackSize(GTItemList.Energised_Tesseract.copy(), 12),
-                    setStackSize(GTItemList.Insanely_Ultimate_Voltage_Coil.copy(), 8),
-                    setStackSize(GTItemList.Tengam_Electromagnet.copy(), 1),
-
-                    setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64),
-                    setStackSize(IngotList.Celestial_Tungsten_Ingot.copy(), 8),
-                    setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 32),
-                    setStackSize(IngotList.Creon_Ingot.copy(), 16),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64 * 2 + 8),
+                    // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 16),
-
-                    setStackSize(IngotList.Quantium_Ingot.copy(), 8),
-                    setStackSize(IngotList.Shirabon_Ingot.copy(), 3),
-                    setStackSize(IngotList.SpaceTime_Ingot.copy(), 44),
-
-                    setStackSize(WireList.Superconductor_UMV_Wire_1x.copy(), 16))
-                .fluidInputs(
-                    requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
-                    requiredFluid(FluidList.Mutated_Living_Solder, 144 * 36),
-                    requiredFluid(FluidList.Subatomically_Perfect_Water_Grade_8, 1000 * 16))
+                    setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 5 + 20),
+                    setStackSize(IngotList.Shirabon_Ingot.copy(), 3))
                 .itemOutputs(setStackSize(HatchList.Neutron_Accelerator_UMV.copy(), 1))
                 .eut(RECIPE_UMV)
                 .duration(15 * SECONDS)
@@ -2038,71 +2287,79 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
         }
 
         // "Object Holder"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#59")
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#106")
             .itemInputsUnsafe(
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Object_Holder.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.UV, 1),
-                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 34),
-                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 4),
-                getMaterialInput(OrePrefixes.circuit, Materials.IV, 8),
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 42),
+                setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 4),
 
-                setStackSize(GemList.Nether_Star.copy(), 16),
-
-                setStackSize(GTBlockList.Optical_Fiber_Cable.copy(), 2),
-
-                setStackSize(HatchList.Input_Bus_ZPM.copy(), 1),
-
+                // Ingot List
+                setStackSize(IngotList.Chromatic_Glass_Ingot.copy(), 1),
+                setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 1),
                 setStackSize(IngotList.Europium_Ingot.copy(), 64 * 4 + 56),
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 + 36),
-                setStackSize(IngotList.Iridium_Ingot.copy(), 8),
+                setStackSize(IngotList.Iridium_Ingot.copy(), 39),
                 setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 13),
                 setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 2 + 9),
-                setStackSize(IngotList.Naquadah_Ingot.copy(), 4),
-
-                setStackSize(IngotList.Osmiridium_Ingot.copy(), 32),
-                setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 6),
-                setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 4 + 8),
-
-                setStackSize(TecTechList.Advanced_Computer_Casing.copy(), 1))
+                setStackSize(IngotList.Naquadah_Ingot.copy(), 5),
+                setStackSize(IngotList.Niobium_Titanium_Ingot.copy(), 4),
+                setStackSize(IngotList.Osmiridium_Ingot.copy(), 32))
             .itemOutputs(setStackSize(HatchList.Object_Holder.copy(), 1))
             .eut(RECIPE_UV)
             .duration(30 * SECONDS)
             .addTo(AssemblyLineItemRecipe);
 
         // "Turbine Housing"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#60")
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#107")
             .itemInputsUnsafe(
                 GTUtility.getIntegratedCircuit(1),
                 setStackSize(HatchList.Turbine_Housing.copy(), 0),
 
-                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 20),
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 52),
 
-                setStackSize(GTBlockList.Machine_Hull_UV.copy(), 4),
-
-                setStackSize(GTPPList.Energy_Core_LuV.copy(), 8),
-
+                // Ingot List
                 setStackSize(IngotList.Advanced_Nitinol_Ingot.copy(), 56),
                 setStackSize(IngotList.Americium_Ingot.copy(), 64 * 36),
-                setStackSize(IngotList.Arceus_Alloy_2B_Ingot.copy(), 20),
-                setStackSize(IngotList.Babbit_Alloy_Ingot.copy(), 64 * 2),
-                setStackSize(IngotList.Cinobite_A243_Ingot.copy(), 16),
                 setStackSize(IngotList.Europium_Ingot.copy(), 64 * 18),
-
-                setStackSize(IngotList.Indalloy_140_Ingot.copy(), 64 * 12 + 8),
-                setStackSize(IngotList.Lafium_Compound_Ingot.copy(), 64 + 16),
                 setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64 * 2 + 16),
-                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 16),
+                setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 16 + 16),
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 10 + 8),
                 setStackSize(IngotList.Neutronium_Ingot.copy(), 64 * 9 + 24),
-
+                setStackSize(IngotList.Osmium_Ingot.copy(), 32),
+                setStackSize(IngotList.Platinum_Ingot.copy(), 32),
                 setStackSize(IngotList.Titansteel_Ingot.copy(), 6),
-                setStackSize(IngotList.Vanadium_Gallium_Ingot.copy(), 64 * 5),
-                setStackSize(IngotList.Zeron_100_Ingot.copy(), 6))
+                setStackSize(IngotList.Trinium_Naquadah_Carbonite_Ingot.copy(), 12),
+                setStackSize(IngotList.Zeron_100_Ingot.copy(), 64 * 4 + 12))
             .itemOutputs(setStackSize(HatchList.Turbine_Housing.copy(), 4))
             .eut(RECIPE_UV)
             .duration(120 * SECONDS)
+            .addTo(AssemblyLineItemRecipe);
+
+        // "Uncertainty Resolution"
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Item#108")
+            .itemInputsUnsafe(
+                GTUtility.getIntegratedCircuit(1),
+                setStackSize(HatchList.Uncertainty_Resolution.copy(), 0),
+
+                // Item List
+                getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64),
+                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64),
+
+                // Ingot List
+                setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64),
+                setStackSize(IngotList.Infinity_Ingot.copy(), 36),
+                setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 18),
+                setStackSize(IngotList.Naquadria_Ingot.copy(), 64 + 26),
+                setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 5),
+                setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64 * 2 + 8))
+            .fluidInputs(
+                requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 1000 * 16),
+                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 2 + 52)))
+            .itemOutputs(setStackSize(HatchList.Uncertainty_Resolution.copy(), 1))
+            .eut(RECIPE_UIV)
+            .duration(200 * SECONDS)
             .addTo(AssemblyLineItemRecipe);
     }
 }
