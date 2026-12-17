@@ -152,29 +152,26 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
             // "Coherence-Preserving Plasma Conduit"
             ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#4")
                 .itemInputsUnsafe(
-                    setStackSize(MultiMachineCasingList.Peace_Enforcement_Casing.copy(), 6),
-                    setStackSize(MultiMachineCasingList.Particle_Beam_Guidance_Pipe_Casing.copy(), 1),
+                    setStackSize(MultiMachineCasingList.Particle_Beam_Guidance_Pipe_Casing.copy(), 2),
+                    setStackSize(MultiMachineCasingList.Peace_Enforcement_Casing.copy(), 12),
                     setStackSize(PipeList.Huge_Transcendent_Metal_Fluid_Pipe.copy(), 6),
-                    setStackSize(GTItemList.Tengam_Electromagnet.copy(), 6),
+                    setStackSize(GTItemList.Tengam_Electromagnet.copy(), 1),
 
-                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 24),
-                    setStackSize(RodList.Proto_Halkonite_Steel_Rod.copy(), 6),
-                    setStackSize(FoilList.Tairitsu_Foil.copy(), 24),
-                    setStackSize(RingList.Churitsu_Ring.copy(), 12),
+                    setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 16),
+                    setStackSize(RodList.Proto_Halkonite_Steel_Rod.copy(), 8),
+                    setStackSize(FoilList.Tairitsu_Foil.copy(), 16),
+                    setStackSize(CasingList.Churitsu_Casing.copy(), 8),
 
-                    setStackSize(ScrewList.Shijima_Screw.copy(), 48),
-                    setStackSize(RotorList.Six_Phased_Copper_Rotor.copy(), 1),
-                    setStackSize(LongRodList.Long_Churitsu_Rod.copy(), 3),
-                    setStackSize(RotorList.Hypogen_Rotor.copy(), 1),
-
-                    setStackSize(LongRodList.Long_Transcendent_Metal_Rod.copy(), 6),
-                    setStackSize(GTItemList.Electric_Pump_UIV.copy(), 2))
+                    setStackSize(ScrewList.Shijima_Screw.copy(), 32),
+                    setStackSize(GTItemList.Electric_Pump_UIV.copy(), 3),
+                    setStackSize(RotorList.Six_Phased_Copper_Rotor.copy(), 6),
+                    setStackSize(RotorList.Hypogen_Rotor.copy(), 6))
                 .fluidInputs(
                     requiredFluid(MoltenList.Molten_Chromatic_Glass, 144 * 64 * 6),
                     requiredFluid(MoltenList.Molten_Infinity, 144 * 48),
                     requiredFluid(MoltenList.Molten_Celestial_Tungsten, 144 * 48),
                     requiredFluid(FluidList.Mutated_Living_Solder, 144 * 16))
-                .itemOutputs(setStackSize(MultiMachineCasingList.Coherence_Preserving_Plasma_Conduit.copy(), 4))
+                .itemOutputs(setStackSize(MultiMachineCasingList.Coherence_Preserving_Plasma_Conduit.copy(), 8))
                 .eut(RECIPE_UIV)
                 .duration(60 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
@@ -243,7 +240,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 .itemInputsUnsafe(
                     setStackSize(GoodGeneratorList.Antimatter_Containment_Casing.copy(), 6),
                     setStackSize(GTItemList.Insanely_Ultimate_Voltage_Coil.copy(), 2),
-                    setStackSize(LongRodList.Long_Proto_Halkonite_Steel_Rod.copy(), 6),
+                    setStackSize(LongRodList.Long_Proto_Halkonite_Steel_Rod.copy(), 2),
                     setStackSize(FineWireList.Fine_Tairitsu_Wire.copy(), 16),
 
                     setStackSize(FoilList.Churitsu_Foil.copy(), 8),
@@ -352,7 +349,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
             ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#12")
                 .itemInputsUnsafe(
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 1),
-                    setStackSize(WireList.SpaceTime_Wire_4x.copy(), 8),
+                    setStackSize(WireList.SpaceTime_Wire_2x.copy(), 8),
                     setStackSize(ScrewList.SpaceTime_Screw.copy(), 8),
                     setStackSize(SingularityList.Eternal_Singularity.copy(), 1),
                     setStackSize(FoilList.Naquarite_Universal_Insulator_Foil.copy(), 64))
@@ -689,7 +686,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 .itemInputsUnsafe(
                     setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 4),
                     setStackSize(OpenComputersList.Accelerated_Processing_Unit_APU_Tier3.copy(), 4),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UMV, 4),
+                    getMaterialInput(OrePrefixes.circuit, Materials.UIV, 8),
                     setStackSize(MultiMachineControllerList.Quantum_Computer.copy(), 4))
                 .fluidInputs(
                     requiredFluid(FluidList.Super_Coolant, 1000 * 32),
@@ -846,22 +843,6 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 .duration(40 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
         }
-
-        // "Energy Infuser"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#36")
-            .itemInputsUnsafe(
-                setStackSize(MultiMachineControllerList.Active_Transformer.copy(), 1),
-                setStackSize(TecTechList.Molecular_Coil.copy(), 8),
-                setStackSize(TecTechList.High_Power_Casing.copy(), 8),
-                setStackSize(ScrewList.Magnetic_Neodymium_Screw.copy(), 16))
-            .fluidInputs(
-                requiredFluid(MoltenList.Molten_Electrum_GregTech, 144 * 18),
-                requiredFluid(MoltenList.Molten_Europium, 144 * 13),
-                requiredFluid(FluidList.IC2_Coolant, 1000 * 2))
-            .itemOutputs(setStackSize(MultiMachineControllerList.Energy_Infuser, 1))
-            .eut(RECIPE_UV)
-            .duration(60 * SECONDS)
-            .addTo(AssemblyLineNormalRecipe);
 
         // "Eye of Harmony"
         {
@@ -1225,21 +1206,17 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                     .addTo(AssemblyLineNormalRecipe);
 
                 // "Antimatter Containment Casing"
-                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#46")
+                ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#150")
                     .itemInputsUnsafe(
-                        setStackSize(MultiMachineCasingList.Neutronium_Stabilization_Casing.copy(), 4),
-                        setStackSize(GTItemList.Emitter_UIV.copy(), 2),
-                        setStackSize(GTPPList.Graviton_Anomaly.copy(), 1),
-                        setStackSize(PlateList.Proto_Halkonite_Steel_Plate.copy(), 4),
-
-                        setStackSize(GearList.Proto_Halkonite_Steel_Gear.copy(), 1),
-                        setStackSize(GTItemList.Gravi_Star.copy(), 4),
-                        getMaterialInput(OrePrefixes.circuit, Materials.UIV, 1),
+                        setStackSize(GTBlockList.Non_Photonic_Matter_Exclusion_Glass.copy(), 4),
+                        setStackSize(LongRodList.Long_Proto_Halkonite_Steel_Rod.copy(), 4),
+                        setStackSize(LongRodList.Long_Transcendent_Metal_Rod.copy(), 12),
+                        setStackSize(GTItemList.Emitter_UIV.copy(), 4),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64))
                     .fluidInputs(
-                        requiredFluid(MoltenList.Molten_Chromatic_Glass, 144 * 64),
-                        requiredFluid(FluidList.Dimensionally_Shifted_Superfluid, 144 * 16))
-                    .itemOutputs(setStackSize(GoodGeneratorList.Gravity_Stabilization_Casing.copy(), 4))
+                        requiredFluid(MoltenList.Molten_Transcendent_Metal, 144 * 16),
+                        requiredFluid(MoltenList.Molten_Radox_Polymer, 16))
+                    .itemOutputs(setStackSize(GoodGeneratorList.Antimatter_Containment_Casing.copy(), 4))
                     .eut(RECIPE_UIV)
                     .duration(60 * SECONDS)
                     .addTo(AssemblyLineNormalRecipe);
@@ -2770,7 +2747,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                     setStackSize(DensePlateList.Dense_Americium_Plate.copy(), 8),
                     setStackSize(PipeList.Black_Plutonium_Item_Pipe.copy(), 16),
                     setStackSize(CircuitList.PPIC_Wafer.copy(), 32),
-                    getMaterialInput(OrePrefixes.circuit, Materials.LuV, 8))
+                    getMaterialInput(OrePrefixes.circuit, Materials.UHV, 1))
                 .fluidInputs(
                     requiredFluid(GasList.Krypton, 1000),
                     requiredFluid(MoltenList.Molten_Fluxed_Electrum, 144 * 64),
@@ -2911,24 +2888,6 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
             .duration(60 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);
 
-        // "Primary Exo-Foundry Casing"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#116")
-            .itemInputsUnsafe(
-                setStackSize(FrameBoxList.Netherite_Frame_Box.copy(), 1),
-                setStackSize(CircuitList.Optically_Perfected_CPU.copy(), 8),
-                setStackSize(GoodGeneratorList.Advanced_Radiation_Proof_Plate.copy(), 8),
-                setStackSize(ScrewList.Infinity_Screw.copy(), 6),
-
-                setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 8))
-            .fluidInputs(
-                requiredFluid(FluidList.Mutated_Living_Solder, 144 * 4),
-                requiredFluid(GasList.Oganesson, 500),
-                requiredFluid(MoltenList.Molten_Cosmic_Neutronium, 144 * 2))
-            .itemOutputs(setStackSize(MultiMachineCasingList.Primary_Exo_Foundry_Casing, 1))
-            .eut(RECIPE_UEV)
-            .duration(15 * SECONDS)
-            .addTo(AssemblyLineNormalRecipe);
-
         // "Quantum Force Transformer"
         {
             // "Neutron Pulse Manipulator"
@@ -3064,7 +3023,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
             // "SpaceTime Bending Core"
             ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#124")
                 .itemInputsUnsafe(
-                    setStackSize(FrameBoxList.Quantum_Frame_Box.copy(), 4),
+                    setStackSize(FrameBoxList.Quantum_Frame_Box.copy(), 8),
                     setStackSize(DensePlateList.Dense_Shirabon_Plate.copy(), 4),
                     setStackSize(SuperdensePlateList.Superdense_SpaceTime_Plate.copy(), 2),
                     setStackSize(GTItemList.Field_Generator_UMV.copy(), 1),
@@ -3314,7 +3273,7 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                     requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 40),
                     requiredFluid(FluidList.UU_Matter, 1000 * 8),
                     requiredFluid(FluidList.Wet_Concrete, 144 * 10))
-                .itemOutputs(setStackSize(GTNHIntergalacticList.Space_Elevator_Support_Structure.copy(), 8))
+                .itemOutputs(setStackSize(GTNHIntergalacticList.Space_Elevator_Internal_Structure.copy(), 8))
                 .eut(RECIPE_UV)
                 .duration(60 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
@@ -3575,21 +3534,5 @@ public class ChaosAssemblyLine_CasingRecipe_Normal {
                 .duration(30 * SECONDS)
                 .addTo(AssemblyLineNormalRecipe);
         }
-
-        // "Antimatter Containment Casing"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_CasingRecipe_Normal#150")
-            .itemInputsUnsafe(
-                setStackSize(GTBlockList.Non_Photonic_Matter_Exclusion_Glass.copy(), 4),
-                setStackSize(LongRodList.Long_Proto_Halkonite_Steel_Rod.copy(), 4),
-                setStackSize(LongRodList.Long_Transcendent_Metal_Rod.copy(), 12),
-                setStackSize(GTItemList.Emitter_UIV.copy(), 4),
-                setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64))
-            .fluidInputs(
-                requiredFluid(MoltenList.Molten_Transcendent_Metal, 144 * 16),
-                requiredFluid(MoltenList.Molten_Radox_Polymer, 16))
-            .itemOutputs(setStackSize(GoodGeneratorList.Antimatter_Containment_Casing.copy(), 4))
-            .eut(RECIPE_UIV)
-            .duration(60 * SECONDS)
-            .addTo(AssemblyLineNormalRecipe);
     }
 }

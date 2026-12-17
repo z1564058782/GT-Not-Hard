@@ -3573,7 +3573,7 @@ public class ChaosAssemblyLine_ItemRecipe_Normal {
                     setStackSize(DrillTipList.Neutronium_Drill_Tip.copy(), 8),
                     setStackSize(GTItemList.Robot_Arm_ZPM.copy(), 8),
                     setStackSize(GTItemList.Field_Generator_ZPM.copy(), 2),
-                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 4),
+                    getMaterialInput(OrePrefixes.circuit, Materials.UV, 2),
 
                     setStackSize(MiscPlateList.Heavy_Duty_Plate_Tier_6.copy(), 32),
                     setStackSize(NewHorizonsCoreModList.Heavy_Duty_Rocket_Engine_Tier_3.copy(), 4),

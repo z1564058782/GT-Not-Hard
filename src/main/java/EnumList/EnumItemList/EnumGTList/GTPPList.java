@@ -190,7 +190,7 @@ public class GTPPList {
         1L,
         32109);
     public static final ItemStack Exotic_Containment_Unit = ItemUtils
-        .getItemStack(getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32109), "{GT.ItemCharge:1024000000000}", null);
+        .getItemStack(getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32109), "{GT.ItemCharge:1024000000000L}", null);
     public static final ItemStack Graviton_Anomaly = getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32110);
     public static final ItemStack Transmission_Component_LV = getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32142);
     public static final ItemStack Transmission_Component_MV = getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32143);

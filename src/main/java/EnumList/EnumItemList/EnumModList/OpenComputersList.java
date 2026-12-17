@@ -1,5 +1,6 @@
 package EnumList.EnumItemList.EnumModList;
 
+import static gregtech.api.enums.Mods.Computronics;
 import static gregtech.api.enums.Mods.OpenComputers;
 import static gregtech.api.util.GTModHandler.getModItem;
 
@@ -150,6 +151,12 @@ public class OpenComputersList {
     public static final ItemStack ME_Upgrade_Tier2 = getModItem(OpenComputers.ID, "item.ae", 1L, 2);
     public static final ItemStack Beekeeper_Upgrade = getModItem(OpenComputers.ID, "item.forestry", 1L);
     public static final ItemStack Arcane_Crafting_Upgrade = getModItem(OpenComputers.ID, "item.thaumcraft", 1L);
+
+    public static final ItemStack Magical_Memory_Creative = getModItem(
+        Computronics.ID,
+        "computronics.ocSpecialParts",
+        1L,
+        0);
 
     public static final ItemStack[] OpenComputers_List = new ItemStack[] { Adapter, Electronics_Assembler, Cable,
         Capacitor, Computer_Case_Tier1, Computer_Case_Tier3, Computer_Case_Tier2, Charger, Disassembler,

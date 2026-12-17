@@ -47,8 +47,8 @@ public class ItemNBTCheck {
         }
 
         // EnderIO:itemSoulVessel
-        ItemStack[] Fake_SoulVial_List = new ItemStack[] { setStackSize(SoulVialList.SoulVessel_Bat, 1),
-            setStackSize(SoulVialList.SoulVessel_Blaze, 1), };
+        ItemStack[] Fake_SoulVial_List = new ItemStack[] { setStackSize(SoulVialList.SoulVessel_Air_Elemental, 1),
+            setStackSize(SoulVialList.SoulVessel_Bat, 1), setStackSize(SoulVialList.SoulVessel_Blaze, 1), };
         ItemStack[][] Fake_SoulVial_List_Split = addSplitAggregateArray(Fake_SoulVial_List, NEI_ItemOutput_Size);
         for (ItemStack[] tempItemStacks : Fake_SoulVial_List_Split) {
             GTValues.RA.stdBuilder()
@@ -62,8 +62,9 @@ public class ItemNBTCheck {
         }
 
         // DraconicEvolution:mobSoul
-        ItemStack[] Fake_MobSoul_List = new ItemStack[] { setStackSize(MobSoulList.MobSoul_Bat, 1),
-            setStackSize(MobSoulList.MobSoul_Blaze, 1), getModItem(GTPlusPlus.ID, "GTPP.BattPack.01.name", 1L, 1) };
+        ItemStack[] Fake_MobSoul_List = new ItemStack[] { setStackSize(MobSoulList.MobSoul_Air_Elemental, 1),
+            setStackSize(MobSoulList.MobSoul_Bat, 1), setStackSize(MobSoulList.MobSoul_Blaze, 1),
+            getModItem(GTPlusPlus.ID, "GTPP.BattPack.01.name", 1L, 1) };
         ItemStack[][] Fake_MobSoul_List_Split = addSplitAggregateArray(Fake_MobSoul_List, NEI_ItemOutput_Size);
         for (ItemStack[] tempItemStacks : Fake_MobSoul_List_Split) {
             GTValues.RA.stdBuilder()

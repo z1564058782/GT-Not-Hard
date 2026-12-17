@@ -4,6 +4,7 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.recipe.maps.AssemblyLineFrontend;
 import util.GTNotHardLargeRecipeBackend;
+import util.RecipesFrontend.SpecialAssemblyLineFluidFrontend;
 import util.RecipesFrontend.SpecialAssemblyLineItemFrontend;
 
 public class ChaosRecipeMap {
@@ -21,11 +22,20 @@ public class ChaosRecipeMap {
 
     public static final RecipeMap<GTNotHardLargeRecipeBackend> AssemblyLineItemRecipe = RecipeMapBuilder
         .of("Chaos of AssemblyLine Item", GTNotHardLargeRecipeBackend::new)
-        .maxIO(92, 1, 18, 0)
+        .maxIO(26, 1, 6, 0)
         .minInputs(1, 0)
-        .neiHandlerInfo(builder -> builder.setHeight(400))
-        .neiTransferRect(120, 175, 20, 16)
+        .neiHandlerInfo(builder -> builder.setHeight(164))
+        .neiTransferRect(120, 45, 20, 16)
         .frontend(SpecialAssemblyLineItemFrontend::new)
+        .build();
+
+    public static final RecipeMap<GTNotHardLargeRecipeBackend> AssemblyLineFluidRecipe = RecipeMapBuilder
+        .of("Chaos of AssemblyLine Fluid", GTNotHardLargeRecipeBackend::new)
+        .maxIO(8, 1, 24, 0)
+        .minInputs(1, 0)
+        .neiHandlerInfo(builder -> builder.setHeight(164))
+        .neiTransferRect(120, 45, 20, 16)
+        .frontend(SpecialAssemblyLineFluidFrontend::new)
         .build();
 
     static {

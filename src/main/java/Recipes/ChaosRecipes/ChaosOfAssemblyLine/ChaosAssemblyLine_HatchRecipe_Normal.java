@@ -307,21 +307,6 @@ public class ChaosAssemblyLine_HatchRecipe_Normal {
             .duration(30 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);
 
-        // "Crafting Input Bus (ME)"
-        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Normal#13")
-            .itemInputsUnsafe(
-                setStackSize(HatchList.Stocking_Input_Bus_ME.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Storage_Component_4096k.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Controller.copy(), 1),
-                setStackSize(Appliedenergistics2List.ME_Interface.copy(), 1),
-
-                setStackSize(Appliedenergistics2List.Pattern_Capacity_Card.copy(), 3))
-            .fluidInputs(requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 8))
-            .itemOutputs(setStackSize(HatchList.Crafting_Input_Bus_ME, 1))
-            .eut(RECIPE_LuV)
-            .duration(30 * SECONDS)
-            .addTo(AssemblyLineNormalRecipe);
-
         // "Data Orb Repository"
         ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Normal#14")
             .itemInputsUnsafe(
@@ -972,17 +957,19 @@ public class ChaosAssemblyLine_HatchRecipe_Normal {
 
             // UXV Wireless Energy Hatch
             {
-                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Laser_Source_Hatch256_UXV,
-                    HatchList.Laser_Source_Hatch1024_UXV.copy(), HatchList.Laser_Source_Hatch4096_UXV,
-                    HatchList.Laser_Source_Hatch16384_UXV.copy(), HatchList.Laser_Source_Hatch65536_UXV,
-                    HatchList.Laser_Source_Hatch262144_UXV.copy(), HatchList.Laser_Source_Hatch1048576_UXV };
+                final ItemStack[] Energy_Hatch = new ItemStack[] { HatchList.Laser_Target_Hatch256_UXV,
+                    HatchList.Laser_Target_Hatch1024_UXV.copy(), HatchList.Laser_Target_Hatch4096_UXV,
+                    HatchList.Laser_Target_Hatch16384_UXV.copy(), HatchList.Laser_Target_Hatch65536_UXV,
+                    HatchList.Laser_Target_Hatch262144_UXV.copy(), HatchList.Laser_Target_Hatch1048576_UXV,
+                    HatchList.Laser_Target_Hatch4194304_UXV.copy(), HatchList.Laser_Target_Hatch1677216_UXV };
 
                 final ItemStack[] Wireless_Energy_Hatch = new ItemStack[] { HatchList.Wireless_Energy_Hatch256_UXV,
                     HatchList.Wireless_Energy_Hatch1024_UXV.copy(), HatchList.Wireless_Energy_Hatch4096_UXV,
                     HatchList.Wireless_Energy_Hatch16384_UXV.copy(), HatchList.Wireless_Energy_Hatch65536_UXV,
-                    HatchList.Wireless_Energy_Hatch262144_UXV.copy(), HatchList.Wireless_Energy_Hatch1048576_UXV };
+                    HatchList.Wireless_Energy_Hatch262144_UXV.copy(), HatchList.Wireless_Energy_Hatch1048576_UXV,
+                    HatchList.Wireless_Energy_Hatch4194304_UXV.copy(), HatchList.Wireless_Energy_Hatch1677216_UXV };
 
-                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier < 7; Wireless_Energy_Hatch_Tier++) {
+                for (int Wireless_Energy_Hatch_Tier = 0; Wireless_Energy_Hatch_Tier < 9; Wireless_Energy_Hatch_Tier++) {
                     ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Normal#41")
                         .itemInputsUnsafe(
                             Energy_Hatch[Wireless_Energy_Hatch_Tier],
@@ -1165,12 +1152,13 @@ public class ChaosAssemblyLine_HatchRecipe_Normal {
                 .addTo(AssemblyLineNormalRecipe);
 
             // "Crafting Input Bus (ME)"
-            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Normal#51")
+            ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_HatchRecipe_Normal#13")
                 .itemInputsUnsafe(
                     setStackSize(HatchList.Stocking_Input_Bus_ME.copy(), 1),
                     setStackSize(Appliedenergistics2List.ME_Storage_Component_4096k.copy(), 1),
                     setStackSize(Appliedenergistics2List.ME_Controller.copy(), 1),
-                    setStackSize(Appliedenergistics2List.ME_Interface_Terminal.copy(), 1),
+                    setStackSize(Appliedenergistics2List.ME_Interface.copy(), 1),
+
                     setStackSize(Appliedenergistics2List.Pattern_Capacity_Card.copy(), 3))
                 .fluidInputs(requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 8))
                 .itemOutputs(setStackSize(HatchList.Crafting_Input_Bus_ME, 1))

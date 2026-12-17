@@ -32,6 +32,7 @@ import EnumList.EnumItemList.EnumGTList.PipeList;
 import EnumList.EnumItemList.EnumGTList.WireList;
 import EnumList.EnumItemList.EnumMaterialList.BlockList;
 import EnumList.EnumItemList.EnumMaterialList.BoltList;
+import EnumList.EnumItemList.EnumMaterialList.CasingList;
 import EnumList.EnumItemList.EnumMaterialList.DensePlateList;
 import EnumList.EnumItemList.EnumMaterialList.DoublePlateList;
 import EnumList.EnumItemList.EnumMaterialList.FineWireList;
@@ -56,6 +57,7 @@ import EnumList.EnumItemList.EnumModList.GTNHLanthanidesList;
 import EnumList.EnumItemList.EnumModList.GalaxySpaceList;
 import EnumList.EnumItemList.EnumModList.GoodGeneratorList;
 import EnumList.EnumItemList.EnumModList.KekzTechList;
+import EnumList.EnumItemList.EnumModList.NewHorizonsCoreModList;
 import EnumList.EnumItemList.EnumModList.OpenBlocksList;
 import EnumList.EnumItemList.EnumModList.OpenComputersList;
 import EnumList.EnumItemList.EnumModList.TecTechList;
@@ -385,6 +387,26 @@ public class ChaosAssemblyLine_MachineRecipe_Normal {
             .itemOutputs(setStackSize(MultiMachineControllerList.Draconic_Evolution_Fusion_Crafter, 1))
             .eut(RECIPE_UEV)
             .duration(75 * SECONDS)
+            .addTo(AssemblyLineNormalRecipe);
+
+        // "Dyson Swarm Ground Unit"
+        ChaosAssemblyRecipeBuilder.builder("ChaosAssemblyLine_MachineRecipe_Normal#15")
+            .itemInputsUnsafe(
+                setStackSize(GTBlockList.Machine_Hull_UIV.copy(), 4),
+                setStackSize(NewHorizonsCoreModList.Irradiant_Reinforced_Bedrockium_Plate.copy(), 4),
+                getMaterialInput(OrePrefixes.circuit, Materials.UIV, 16),
+                setStackSize(OpenComputersList.Magical_Memory_Creative.copy(), 4),
+
+                setStackSize(OpenComputersList.Accelerated_Processing_Unit_APU_Tier3.copy(), 8),
+                setStackSize(CasingList.Radox_Polymer_Casing.copy(), 64))
+            .fluidInputs(
+                requiredFluid(MoltenList.Molten_Rhugnor, 100),
+                requiredFluid(FluidList.Super_Coolant, 1000 * 16),
+                requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 + 16)),
+                requiredFluid(FluidList.UU_Matter, 1000 * 8))
+            .itemOutputs(setStackSize(MultiMachineControllerList.Dyson_Swarm_Ground_Unit, 1))
+            .eut(RECIPE_UIV)
+            .duration(120 * SECONDS)
             .addTo(AssemblyLineNormalRecipe);
 
         // "Electric Implosion Compressor"
@@ -935,9 +957,8 @@ public class ChaosAssemblyLine_MachineRecipe_Normal {
                 setStackSize(MachineList.Industrial_Apiary.copy(), 64),
                 setStackSize(GTItemList.Upgraded_Acceleration_Upgrade_x256.copy(), 64),
                 setStackSize(GTItemList.Genetic_Stabilizer_Upgrade.copy(), 64),
-                setStackSize(GTItemList.Electric_Pump_UHV.copy(), 16),
-
                 setStackSize(GTItemList.Robot_Arm_UV.copy(), 16),
+
                 getMaterialInput(OrePrefixes.circuit, Materials.UV, 16))
             .fluidInputs(
                 requiredFluid(MoltenList.Molten_Indalloy_140, 144 * 200),
