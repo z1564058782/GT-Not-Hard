@@ -215,7 +215,9 @@ public class MobDropList {
         setStackSize(TinkerConstructList.Miniature_Red_Heart.copy(), 1)};
     public static final FluidStack[] Baby_Ghast_Drop_Fluid = createMobDropFluids(10);
 
-    public static final ItemStack[] Baby_Heatscar_Spider_Drop_Item = new ItemStack[] {};
+    public static final ItemStack[] Baby_Heatscar_Spider_Drop_Item = new ItemStack[] {
+
+    };
     public static final FluidStack[] Baby_Heatscar_Spider_Drop_Fluid = createMobDropFluids();
     public static final ItemStack[] Baby_Spider_Drop_Item = new ItemStack[] {};
     public static final FluidStack[] Baby_Spider_Drop_Fluid = createMobDropFluids();
