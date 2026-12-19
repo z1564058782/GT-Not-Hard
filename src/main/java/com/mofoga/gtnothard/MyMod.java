@@ -12,14 +12,19 @@ import com.mofoga.gtnothard.config.LargeAssemblyRecipeConfig;
 
 import EnumList.EnumListCheck.EnumFluidListCheck;
 import EnumList.EnumListCheck.EnumItemListCheck;
+import EnumList.EnumListCheck.ItemNBTCheck;
 import Recipes.ChaosRecipes.ChaosAntimatterRecipes;
 import Recipes.ChaosRecipes.ChaosExoticRecipes;
+import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Normal;
+import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_HatchRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_HatchRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_HatchRecipe_Normal;
+import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_ItemRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_ItemRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_ItemRecipe_Normal;
+import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Normal;
 import Recipes.ChaosRecipes.ChaosOreRecipes;
@@ -106,6 +111,22 @@ public class MyMod {
         proxy.postInit(event);
 
         // Chaos Recipes
+        registerAssemblyRecipeGroup(
+            "FluidCasing",
+            LargeAssemblyRecipeConfig.enableFluidRecipes,
+            ChaosAssemblyLine_CasingRecipe_Fluid::addChaosAssemblyLine_CasingRecipe_Fluid);
+        registerAssemblyRecipeGroup(
+            "FluidHatch",
+            LargeAssemblyRecipeConfig.enableFluidRecipes,
+            ChaosAssemblyLine_HatchRecipe_Fluid::addChaosAssemblyLine_HatchRecipe_Fluid);
+        registerAssemblyRecipeGroup(
+            "FluidItem",
+            LargeAssemblyRecipeConfig.enableFluidRecipes,
+            ChaosAssemblyLine_ItemRecipe_Fluid::addChaosAssemblyLine_ItemRecipe_Fluid);
+        registerAssemblyRecipeGroup(
+            "FluidMachine",
+            LargeAssemblyRecipeConfig.enableFluidRecipes,
+            ChaosAssemblyLine_MachineRecipe_Fluid::addChaosAssemblyLine_MachineRecipe_Fluid);
         registerAssemblyRecipeGroup(
             "ItemCasing",
             LargeAssemblyRecipeConfig.enabledItemRecipes,
@@ -319,7 +340,7 @@ public class MyMod {
         // ChaosCrucibleRecipes.addCrucibleRecipes_test();
         // ChaosEssenceFarmRecipes.addEssenceFarmRecipes_test();
         // ChaosRunicMatrixRecipes.addRunicMatrixRecipes_test();
-        // ItemNBTCheck.addItemNBTCheckRecipes();
+        ItemNBTCheck.addItemNBTCheckRecipes();
         // ItemNBTCheck.addDevItemNBTCheckRecipes();
 
         // Debug

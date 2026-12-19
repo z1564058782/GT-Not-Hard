@@ -26,7 +26,7 @@ public class SpecialAssemblyLineItemFrontend extends RecipeMapFrontend {
         NEIRecipePropertiesBuilder neiRecipePropertiesBuilder) {
         super(
             uiPropertiesBuilder.logoPos(new Pos2d(8, 8)),
-            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 128)));
+            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 106)));
     }
 
     @Override
@@ -37,10 +37,10 @@ public class SpecialAssemblyLineItemFrontend extends RecipeMapFrontend {
         int xDirMaxCount_1 = 2;
         int yDirMaxCount_1 = 1;
 
-        int totalCount_2 = 24;
-        int xOrigin_2 = 8;
+        int totalCount_2 = 16;
+        int xOrigin_2 = 8 + 18;
         int yOrigin_2 = 8 + 18 + 4;
-        int xDirMaxCount_2 = 6;
+        int xDirMaxCount_2 = 4;
         int yDirMaxCount_2 = 4;
 
         int distance = 18;
@@ -73,11 +73,11 @@ public class SpecialAssemblyLineItemFrontend extends RecipeMapFrontend {
     }
 
     public List<Pos2d> getItemOutputPositions(int itemOutputCount) {
-        return UIHelper.getGridPositions(itemOutputCount, 144, 44, 1, 1);
+        return UIHelper.getGridPositions(itemOutputCount, 148, 48, 1, 1);
     }
 
     public List<Pos2d> getFluidInputPositions(int fluidInputCount) {
-        return UIHelper.getGridPositions(Math.min(fluidInputCount, 6), 8, 106, 6, 1);
+        return UIHelper.getGridPositions(Math.min(fluidInputCount, 4), 102, 30, 1, 4);
     }
 
     public List<Pos2d> getFluidOutputPositions(int fluidOutputCount) {
@@ -90,7 +90,7 @@ public class SpecialAssemblyLineItemFrontend extends RecipeMapFrontend {
                 .setDirection(ProgressBar.Direction.RIGHT)
                 .setProgress(ctx.progressSupplier)
                 .setSynced(false, false)
-                .setPos((new Pos2d(120, 45)).add(ctx.windowOffset))
+                .setPos((new Pos2d(124, 49)).add(ctx.windowOffset))
                 .setSize(20, 16));
     }
 }

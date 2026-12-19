@@ -18,7 +18,6 @@ import EnumList.EnumFluidList.FluidList;
 import EnumList.EnumFluidList.MoltenList;
 import EnumList.EnumItemList.EnumGTList.CircuitList;
 import EnumList.EnumItemList.EnumGTList.GTItemList;
-import EnumList.EnumItemList.EnumGTList.MultiMachineCasingList;
 import EnumList.EnumItemList.EnumGTList.MultiMachineControllerList;
 import EnumList.EnumItemList.EnumGTList.WireList;
 import EnumList.EnumItemList.EnumOreProductList.IngotList;
@@ -162,7 +161,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 7 + 16),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 17 + 32),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                     // Ingot List
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 207),
@@ -183,7 +181,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 5 + 16),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 17 + 32),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                     // Ingot List
                     setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 207),
@@ -262,7 +259,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
 
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 32),
-                setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
 
                 // Ingot List
                 setStackSize(IngotList.Americium_Ingot.copy(), 64 * 3 + 48),
@@ -306,7 +302,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 * 6),
                 setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 5),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 24),
 
                 // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 3),
@@ -458,7 +453,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 426 + 48),
                 setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 354 + 32),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 1280),
                 setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 3),
 
                 // Ingot List
@@ -547,7 +541,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 73 + 48),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 58),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 192),
 
                     // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 64 * 4 + 16),
@@ -569,7 +562,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 6),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 8),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                     // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 64 + 32),
@@ -590,7 +582,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 26),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 17),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                     // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 64 + 28),
@@ -611,8 +602,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 109 + 32),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 104),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 1664),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 64 * 2 + 16),
 
                     // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 64 * 2 + 16),
@@ -633,8 +622,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 13),
                     setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 23),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 288),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 32),
 
                     // Ingot List
                     setStackSize(IngotList.Mellion_Ingot.copy(), 64 + 16),
@@ -722,7 +709,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UV, 64 * 2 + 32),
                     setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 64 * 4),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 16),
 
                     // Ingot List
                     setStackSize(IngotList.Astral_Titanium_Ingot.copy(), 64 + 16),
@@ -746,7 +732,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UHV, 64 * 4),
                     setStackSize(WireList.Superconductor_UHV_Wire_1x.copy(), 64 * 4),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                     // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 + 16),
@@ -773,7 +758,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.LuV, 64 * 97),
                     setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 * 96),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 48),
 
                     // Ingot List
                     setStackSize(IngotList.Artherium_Sn_Ingot.copy(), 32),
@@ -799,7 +783,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.LuV, 64 * 183 + 16),
                     setStackSize(WireList.Superconductor_LuV_Wire_1x.copy(), 64 * 384),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 48),
 
                     // Ingot List
                     setStackSize(IngotList.Americium_Ingot.copy(), 64 * 438),
@@ -824,8 +807,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
 
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 64 * 247 + 48),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 768),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 48),
                     setStackSize(WireList.Superconductor_ZPM_Wire_1x.copy(), 64 * 384),
 
                     // Ingot List
@@ -855,8 +836,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UV, 64 * 396 + 16),
                     setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 64 * 384),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 1536),
-                    setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 64 * 2 + 16),
 
                     // Ingot List
                     setStackSize(IngotList.Abyssal_Alloy_Ingot.copy(), 64 * 60),
@@ -865,15 +844,10 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                     setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 512),
                     setStackSize(IngotList.Dragonblood_Ingot.copy(), 64 * 60),
                     setStackSize(IngotList.Europium_Ingot.copy(), 64 * 192),
-                    setStackSize(IngotList.Hypogen_Ingot.copy(), 64),
-                    setStackSize(IngotList.Infinity_Catalyst_Ingot.copy(), 64 * 512),
                     setStackSize(IngotList.Infinity_Ingot.copy(), 64 * 288),
-                    setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64 * 96),
                     setStackSize(IngotList.Metastable_Oganesson_Ingot.copy(), 64 * 28),
-                    setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 12),
-                    setStackSize(IngotList.Naquadah_Ingot.copy(), 64 * 192),
-                    setStackSize(IngotList.Neptunium_Ingot.copy(), 64 * 12),
-                    setStackSize(IngotList.Tairitsu_Ingot.copy(), 16))
+                    setStackSize(IngotList.Naquadah_Ingot.copy(), 64 * 200),
+                    setStackSize(IngotList.Neptunium_Ingot.copy(), 64 * 12))
                 .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 26)))
                 .itemOutputs(setStackSize(MultiMachineControllerList.Compact_Fusion_Computer_MKV.copy(), 1))
                 .eut(RECIPE_UHV)
@@ -1003,8 +977,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UV, 64 * 37),
                 setStackSize(WireList.Superconductor_UV_Wire_1x.copy(), 64 * 12 + 48),
-
-                setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 64 * 4 + 32),
 
                 // Ingot List
                 setStackSize(IngotList.Cosmic_Neutronium_Ingot.copy(), 64 * 72),
@@ -1174,7 +1146,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
 
                 // Item
                 getMaterialInput(OrePrefixes.circuit, Materials.IV, 64 + 32),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 6),
 
                 // Ingot List
                 setStackSize(IngotList.HG_1223_Ingot.copy(), 32),
@@ -1243,7 +1214,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item
                 getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 * 9),
                 setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 9 + 48),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 8),
 
                 // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 35),
@@ -1315,7 +1285,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item
                 getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 * 3 + 32),
                 setStackSize(WireList.Superconductor_UEV_Wire_1x.copy(), 64 * 13 + 32),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 32),
 
                 // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 2),
@@ -1326,9 +1295,7 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 107),
                 setStackSize(IngotList.Netherite_Ingot.copy(), 32),
                 setStackSize(IngotList.Proto_Halkonite_Steel_Ingot.copy(), 64 * 2),
-                setStackSize(IngotList.SpaceTime_Ingot.copy(), 16),
-                setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64),
-                setStackSize(IngotList.Trinium_Naquadah_Carbonite_Ingot.copy(), 48))
+                setStackSize(IngotList.Transcendent_Metal_Ingot.copy(), 64))
             .fluidInputs(requiredFluid(FluidList.Mutated_Living_Solder, 144 * (64 * 11)))
             .itemOutputs(setStackSize(MultiMachineControllerList.Pseudostable_Black_Hole_Containment_Field.copy(), 1))
             .eut(RECIPE_UIV)
@@ -1361,7 +1328,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
 
                 // Item
                 getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64 + 48),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 6),
 
                 // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64 * 2 + 32),
@@ -1406,8 +1372,6 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 58 + 48),
                 setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 96),
-                setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 64 * 2 + 16),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 1536),
 
                 // Ingot List
                 setStackSize(IngotList.Six_Phased_Copper_Ingot.copy(), 64),
@@ -1759,15 +1723,11 @@ public class ChaosAssemblyLine_MachineRecipe_Item {
                 setStackSize(IngotList.Black_Plutonium_Ingot.copy(), 32),
                 setStackSize(IngotList.Europium_Ingot.copy(), 64 * 31 + 16),
                 setStackSize(IngotList.Gallium_Ingot.copy(), 64 * 33 + 48),
-                setStackSize(IngotList.Iridium_Ingot.copy(), 16),
                 setStackSize(IngotList.Magnetic_Samarium_Ingot.copy(), 64 * 2 + 16),
-                setStackSize(IngotList.Mysterious_Crystal_Ingot.copy(), 16),
                 setStackSize(IngotList.Naquadah_Alloy_Ingot.copy(), 64 * 11 + 32),
                 setStackSize(IngotList.Osmiridium_Ingot.copy(), 64 * 3 + 32),
-                setStackSize(IngotList.Rhodium_Plated_Palladium_Ingot.copy(), 16),
                 setStackSize(IngotList.Titanium_Ingot.copy(), 16),
                 setStackSize(IngotList.Trinium_Ingot.copy(), 64 * 33 + 48),
-                setStackSize(IngotList.Tungsten_Ingot.copy(), 16),
                 setStackSize(IngotList.Yttrium_Barium_Cuprate_Ingot.copy(), 64 * 4 + 32))
             .itemOutputs(setStackSize(MultiMachineControllerList.Void_Miner_II.copy(), 1))
             .eut(RECIPE_ZPM)

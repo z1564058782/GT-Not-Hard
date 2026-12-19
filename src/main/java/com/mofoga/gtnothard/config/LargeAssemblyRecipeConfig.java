@@ -7,6 +7,7 @@ import net.minecraftforge.common.config.Configuration;
 /** Configuration for isolating and diagnosing the large assembly recipe group. */
 public final class LargeAssemblyRecipeConfig {
 
+    public static boolean enableFluidRecipes = true;
     public static boolean enabledItemRecipes = true;
     public static boolean enableNormalRecipes = true;
     public static boolean logRegistration = true;
@@ -16,6 +17,11 @@ public final class LargeAssemblyRecipeConfig {
     public static void load(File configurationDirectory) {
         Configuration config = new Configuration(new File(configurationDirectory, "gtnothard-large-recipes.cfg"));
         config.load();
+        enableFluidRecipes = config.getBoolean(
+            "enableFluidRecipes",
+            "largeAssemblyRecipes",
+            true,
+            "Register the four fluid assembly groups: casing, hatch, item and machine recipes.");
         enabledItemRecipes = config.getBoolean(
             "enabled",
             "largeAssemblyRecipes",

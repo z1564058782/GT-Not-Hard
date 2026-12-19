@@ -1,9 +1,15 @@
 package util.RecipesFrontend;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.gtnewhorizons.modularui.api.math.Pos2d;
 import com.gtnewhorizons.modularui.api.math.Size;
 import com.gtnewhorizons.modularui.api.screen.ModularWindow;
 import com.gtnewhorizons.modularui.common.widget.ProgressBar;
+
 import gregtech.api.gui.modularui.GTUITextures;
 import gregtech.api.recipe.BasicUIPropertiesBuilder;
 import gregtech.api.recipe.NEIRecipePropertiesBuilder;
@@ -12,34 +18,30 @@ import gregtech.api.util.MethodsReturnNonnullByDefault;
 import gregtech.common.gui.modularui.UIHelper;
 import gregtech.nei.GTNEIDefaultHandler;
 
-import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
-import java.util.List;
-
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class SpecialAssemblyLineFluidFrontend extends RecipeMapFrontend {
 
     public SpecialAssemblyLineFluidFrontend(BasicUIPropertiesBuilder uiPropertiesBuilder,
-                                           NEIRecipePropertiesBuilder neiRecipePropertiesBuilder) {
+        NEIRecipePropertiesBuilder neiRecipePropertiesBuilder) {
         super(
             uiPropertiesBuilder.logoPos(new Pos2d(8, 8)),
-            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 128)));
+            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 106)));
     }
 
     @Override
     public List<Pos2d> getItemInputPositions(int itemInputCount) {
         int totalCount_1 = 2;
-        int xOrigin_1 = 8 + 18 * 2;
+        int xOrigin_1 = 8 + 18 * 2 + 4;
         int yOrigin_1 = 8;
         int xDirMaxCount_1 = 2;
         int yDirMaxCount_1 = 1;
 
-        int totalCount_2 = 6;
-        int xOrigin_2 = 8;
+        int totalCount_2 = 4;
+        int xOrigin_2 = 8 + 18;
         int yOrigin_2 = 8 + 18 + 4;
-        int xDirMaxCount_2 = 6;
-        int yDirMaxCount_2 = 1;
+        int xDirMaxCount_2 = 1;
+        int yDirMaxCount_2 = 4;
 
         int distance = 18;
         List<Pos2d> results = new ArrayList<>();
@@ -71,11 +73,11 @@ public class SpecialAssemblyLineFluidFrontend extends RecipeMapFrontend {
     }
 
     public List<Pos2d> getItemOutputPositions(int itemOutputCount) {
-        return UIHelper.getGridPositions(itemOutputCount, 144, 44, 1, 1);
+        return UIHelper.getGridPositions(itemOutputCount, 148, 48, 1, 1);
     }
 
     public List<Pos2d> getFluidInputPositions(int fluidInputCount) {
-        return UIHelper.getGridPositions(Math.min(fluidInputCount, 24), 8, 52, 6, 4);
+        return UIHelper.getGridPositions(Math.min(fluidInputCount, 16), 48, 30, 4, 4);
     }
 
     public List<Pos2d> getFluidOutputPositions(int fluidOutputCount) {
@@ -88,7 +90,7 @@ public class SpecialAssemblyLineFluidFrontend extends RecipeMapFrontend {
                 .setDirection(ProgressBar.Direction.RIGHT)
                 .setProgress(ctx.progressSupplier)
                 .setSynced(false, false)
-                .setPos((new Pos2d(120, 45)).add(ctx.windowOffset))
+                .setPos((new Pos2d(124, 49)).add(ctx.windowOffset))
                 .setSize(20, 16));
     }
 }

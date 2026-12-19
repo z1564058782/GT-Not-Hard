@@ -749,7 +749,7 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     // "Advanced Assembly Line"-13532
     private static final String[] Advanced_Assembly_Line_Mode = { "Item Assembly Line", "Fluid Assembly Line" };
     private static final RecipeMap<?>[] Advanced_Assembly_Line_Mode_Recipes = { ChaosRecipeMap.AssemblyLineItemRecipe,
-        RecipeMaps.circuitAssemblerRecipes };
+        ChaosRecipeMap.AssemblyLineFluidRecipe };
     private static final UITexture[] Advanced_Assembly_Line_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
         GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Amazon Warehousing Depot"-15513

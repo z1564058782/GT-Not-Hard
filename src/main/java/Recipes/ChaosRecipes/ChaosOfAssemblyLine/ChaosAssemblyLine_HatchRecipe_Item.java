@@ -21,10 +21,8 @@ import static util.Utils.getMaterialInput;
 import static util.Utils.setStackSize;
 
 import EnumList.EnumFluidList.FluidList;
-import EnumList.EnumItemList.EnumGTList.CircuitList;
 import EnumList.EnumItemList.EnumGTList.GTItemList;
 import EnumList.EnumItemList.EnumGTList.HatchList;
-import EnumList.EnumItemList.EnumGTList.MultiMachineCasingList;
 import EnumList.EnumItemList.EnumGTList.WireList;
 import EnumList.EnumItemList.EnumOreProductList.IngotList;
 import gregtech.api.enums.Materials;
@@ -68,7 +66,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
 
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 64),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64),
 
                 // Ingot List
                 setStackSize(IngotList.Americium_Ingot.copy(), 64 * 5),
@@ -190,7 +187,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
 
                     // Item List
                     getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64),
-                    setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 4),
 
                     // Ingot List
                     setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 32),
@@ -301,7 +297,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3),
                 setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 32),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 16),
 
                 // Ingot List
                 setStackSize(IngotList.Naquadria_Ingot.copy(), 64 * 6),
@@ -1482,8 +1477,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3 + 16),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 3),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 16),
 
                         // Ingot List
@@ -1510,8 +1503,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 3 + 32),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2 + 16),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 48),
 
                         // Ingot List
@@ -1538,8 +1529,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 4),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 2 + 32),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 + 16),
 
                         // Ingot List
@@ -1566,8 +1555,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 5),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 3),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 2 + 32),
 
                         // Ingot List
@@ -1594,8 +1581,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 7),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 4),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 5),
 
                         // Ingot List
@@ -1622,8 +1607,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 11),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 6),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 10),
 
                         // Ingot List
@@ -1650,8 +1633,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 19),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 10),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 20),
 
                         // Ingot List
@@ -1678,8 +1659,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 35),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 18),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 40),
 
                         // Ingot List
@@ -1706,8 +1685,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
                         // Item List
                         getMaterialInput(OrePrefixes.circuit, Materials.UIV, 64 * 67),
                         setStackSize(WireList.Superconductor_UIV_Wire_1x.copy(), 64 * 34),
-                        setStackSize(MultiMachineCasingList.Superconducting_Coil_Block.copy(), 16),
-                        setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64 * 96),
                         setStackSize(GTItemList.Neutronium_Nanites.copy(), 64 * 80),
 
                         // Ingot List
@@ -2107,7 +2084,6 @@ public class ChaosAssemblyLine_HatchRecipe_Item {
 
                 // Item List
                 getMaterialInput(OrePrefixes.circuit, Materials.UEV, 64),
-                setStackSize(CircuitList.Engraved_Lapotron_Chip.copy(), 64),
 
                 // Ingot List
                 setStackSize(IngotList.Attuned_Tengam_Ingot.copy(), 64),

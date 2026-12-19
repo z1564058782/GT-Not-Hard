@@ -22,19 +22,19 @@ public class ChaosRecipeMap {
 
     public static final RecipeMap<GTNotHardLargeRecipeBackend> AssemblyLineItemRecipe = RecipeMapBuilder
         .of("Chaos of AssemblyLine Item", GTNotHardLargeRecipeBackend::new)
-        .maxIO(26, 1, 6, 0)
+        .maxIO(18, 1, 4, 0)
         .minInputs(1, 0)
-        .neiHandlerInfo(builder -> builder.setHeight(164))
-        .neiTransferRect(120, 45, 20, 16)
+        .neiHandlerInfo(builder -> builder.setHeight(138))
+        .neiTransferRect(124, 49, 20, 16)
         .frontend(SpecialAssemblyLineItemFrontend::new)
         .build();
 
     public static final RecipeMap<GTNotHardLargeRecipeBackend> AssemblyLineFluidRecipe = RecipeMapBuilder
         .of("Chaos of AssemblyLine Fluid", GTNotHardLargeRecipeBackend::new)
-        .maxIO(8, 1, 24, 0)
+        .maxIO(6, 1, 16, 0)
         .minInputs(1, 0)
-        .neiHandlerInfo(builder -> builder.setHeight(164))
-        .neiTransferRect(120, 45, 20, 16)
+        .neiHandlerInfo(builder -> builder.setHeight(138))
+        .neiTransferRect(124, 49, 20, 16)
         .frontend(SpecialAssemblyLineFluidFrontend::new)
         .build();
 
@@ -43,5 +43,7 @@ public class ChaosRecipeMap {
             .bindRecipeMap(AssemblyLineNormalRecipe);
         AssemblyLineItemRecipe.getBackend()
             .bindRecipeMap(AssemblyLineItemRecipe);
+        AssemblyLineFluidRecipe.getBackend()
+            .bindRecipeMap(AssemblyLineFluidRecipe);
     }
 }
