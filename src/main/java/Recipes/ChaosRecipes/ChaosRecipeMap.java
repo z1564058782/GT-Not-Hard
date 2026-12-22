@@ -1,9 +1,11 @@
 package Recipes.ChaosRecipes;
 
 import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMapBackend;
 import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.recipe.maps.AssemblyLineFrontend;
 import util.GTNotHardLargeRecipeBackend;
+import util.RecipesFrontend.MobDropsOfChaosFrontend;
 import util.RecipesFrontend.SpecialAssemblyLineFluidFrontend;
 import util.RecipesFrontend.SpecialAssemblyLineItemFrontend;
 
@@ -46,4 +48,11 @@ public class ChaosRecipeMap {
         AssemblyLineFluidRecipe.getBackend()
             .bindRecipeMap(AssemblyLineFluidRecipe);
     }
+
+    public static final RecipeMap<RecipeMapBackend> MobDropsRecipes = RecipeMapBuilder.of("Mob Drops")
+        .maxIO(1, 78, 0, 2)
+        .minInputs(1, 0)
+        .neiHandlerInfo(builder -> builder.setHeight(335))
+        .frontend(MobDropsOfChaosFrontend::new)
+        .build();
 }

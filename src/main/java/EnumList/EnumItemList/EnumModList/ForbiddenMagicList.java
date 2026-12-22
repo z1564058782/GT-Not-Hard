@@ -1,11 +1,12 @@
 package EnumList.EnumItemList.EnumModList;
 
-import net.minecraft.item.ItemStack;
-
 import static gregtech.api.enums.Mods.ForbiddenMagic;
 import static gregtech.api.util.GTModHandler.getModItem;
 
+import net.minecraft.item.ItemStack;
+
 public class ForbiddenMagicList {
+
     public static final ItemStack Tainted_Planks = getModItem(ForbiddenMagic.ID, "TaintPlank", 1L);
     public static final ItemStack Tainted_Sapling = getModItem(ForbiddenMagic.ID, "TaintSapling", 1L);
     public static final ItemStack Tainted_Log = getModItem(ForbiddenMagic.ID, "TaintLog", 1L);

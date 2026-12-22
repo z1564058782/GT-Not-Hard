@@ -61,7 +61,7 @@ public class ItemNBTCheck {
 
         // DraconicEvolution:mobSoul
         ItemStack[] MobSoul_List_Checked = checkItemStack(MobSoulList.MobSoul_List);
-        ItemStack[][] MobSoul_List_Split = addSplitAggregateArray(SoulVial_List_Checked, NEI_ItemOutput_Size);
+        ItemStack[][] MobSoul_List_Split = addSplitAggregateArray(MobSoul_List_Checked, NEI_ItemOutput_Size);
         for (ItemStack[] tempItemStacks : MobSoul_List_Split) {
             GTValues.RA.stdBuilder()
                 .itemInputs(getModItem(Minecraft.ID, "stone", 1L))

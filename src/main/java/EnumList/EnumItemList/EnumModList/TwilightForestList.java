@@ -369,6 +369,7 @@ public class TwilightForestList {
     public static final ItemStack Cube_of_Annihilation = getModItem(TwilightForest.ID, "item.cubeOfAnnihilation", 1L);
     public static final ItemStack Cloth_Of_The_Adherent = getModItem(TwilightForest.ID, "item.null", 1L);
     public static final ItemStack Fragment_Of_The_Harbinger = getModItem(TwilightForest.ID, "item.null", 1L, 1);
+    public static final ItemStack Moss_Patch = getModItem(TwilightForest.ID, "tile.TFPlant", 1L, 3);
 
     public static final ItemStack[] TwilightForest_List = new ItemStack[] { Twilight_Oak_Planks, Canopy_Tree_Planks,
         Mangrove_Planks, Darkwood_Planks, Timewood_Planks, Transwood_Planks, Minewood_Planks, Sortingwood_Planks,

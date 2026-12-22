@@ -15,6 +15,7 @@ import EnumList.EnumListCheck.EnumItemListCheck;
 import EnumList.EnumListCheck.ItemNBTCheck;
 import Recipes.ChaosRecipes.ChaosAntimatterRecipes;
 import Recipes.ChaosRecipes.ChaosExoticRecipes;
+import Recipes.ChaosRecipes.ChaosMobDropsRecipes;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Normal;
@@ -167,6 +168,7 @@ public class MyMod {
         ChaosAntimatterRecipes.addAntimatterRecipes();
         ChaosOreRecipes.addChaosOreRecipes();
         ChaosSpecialCompressRecipes.addSpecialCompressRecipes();
+        ChaosMobDropsRecipes.addChaosMobDropsRecipes();
 
         // OriginGeneratorRecipes
         // OriginGeneratorRecipes_Steam.addGeneratorRecipes_Steam();

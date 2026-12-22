@@ -3,7 +3,9 @@ package util;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -18,6 +20,8 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.interfaces.IRecipeMap;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTRecipeBuilder;
+import gregtech.api.util.GTUtility.FluidId;
+import gregtech.api.util.GTUtility.ItemId;
 
 /**
  * Delegating builder for GT Not Hard's six assembly recipe groups.
@@ -81,6 +85,20 @@ public final class ChaosAssemblyRecipeBuilder {
         return new FluidRequirement(null, registryName, amount, null);
     }
 
+    /**
+     * 为输出复制一次物品模板及其 NBT，保留原始元数据和完整的 int 数量。
+     * 直接在掉落表等静态数组里使用，便可省去调用点的额外 copy 和对应的初始化字节码。
+     * 模板缺失时返回 null，由使用者决定这个输出是否必需。
+     */
+    public static ItemStack itemOutput(ItemStack template, int amount) {
+        return Utils.setStackSize(template, amount);
+    }
+
+    /** 为输出复制一次流体模板及其 NBT，并设置以 mB 为单位的完整 int 数量。 */
+    public static FluidStack fluidOutput(FluidStack template, int amount) {
+        return Utils.setStackSize(template, amount);
+    }
+
     private static void checkAmount(int amount) {
         if (amount < 0) throw new IllegalArgumentException("Negative required fluid amount: " + amount);
     }
@@ -112,6 +130,84 @@ public final class ChaosAssemblyRecipeBuilder {
     public ChaosAssemblyRecipeBuilder itemOutputs(ItemStack... outputs) {
         delegate.itemOutputs(outputs);
         return this;
+    }
+
+    public ChaosAssemblyRecipeBuilder fluidOutputs(FluidStack... outputs) {
+        delegate.fluidOutputs(outputs);
+        return this;
+    }
+
+    /**
+     * 一次线性遍历整理必定产出的物品。仅合并物品、元数据和完整 NBT 都相同的条目。
+     * 每个输出槽只复制一次，数量可以超过物品的普通堆叠上限。总量超出一个 int 时，
+     * 先填满当前输出槽，再创建下一槽，因此无需按 64 个一组展开。
+     *
+     * <p>
+     * 不同身份首次出现的顺序保留。调用方应使用允许足够输出槽的配方表。
+     * 概率输出需要保持各自的槽位，使用普通的输出设置路径。
+     */
+    public ChaosAssemblyRecipeBuilder bulkItemOutputs(ItemStack... outputs) {
+        Objects.requireNonNull(outputs, "outputs");
+        List<ItemStack> compact = new ArrayList<>();
+        Map<ItemId, ItemStack> lastStackById = new HashMap<>();
+
+        for (int i = 0; i < outputs.length; i++) {
+            ItemStack output = outputs[i];
+            if (output == null || output.getItem() == null || output.stackSize <= 0) {
+                throw new IllegalArgumentException(recipeId + ": invalid item output #" + (i + 1));
+            }
+
+            // 查找键仅在本次调用存活。数量由输出槽单独记录，键里不包含数量。
+            ItemId id = ItemId.createNoCopy(output);
+            ItemStack lastStack = lastStackById.get(id);
+            int remaining = output.stackSize;
+            if (lastStack != null) {
+                int merged = Math.min(remaining, Integer.MAX_VALUE - lastStack.stackSize);
+                lastStack.stackSize += merged;
+                remaining -= merged;
+            }
+            if (remaining > 0) {
+                ItemStack stack = itemOutput(output, remaining);
+                compact.add(stack);
+                lastStackById.put(id, stack);
+            }
+        }
+
+        return itemOutputs(compact.toArray(new ItemStack[0]));
+    }
+
+    /**
+     * 一次线性遍历整理必定产出的流体。流体和完整 NBT 一致时合并，
+     * 保留完整 mB 数量及首次出现顺序。只在超过 int 上限时增加同一流体的输出槽。
+     * 调用方应使用允许足够输出槽的配方表。
+     */
+    public ChaosAssemblyRecipeBuilder bulkFluidOutputs(FluidStack... outputs) {
+        Objects.requireNonNull(outputs, "outputs");
+        List<FluidStack> compact = new ArrayList<>();
+        Map<FluidId, FluidStack> lastStackById = new HashMap<>();
+
+        for (int i = 0; i < outputs.length; i++) {
+            FluidStack output = outputs[i];
+            if (output == null || output.getFluid() == null || output.amount <= 0) {
+                throw new IllegalArgumentException(recipeId + ": invalid fluid output #" + (i + 1));
+            }
+
+            FluidId id = FluidId.createNoCopy(output.getFluid(), null, output.tag);
+            FluidStack lastStack = lastStackById.get(id);
+            int remaining = output.amount;
+            if (lastStack != null) {
+                int merged = Math.min(remaining, Integer.MAX_VALUE - lastStack.amount);
+                lastStack.amount += merged;
+                remaining -= merged;
+            }
+            if (remaining > 0) {
+                FluidStack stack = fluidOutput(output, remaining);
+                compact.add(stack);
+                lastStackById.put(id, stack);
+            }
+        }
+
+        return fluidOutputs(compact.toArray(new FluidStack[0]));
     }
 
     public ChaosAssemblyRecipeBuilder eut(long eut) {
