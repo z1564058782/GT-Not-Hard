@@ -7,6 +7,8 @@ import java.util.Map;
 
 import net.minecraftforge.fluids.FluidStack;
 
+import util.RegisteredResourceCatalog;
+
 public class SingularityFluidRecipes {
 
     public static final Map<String, FluidStack[]> VoidFluidRecipes_T0 = new HashMap<>();
@@ -19,6 +21,7 @@ public class SingularityFluidRecipes {
     public static final Map<String, FluidStack[]> VoidFluidRecipes_T7 = new HashMap<>();
     public static final Map<String, FluidStack[]> VoidFluidRecipes_T8 = new HashMap<>();
     public static final Map<String, FluidStack[]> VoidFluidRecipes_T9 = new HashMap<>();
+    public static final Map<String, FluidStack[]> VoidFluidRecipes_T10 = new HashMap<>();
 
     public static void addVoidFluidRecipes_T0() {
         // T0 - Overworld - Ow
@@ -1013,5 +1016,9 @@ public class SingularityFluidRecipes {
             SmallOre_Fluid.Awakened_Draconium_SmallOre,
             SmallOre_Fluid.Draconium_SmallOre);
         VoidFluidRecipes_T9.put("Se", T9_Seth_Fluid);
+    }
+
+    public static void addVoidFluidRecipes_T10() {
+        VoidFluidRecipes_T10.put("DD", RegisteredResourceCatalog.collectFluids());
     }
 }

@@ -46,7 +46,6 @@ import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
 import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
 import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
 import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes_T10;
 import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
 import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
 import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
@@ -383,7 +382,7 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 case "Ha", "KB", "MM", "Pl" -> SingularityFluidRecipes.VoidFluidRecipes_T7.get(dim);
                 case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityFluidRecipes.VoidFluidRecipes_T8.get(dim);
                 case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityFluidRecipes.VoidFluidRecipes_T9.get(dim);
-                case "DD" -> SingularityFluidRecipes_T10.VoidFluidRecipes_T10.get(dim);
+                case "DD" -> SingularityFluidRecipes.VoidFluidRecipes_T10.get(dim);
                 default -> null;
             };
 

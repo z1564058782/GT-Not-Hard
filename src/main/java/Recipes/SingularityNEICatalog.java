@@ -1,124 +1,201 @@
 package Recipes;
 
+import static gregtech.api.enums.Mods.GregTech;
+import static gregtech.api.enums.Mods.NEIOrePlugin;
+import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-import Recipes.SingularityRecipes_Ecosystem.FakeSingularityEcosystemRecipes;
-import Recipes.SingularityRecipes_ModItem.FakeSingularityModItemRecipes_Show;
-import Recipes.SingularityRecipes_Pachinko.FakeSingularityPachinkoRecipes;
-import Recipes.SingularityRecipes_VoidDust.FakeSingularityDustRecipes;
-import Recipes.SingularityRecipes_VoidFluid.FakeSingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes_T10;
-import Recipes.SingularityRecipes_VoidGem.FakeSingularityGemRecipes;
-import Recipes.SingularityRecipes_VoidIngot.FakeSingularityIngotRecipes;
-import Recipes.SingularityRecipes_VoidOre.FakeSingularityOreRecipes;
+import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
+import Recipes.SingularityRecipes_ModItem.SingularityModItemRecipes_Generate;
+import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
+import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
+import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
+import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
+import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
+import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
 import gregtech.api.enums.GTValues;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.util.GTRecipeBuilder;
-import util.MachineRecipeCatalog;
+import util.AggregateFluidStackArray;
+import util.AggregateItemStackArray;
 import util.RecipesFrontend.ResourceCatalogFrontend;
+import util.RegisteredResourceCatalog;
 
-public final class SingularityNEICatalog {
+public enum SingularityNEICatalog {
 
-    private SingularityNEICatalog() {}
+    ALGAE_FARM("Ecosystem AlgaeFarm", "Ecosystem"),
+    COMB("Ecosystem Comb", "Ecosystem"),
+    FOOD("Ecosystem Food", "Ecosystem"),
+    TREE_GROWTH("Ecosystem TreeGrowth", "Ecosystem"),
+    MOD_ITEM("Mod Item", "Mod"),
+    GT_ITEM("Pachinko_GT_Item", "Pachinko"),
+    GT_MACHINE("Pachinko_GT_Machine", "Pachinko"),
+    SPECIAL_MACHINE("Pachinko_GT_Machine_Special", "Pachinko"),
+    STORAGE("Pachinko_Storage", "Pachinko"),
+    VOID_DUST("Void Dust"),
+    VOID_FLUID(ResourceCatalogFrontend.fluidMap("Singularity of Void Fluid"), "Void Fluid"),
+    VOID_GEM("Void Gem"),
+    VOID_INGOT("Void Ingot"),
+    VOID_ORE("Void Ore");
+
+    private final RecipeMap<?> map;
+    private final String description;
+
+    SingularityNEICatalog(String mode) {
+        this(mode, mode);
+    }
+
+    SingularityNEICatalog(String name, String mode) {
+        this(ResourceCatalogFrontend.itemMap("Singularity of " + name), mode);
+    }
+
+    SingularityNEICatalog(RecipeMap<?> map, String mode) {
+        this.map = map;
+        this.description = "Singularity with " + mode + " Mode";
+    }
+
+    public static List<RecipeMap<?>> getRecipeMaps() {
+        List<RecipeMap<?>> maps = new ArrayList<>();
+        for (SingularityNEICatalog category : values()) {
+            maps.add(category.map);
+        }
+        return Collections.unmodifiableList(maps);
+    }
 
     public static void rebuild() {
-        for (RecipeMap<?> map : MachineRecipeCatalog.getSingularityRecipeMaps()) {
-            if (map.getFrontend() instanceof ResourceCatalogFrontend) {
-                map.getBackend()
-                    .clearRecipes();
-            }
+        for (SingularityNEICatalog category : values()) {
+            category.map.getBackend()
+                .clearRecipes();
         }
 
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T0();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T1();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T2();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T3();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T4();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T5();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T6();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T7();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T8();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T9();
-        FakeSingularityOreRecipes.addFakeVoidOreRecipes_T10();
+        addDimensions(
+            VOID_ORE::addItems,
+            SingularityOreRecipes.VoidOreRecipes_T0,
+            SingularityOreRecipes.VoidOreRecipes_T1,
+            SingularityOreRecipes.VoidOreRecipes_T2,
+            SingularityOreRecipes.VoidOreRecipes_T3,
+            SingularityOreRecipes.VoidOreRecipes_T4,
+            SingularityOreRecipes.VoidOreRecipes_T5,
+            SingularityOreRecipes.VoidOreRecipes_T6,
+            SingularityOreRecipes.VoidOreRecipes_T7,
+            SingularityOreRecipes.VoidOreRecipes_T8,
+            SingularityOreRecipes.VoidOreRecipes_T9,
+            SingularityOreRecipes.VoidOreRecipes_T10);
+        addDimensions(
+            VOID_GEM::addItems,
+            SingularityGemRecipes.VoidGemRecipes_T0,
+            SingularityGemRecipes.VoidGemRecipes_T1,
+            SingularityGemRecipes.VoidGemRecipes_T2,
+            SingularityGemRecipes.VoidGemRecipes_T3,
+            SingularityGemRecipes.VoidGemRecipes_T4,
+            SingularityGemRecipes.VoidGemRecipes_T5,
+            SingularityGemRecipes.VoidGemRecipes_T6,
+            SingularityGemRecipes.VoidGemRecipes_T7,
+            SingularityGemRecipes.VoidGemRecipes_T8,
+            SingularityGemRecipes.VoidGemRecipes_T9,
+            SingularityGemRecipes.VoidGemRecipes_T10);
+        addDimensions(
+            VOID_DUST::addItems,
+            SingularityDustRecipes.VoidDustRecipes_T0,
+            SingularityDustRecipes.VoidDustRecipes_T1,
+            SingularityDustRecipes.VoidDustRecipes_T2,
+            SingularityDustRecipes.VoidDustRecipes_T3,
+            SingularityDustRecipes.VoidDustRecipes_T4,
+            SingularityDustRecipes.VoidDustRecipes_T5,
+            SingularityDustRecipes.VoidDustRecipes_T6,
+            SingularityDustRecipes.VoidDustRecipes_T7,
+            SingularityDustRecipes.VoidDustRecipes_T8,
+            SingularityDustRecipes.VoidDustRecipes_T9,
+            SingularityDustRecipes.VoidDustRecipes_T10);
+        addDimensions(
+            VOID_FLUID::addFluids,
+            SingularityFluidRecipes.VoidFluidRecipes_T0,
+            SingularityFluidRecipes.VoidFluidRecipes_T1,
+            SingularityFluidRecipes.VoidFluidRecipes_T2,
+            SingularityFluidRecipes.VoidFluidRecipes_T3,
+            SingularityFluidRecipes.VoidFluidRecipes_T4,
+            SingularityFluidRecipes.VoidFluidRecipes_T5,
+            SingularityFluidRecipes.VoidFluidRecipes_T6,
+            SingularityFluidRecipes.VoidFluidRecipes_T7,
+            SingularityFluidRecipes.VoidFluidRecipes_T8,
+            SingularityFluidRecipes.VoidFluidRecipes_T9,
+            SingularityFluidRecipes.VoidFluidRecipes_T10);
+        addDimensions(
+            VOID_INGOT::addItems,
+            SingularityIngotRecipes.VoidIngotRecipes_T0,
+            SingularityIngotRecipes.VoidIngotRecipes_T1,
+            SingularityIngotRecipes.VoidIngotRecipes_T2,
+            SingularityIngotRecipes.VoidIngotRecipes_T3,
+            SingularityIngotRecipes.VoidIngotRecipes_T4,
+            SingularityIngotRecipes.VoidIngotRecipes_T5,
+            SingularityIngotRecipes.VoidIngotRecipes_T6,
+            SingularityIngotRecipes.VoidIngotRecipes_T7,
+            SingularityIngotRecipes.VoidIngotRecipes_T8,
+            SingularityIngotRecipes.VoidIngotRecipes_T9,
+            SingularityIngotRecipes.VoidIngotRecipes_T10);
 
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T0();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T1();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T2();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T3();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T4();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T5();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T6();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T7();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T8();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T9();
-        FakeSingularityGemRecipes.addFakeVoidGemRecipes_T10();
+        ALGAE_FARM.addMachines(SingularityEcosystemRecipes.EcosystemRecipes_AlgaeFarm);
+        COMB.addMachines(SingularityEcosystemRecipes.EcosystemRecipes_Comb);
+        FOOD.addMachines(SingularityEcosystemRecipes.EcosystemRecipes_Food);
+        TREE_GROWTH.addMachines(SingularityEcosystemRecipes.EcosystemRecipes_TreeGrowth);
+        GT_ITEM.addMachines(SingularityPachinkoRecipes.PachinkoRecipes_GT_Item);
+        STORAGE.addMachines(SingularityPachinkoRecipes.PachinkoRecipes_Storage);
+        SingularityPachinkoRecipes.PachinkoRecipes_GT_Machine.forEach((id, outputs) -> {
+            SingularityNEICatalog category = switch (id) {
+                case 9402, 15410, 15411 -> SPECIAL_MACHINE;
+                default -> GT_MACHINE;
+            };
+            category.addItems(machine(id), outputs);
+        });
 
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T0();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T1();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T2();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T3();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T4();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T5();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T6();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T7();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T8();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T9();
-        FakeSingularityDustRecipes.addFakeVoidDustRecipes_T10();
-
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T0();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T1();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T2();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T3();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T4();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T5();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T6();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T7();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T8();
-        FakeSingularityFluidRecipes.addFakeVoidFluidRecipes_T9();
-        SingularityFluidRecipes_T10.addFakeVoidFluidRecipes_T10();
-
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T0();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T1();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T2();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T3();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T4();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T5();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T6();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T7();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T8();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T9();
-        FakeSingularityIngotRecipes.addFakeVoidIngotRecipes_T10();
-
-        FakeSingularityEcosystemRecipes.addFakeEcosystemRecipes_AlgaeFarm();
-        FakeSingularityEcosystemRecipes.addFakeEcosystemRecipes_Comb();
-        FakeSingularityEcosystemRecipes.addFakeEcosystemRecipes_Food();
-        FakeSingularityEcosystemRecipes.addFakeEcosystemRecipes_TreeGrowth();
-
-        FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_GT_Item();
-        FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_GT_Machine();
-        FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_Storage();
-
-        FakeSingularityModItemRecipes_Show.addFakeModItemRecipes_Show();
+        SingularityModItemRecipes_Generate.refreshCatalog();
+        MOD_ITEM.addItems(machine(15498), SingularityModItemRecipes_Generate.getModItemSelectors());
     }
 
-    public static void addItemDisplay(RecipeMap<?> map, ItemStack selector, ItemStack[] outputs, String description) {
-        if (selector != null && outputs != null && outputs.length > 0) {
-            displayRecipe(selector, description).itemOutputs(outputs.clone())
+    @SafeVarargs
+    private static <T> void addDimensions(BiConsumer<ItemStack, T[]> register, Map<String, T[]>... tiers) {
+        for (Map<String, T[]> tier : tiers) {
+            tier.forEach(
+                (id, outputs) -> register.accept(getModItem(NEIOrePlugin.ID, "blockDimensionDisplay_" + id, 1L), outputs));
+        }
+    }
+
+    private static ItemStack machine(int id) {
+        return getModItem(GregTech.ID, "gt.blockmachines", 1L, id);
+    }
+
+    private void addMachines(Map<Integer, ItemStack[]> machines) {
+        machines.forEach((id, outputs) -> addItems(machine(id), outputs));
+    }
+
+    private void addItems(ItemStack selector, ItemStack[] outputs) {
+        if (selector == null) return;
+        ItemStack[] items = AggregateItemStackArray.addCompressAggregateArray(outputs);
+        if (items.length > 0) {
+            displayRecipe(selector).itemOutputs(RegisteredResourceCatalog.copyItems(items))
                 .addTo(map);
         }
     }
 
-    public static void addFluidDisplay(RecipeMap<?> map, ItemStack selector, FluidStack[] outputs, String description) {
-        if (selector != null && outputs != null && outputs.length > 0) {
-            displayRecipe(selector, description).fluidOutputs(outputs.clone())
+    private void addFluids(ItemStack selector, FluidStack[] outputs) {
+        if (selector == null) return;
+        FluidStack[] fluids = AggregateFluidStackArray.addCompressAggregateArray(outputs);
+        if (fluids.length > 0) {
+            displayRecipe(selector).fluidOutputs(RegisteredResourceCatalog.copyFluids(fluids))
                 .addTo(map);
         }
     }
 
-    private static GTRecipeBuilder displayRecipe(ItemStack selector, String description) {
+    private GTRecipeBuilder displayRecipe(ItemStack selector) {
         return GTValues.RA.stdBuilder()
             .itemInputs(selector)
             .fake()

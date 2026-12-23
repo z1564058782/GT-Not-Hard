@@ -34,22 +34,6 @@ public class AggregateFluidStackArray {
             .toArray(new FluidStack[0]);
     }
 
-    public static FluidStack[][] addSplitAggregateArray(FluidStack[] sourceArray, int splitLength) {
-        if (sourceArray == null || sourceArray.length == 0) {
-            return new FluidStack[0][];
-        }
-        if (splitLength <= 0) {
-            return new FluidStack[][] { sourceArray };
-        }
-        int pageCount = (sourceArray.length - 1) / splitLength + 1;
-        FluidStack[][] result = new FluidStack[pageCount][];
-        for (int i = 0; i < pageCount; i++) {
-            int start = i * splitLength;
-            result[i] = Arrays.copyOfRange(sourceArray, start, Math.min(start + splitLength, sourceArray.length));
-        }
-        return result;
-    }
-
     /** Missing resources are omitted, never replaced with water. */
     public static FluidStack[] checkFluidStack(FluidStack[] fluidStacks) {
         List<FluidStack> result = new ArrayList<>();

@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 
+import Recipes.SingularityNEICatalog;
 import gregtech.api.recipe.RecipeMap;
 
 public final class MachineRecipeCatalog {
@@ -19,17 +20,9 @@ public final class MachineRecipeCatalog {
         "Recipes.ChaosRecipes.ChaosExoticRecipes", "Recipes.ChaosRecipes.ChaosFallingTowerRecipes",
         "Recipes.ChaosRecipes.ChaosOreRecipes", "Recipes.ChaosRecipes.ChaosReplicatorRecipes",
         "Recipes.ChaosRecipes.ChaosRunicMatrixRecipes", "Recipes.ChaosRecipes.ChaosSpecialCompressRecipes",
-        "Recipes.ChaosRecipes.ChaosXtremeCraftingRecipes", "Recipes.ChaosRecipes.ChaosZhuHaiRecipes",
-        "Recipes.SingularityRecipes_Ecosystem.FakeSingularityEcosystemRecipes",
-        "Recipes.SingularityRecipes_ModItem.FakeSingularityModItemRecipes_Show",
-        "Recipes.SingularityRecipes_Pachinko.FakeSingularityPachinkoRecipes",
-        "Recipes.SingularityRecipes_VoidDust.FakeSingularityDustRecipes",
-        "Recipes.SingularityRecipes_VoidFluid.FakeSingularityFluidRecipes",
-        "Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes_T10",
-        "Recipes.SingularityRecipes_VoidGem.FakeSingularityGemRecipes",
-        "Recipes.SingularityRecipes_VoidIngot.FakeSingularityIngotRecipes",
-        "Recipes.SingularityRecipes_VoidOre.FakeSingularityOreRecipes" };
+        "Recipes.ChaosRecipes.ChaosXtremeCraftingRecipes", "Recipes.ChaosRecipes.ChaosZhuHaiRecipes" };
 
+    private static final List<RecipeMap<?>> SINGULARITY_RECIPE_MAPS = SingularityNEICatalog.getRecipeMaps();
     private static boolean recipeMapClassesLoaded;
 
     private MachineRecipeCatalog() {}
@@ -44,8 +37,7 @@ public final class MachineRecipeCatalog {
     }
 
     public static List<RecipeMap<?>> getSingularityRecipeMaps() {
-        ensureRecipeMapClassesLoaded();
-        return collectRecipeMaps(RecipeMap.ALL_RECIPE_MAPS.values(), "Singularity of ");
+        return SINGULARITY_RECIPE_MAPS;
     }
 
     private static synchronized void ensureRecipeMapClassesLoaded() {

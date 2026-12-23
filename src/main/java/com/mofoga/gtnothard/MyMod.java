@@ -10,7 +10,6 @@ import org.apache.logging.log4j.Logger;
 
 import com.mofoga.gtnothard.config.LargeAssemblyRecipeConfig;
 
-import EnumList.EnumListCheck.EnumFluidListCheck;
 import Recipes.ChaosRecipes.ChaosAntimatterRecipes;
 import Recipes.ChaosRecipes.ChaosCircuitAssemblerRecipes;
 import Recipes.ChaosRecipes.ChaosExoticRecipes;
@@ -31,7 +30,6 @@ import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
 import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
 import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
 import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes_T10;
 import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
 import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
 import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
@@ -195,7 +193,6 @@ public class MyMod {
 
         ChaosZhuHaiRecipes.addChaosZhuHaiFisheryRecipes();
         ChaosXtremeCraftingRecipes.addChaosXtremeCraftingRecipes();
-        EnumFluidListCheck.addEnumFluidListCheckRecipes();
 
         FMLCommonHandler.instance()
             .bus()
@@ -224,7 +221,7 @@ public class MyMod {
         SingularityOreRecipes.addVoidOreRecipes_T10();
         SingularityGemRecipes.addVoidGemRecipes_T10();
         SingularityDustRecipes.addVoidDustRecipes_T10();
-        SingularityFluidRecipes_T10.addVoidFluidRecipes_T10();
+        SingularityFluidRecipes.addVoidFluidRecipes_T10();
         SingularityIngotRecipes.addVoidIngotRecipes_T10();
         SingularityNEICatalog.rebuild();
     }
