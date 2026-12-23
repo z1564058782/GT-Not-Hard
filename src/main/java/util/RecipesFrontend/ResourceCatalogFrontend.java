@@ -46,9 +46,10 @@ public final class ResourceCatalogFrontend extends LocalizedRecipeFrontend {
             .maxIO(1, items, 0, fluids)
             .minInputs(1, 0)
             .neiRecipeBackgroundSize(WIDTH, HEIGHT)
-            .neiHandlerInfo(handler -> handler.setWidth(WIDTH)
-                .setHeight(HEIGHT + 16)
-                .setMultipleWidgetsAllowed(false))
+            .neiHandlerInfo(
+                handler -> handler.setWidth(WIDTH)
+                    .setHeight(HEIGHT + 16)
+                    .setMultipleWidgetsAllowed(false))
             .progressBar(GTUITextures.PROGRESSBAR_HAMMER, ProgressBar.Direction.DOWN)
             .progressBarPos(81, 27)
             .progressBarSize(14, 16)

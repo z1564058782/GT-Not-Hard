@@ -165,7 +165,8 @@ public enum SingularityNEICatalog {
     private static <T> void addDimensions(BiConsumer<ItemStack, T[]> register, Map<String, T[]>... tiers) {
         for (Map<String, T[]> tier : tiers) {
             tier.forEach(
-                (id, outputs) -> register.accept(getModItem(NEIOrePlugin.ID, "blockDimensionDisplay_" + id, 1L), outputs));
+                (id, outputs) -> register
+                    .accept(getModItem(NEIOrePlugin.ID, "blockDimensionDisplay_" + id, 1L), outputs));
         }
     }
 
