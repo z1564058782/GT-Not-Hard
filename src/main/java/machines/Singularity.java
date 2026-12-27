@@ -19,9 +19,12 @@ import static util.MachineLocalization.translateMode;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
+import java.util.function.ToIntBiFunction;
 
 import javax.annotation.Nonnull;
 
@@ -55,7 +58,11 @@ import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.structure.error.StructureError;
 import gregtech.api.structure.error.StructureErrorRegistry;
+import gregtech.api.util.FluidEjectionHelper;
 import gregtech.api.util.GTUtility;
+import gregtech.api.util.GTUtility.FluidId;
+import gregtech.api.util.GTUtility.ItemId;
+import gregtech.api.util.ItemEjectionHelper;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.blocks.ItemMachines;
@@ -294,22 +301,21 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             stopMachine(ShutDownReasonRegistry.NONE);
             return CheckRecipeResultRegistry.NO_RECIPE;
         }
-        mMaxProgresstime = 60;
+        CheckRecipeResult result = CheckRecipeResultRegistry.NO_RECIPE;
         if (mode >= 1 && mode <= 5) {
             String dimension = ItemDimensionDisplay.getDimension(slot);
             mLastDimensionOverride = dimension == null ? "None" : dimension;
             SingularityVoidCatalog resources = SingularityVoidCatalog.get(dimension);
             if (resources != null) {
-                boolean produced = switch (mode) {
-                    case 1 -> resources.mining.ores.length > 0
-                        && outputItems(() -> resources.mining.nextOre(random), 64);
+                result = switch (mode) {
+                    case 1 -> resources.mining.ores.length == 0 ? CheckRecipeResultRegistry.NO_RECIPE
+                        : outputItems(() -> resources.mining.nextOre(random), 64);
                     case 2 -> outputRandomItems(resources.gems, 64);
                     case 3 -> outputRandomItems(resources.dusts, 64);
                     case 4 -> outputRandomFluids(resources.fluids);
                     case 5 -> outputRandomItems(resources.ingots, 64);
-                    default -> false;
+                    default -> CheckRecipeResultRegistry.NO_RECIPE;
                 };
-                if (produced) return CheckRecipeResultRegistry.SUCCESSFUL;
             }
         } else if (mode == 6) {
             int machineID = getControllerSlot().getItemDamage();
@@ -330,16 +336,12 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 default -> null;
             };
 
-            if (outputRandomItems(EcosystemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(EcosystemRecipes, 64);
         }
 
         else if (mode == 7) {
             ItemStack[] ModItemRecipes = getCreativeItemsForSelector(slot);
-            if (outputRandomItems(ModItemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(ModItemRecipes, 64);
         }
         // Singularity of Pachinko
         else if (mode == 0) {
@@ -634,55 +636,74 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 default -> null;
             };
 
-            if (outputRandomItems(PachinkoRecipes, 4)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(PachinkoRecipes, 4);
         }
-        this.stopMachine(ShutDownReasonRegistry.NONE);
-        return CheckRecipeResultRegistry.NO_RECIPE;
+        if (result.wasSuccessful()) {
+            mMaxProgresstime = 60;
+        } else if (result == CheckRecipeResultRegistry.NO_RECIPE) {
+            stopMachine(ShutDownReasonRegistry.NONE);
+        }
+        return result;
     }
 
-    private boolean outputRandomItems(ItemStack[] resources, int draws) {
-        if (resources == null) return false;
+    private CheckRecipeResult outputRandomItems(ItemStack[] resources, int draws) {
+        if (resources == null) return CheckRecipeResultRegistry.NO_RECIPE;
         ArrayList<ItemStack> available = new ArrayList<>();
         for (ItemStack resource : resources) {
             if (resource != null && resource.getItem() != null) available.add(resource);
         }
-        if (available.isEmpty()) return false;
+        if (available.isEmpty()) return CheckRecipeResultRegistry.NO_RECIPE;
         return outputItems(() -> available.get(random.nextInt(available.size())), draws);
     }
 
-    private boolean outputItems(Supplier<ItemStack> choose, int draws) {
-        int parallel = getMaxParallel();
-        for (int draw = 0; draw < draws; draw++) {
-            ItemStack resource = choose.get();
-            for (int repeat = 0; repeat < 64; repeat++) {
-                // Atomic ejection consumes its argument, so each repeat needs its own copy.
-                ItemStack output = resource.copy();
-                output.stackSize = parallel;
-                addOutputAtomic(output);
-            }
-        }
-        return true;
+    private CheckRecipeResult outputItems(Supplier<ItemStack> choose, int draws) {
+        ItemEjectionHelper output = new ItemEjectionHelper(getOutputBusses(), true);
+        boolean stored = ejectBatch(
+            () -> ItemId.create(choose.get()),
+            draws,
+            64,
+            (id, amount) -> output.ejectStack(id.getItemStack(amount)));
+        if (!stored) return CheckRecipeResultRegistry.ITEM_OUTPUT_FULL;
+        output.commit();
+        return CheckRecipeResultRegistry.SUCCESSFUL;
     }
 
-    private boolean outputRandomFluids(FluidStack[] resources) {
-        if (resources == null) return false;
+    private CheckRecipeResult outputRandomFluids(FluidStack[] resources) {
+        if (resources == null) return CheckRecipeResultRegistry.NO_RECIPE;
         ArrayList<FluidStack> available = new ArrayList<>();
         for (FluidStack resource : resources) {
             if (resource != null && resource.getFluid() != null) available.add(resource);
         }
-        if (available.isEmpty()) return false;
-        int parallel = getMaxParallel();
-        for (int draw = 0; draw < 64; draw++) {
-            FluidStack output = available.get(random.nextInt(available.size()))
-                .copy();
-            output.amount = parallel;
-            for (int repeat = 0; repeat < 1000; repeat++) {
-                addOutput(output);
+        if (available.isEmpty()) return CheckRecipeResultRegistry.NO_RECIPE;
+        FluidEjectionHelper output = new FluidEjectionHelper(getOutputHatches(), true);
+        boolean stored = ejectBatch(
+            () -> FluidId.create(available.get(random.nextInt(available.size()))),
+            64,
+            1000,
+            (id, amount) -> output.ejectStack(id.getFluidStack(amount)));
+        if (!stored) return CheckRecipeResultRegistry.FLUID_OUTPUT_FULL;
+        output.commit();
+        return CheckRecipeResultRegistry.SUCCESSFUL;
+    }
+
+    private <K> boolean ejectBatch(Supplier<K> choose, int draws, int repeats, ToIntBiFunction<K, Integer> eject) {
+        Map<K, Long> amounts = new LinkedHashMap<>();
+        long perDraw = (long) getMaxParallel() * repeats;
+        for (int draw = 0; draw < draws; draw++) {
+            amounts.merge(choose.get(), perDraw, Long::sum);
+        }
+        boolean stored = false;
+        for (Map.Entry<K, Long> entry : amounts.entrySet()) {
+            long remaining = entry.getValue();
+            while (remaining > 0) {
+                int batch = (int) Math.min(remaining, Integer.MAX_VALUE);
+                int accepted = eject.applyAsInt(entry.getKey(), batch);
+                stored |= accepted > 0;
+                if (accepted < batch) break;
+                remaining -= batch;
             }
         }
-        return true;
+        return stored;
     }
 
     @Override
