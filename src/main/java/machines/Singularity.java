@@ -76,6 +76,11 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         super(aName);
     }
 
+    @Override
+    public int getRecipeCatalystPriority() {
+        return -10_000;
+    }
+
     @Nonnull
     @Override
     public Collection<RecipeMap<?>> getAvailableRecipeMaps() {
