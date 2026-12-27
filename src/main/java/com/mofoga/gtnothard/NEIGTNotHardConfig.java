@@ -1,5 +1,8 @@
 package com.mofoga.gtnothard;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.api.IConfigureNEI;
 import gregtech.api.recipe.RecipeMap;
@@ -10,14 +13,14 @@ public final class NEIGTNotHardConfig implements IConfigureNEI {
 
     @Override
     public void loadConfig() {
-        orderHandlers(MachineRecipeCatalog.getChaosRecipeMaps(), Integer.MAX_VALUE - 2);
-        orderHandlers(OriginGeneratorRegistry.getAvailableRecipeMaps(), Integer.MAX_VALUE - 1);
-        orderHandlers(MachineRecipeCatalog.getSingularityRecipeMaps(), Integer.MAX_VALUE);
-    }
+        List<RecipeMap<?>> maps = new ArrayList<>(MachineRecipeCatalog.getChaosRecipeMaps());
+        maps.addAll(OriginGeneratorRegistry.getAvailableRecipeMaps());
+        maps.addAll(MachineRecipeCatalog.getSingularityRecipeMaps());
 
-    private static void orderHandlers(Iterable<RecipeMap<?>> maps, int order) {
-        for (RecipeMap<?> map : maps) {
-            NEIClientConfig.handlerOrdering.put(map.getDefaultRecipeCategory().unlocalizedName, order);
+        int firstOrder = Integer.MAX_VALUE - maps.size() + 1;
+        for (int i = 0; i < maps.size(); i++) {
+            RecipeMap<?> map = maps.get(i);
+            NEIClientConfig.handlerOrdering.put(map.getDefaultRecipeCategory().unlocalizedName, firstOrder + i);
         }
     }
 
