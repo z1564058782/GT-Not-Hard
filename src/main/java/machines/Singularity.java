@@ -15,7 +15,6 @@ import static gregtech.api.enums.Textures.BlockIcons.casingTexturePages;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
-import static util.MachineLocalization.sendMode;
 import static util.MachineLocalization.translateMode;
 
 import java.util.ArrayList;
@@ -26,7 +25,6 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -46,11 +44,11 @@ import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
 import Recipes.SingularityVoidCatalog;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Textures;
-import gregtech.api.gui.modularui.GTUITextures;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
+import gregtech.api.modularui2.GTGuiTextures;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
@@ -61,6 +59,7 @@ import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.blocks.ItemMachines;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import gtneioreplugin.plugin.item.ItemDimensionDisplay;
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
@@ -98,15 +97,16 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
     }
 
     @Override
-    public void setMachineModeIcons() {
-        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_SINGULARITY);
-        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_CRUSHED_ORE);
-        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_GEM);
-        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_DUST);
-        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_LPF_FLUID);
-        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_LPF_METAL);
-        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT);
-        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_PACKAGER);
+    protected MTEMultiBlockBaseGui<?> getGui() {
+        return super.getGui().withMachineModeIcons(
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_SINGULARITY,
+            GTGuiTextures.OVERLAY_SLOT_CRUSHED_ORE,
+            GTGuiTextures.OVERLAY_SLOT_GEM,
+            GTGuiTextures.OVERLAY_SLOT_DUST,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_FLUID,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_METAL,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_PACKAGER);
     }
 
     @Override
@@ -202,7 +202,6 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types"))
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types_materials"))
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types_other"))
-            .addInfo(translateToLocal("gtnothard.tooltip.singularity.switch_mode"))
             .addSeparator()
             .addInfo(translateToLocal("gtnothard.tooltip.added_by"))
             .beginStructureBlock(3, 3, 3, true)
@@ -283,15 +282,6 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
     @Override
     public IMetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
         return new Singularity(this.mName);
-    }
-
-    @Override
-    public void onLeftclick(IGregTechTileEntity aBaseMetaTileEntity, EntityPlayer aPlayer) {
-        if (getBaseMetaTileEntity() != null && aPlayer.isSneaking() && getBaseMetaTileEntity().isServerSide()) {
-            setMachineMode(nextMachineMode());
-            sendMode(aPlayer, MODE_NAMES[machineMode]);
-        }
-        super.onLeftclick(aBaseMetaTileEntity, aPlayer);
     }
 
     @Nonnull

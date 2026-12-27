@@ -35,7 +35,6 @@ gtnothard.tooltip.singularity.selector=Place a selector item in the controller t
 gtnothard.tooltip.singularity.types=Eight resource types are available:
 gtnothard.tooltip.singularity.types_materials=Void Ore / Void Gem / Void Dust / Void Fluid / Void Ingot
 gtnothard.tooltip.singularity.types_other=Ecosystem / Mod Item / Pachinko
-gtnothard.tooltip.singularity.switch_mode=Sneak left-click the controller to switch resource types
 
 # Buttons, chat and Waila
 gtnothard.gui.wireless_mode=Wireless Mode
