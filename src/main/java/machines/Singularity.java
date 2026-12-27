@@ -21,8 +21,6 @@ import static util.MachineLocalization.translateMode;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.Random;
 
 import javax.annotation.Nonnull;
@@ -44,11 +42,7 @@ import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
 import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
 import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
-import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
-import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
-import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
+import Recipes.SingularityVoidCatalog;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.ITexture;
@@ -283,140 +277,22 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             return CheckRecipeResultRegistry.NO_RECIPE;
         }
         mMaxProgresstime = 60;
-        String dim = Optional.ofNullable(this.mInventory[1])
-            .filter(s -> s.getItem() instanceof ItemDimensionDisplay)
-            .map(ItemDimensionDisplay::getDimension)
-            .orElse("None");
-        // Singularity of Void Ore
-        if (mode == 1) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
+        if (mode >= 1 && mode <= 5) {
+            String dimension = ItemDimensionDisplay.getDimension(slot);
+            mLastDimensionOverride = dimension == null ? "None" : dimension;
+            SingularityVoidCatalog resources = SingularityVoidCatalog.get(dimension);
+            if (resources != null) {
+                boolean produced = switch (mode) {
+                    case 1 -> outputRandomItems(resources.ores, 64);
+                    case 2 -> outputRandomItems(resources.gems, 64);
+                    case 3 -> outputRandomItems(resources.dusts, 64);
+                    case 4 -> outputRandomFluids(resources.fluids);
+                    case 5 -> outputRandomItems(resources.ingots, 64);
+                    default -> false;
+                };
+                if (produced) return CheckRecipeResultRegistry.SUCCESSFUL;
             }
-
-            ItemStack[] OreRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA", "Eg" -> SingularityOreRecipes.VoidOreRecipes_T0.get(dim);
-                case "Mo" -> SingularityOreRecipes.VoidOreRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityOreRecipes.VoidOreRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityOreRecipes.VoidOreRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityOreRecipes.VoidOreRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityOreRecipes.VoidOreRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityOreRecipes.VoidOreRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityOreRecipes.VoidOreRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityOreRecipes.VoidOreRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityOreRecipes.VoidOreRecipes_T9.get(dim);
-                case "DD" -> SingularityOreRecipes.VoidOreRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(OreRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Gem
-        else if (mode == 2) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] GemRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityGemRecipes.VoidGemRecipes_T0.get(dim);
-                case "Mo" -> SingularityGemRecipes.VoidGemRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityGemRecipes.VoidGemRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityGemRecipes.VoidGemRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityGemRecipes.VoidGemRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityGemRecipes.VoidGemRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityGemRecipes.VoidGemRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityGemRecipes.VoidGemRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityGemRecipes.VoidGemRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityGemRecipes.VoidGemRecipes_T9.get(dim);
-                case "DD" -> SingularityGemRecipes.VoidGemRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(GemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Dust
-        else if (mode == 3) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] DustRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA", "Eg" -> SingularityDustRecipes.VoidDustRecipes_T0.get(dim);
-                case "Mo" -> SingularityDustRecipes.VoidDustRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityDustRecipes.VoidDustRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityDustRecipes.VoidDustRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityDustRecipes.VoidDustRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityDustRecipes.VoidDustRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityDustRecipes.VoidDustRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityDustRecipes.VoidDustRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityDustRecipes.VoidDustRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityDustRecipes.VoidDustRecipes_T9.get(dim);
-                case "DD" -> SingularityDustRecipes.VoidDustRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(DustRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Fluid
-        else if (mode == 4) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            FluidStack[] FluidRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityFluidRecipes.VoidFluidRecipes_T0.get(dim);
-                case "Mo" -> SingularityFluidRecipes.VoidFluidRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityFluidRecipes.VoidFluidRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityFluidRecipes.VoidFluidRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityFluidRecipes.VoidFluidRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityFluidRecipes.VoidFluidRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityFluidRecipes.VoidFluidRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityFluidRecipes.VoidFluidRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityFluidRecipes.VoidFluidRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityFluidRecipes.VoidFluidRecipes_T9.get(dim);
-                case "DD" -> SingularityFluidRecipes.VoidFluidRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomFluids(FluidRecipes)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        } else if (mode == 5) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] IngotRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityIngotRecipes.VoidIngotRecipes_T0.get(dim);
-                case "Mo" -> SingularityIngotRecipes.VoidIngotRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityIngotRecipes.VoidIngotRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityIngotRecipes.VoidIngotRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityIngotRecipes.VoidIngotRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityIngotRecipes.VoidIngotRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityIngotRecipes.VoidIngotRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityIngotRecipes.VoidIngotRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityIngotRecipes.VoidIngotRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityIngotRecipes.VoidIngotRecipes_T9.get(dim);
-                case "DD" -> SingularityIngotRecipes.VoidIngotRecipes_T10.get(dim);
-
-                default -> null;
-            };
-
-            if (outputRandomItems(IngotRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Ecosystem
-        else if (mode == 6) {
+        } else if (mode == 6) {
             int machineID = getControllerSlot().getItemDamage();
 
             ItemStack[] EcosystemRecipes = switch (machineID) {

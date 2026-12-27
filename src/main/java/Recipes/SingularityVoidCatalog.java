@@ -1,0 +1,60 @@
+package Recipes;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
+
+import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
+import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
+import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
+import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
+import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
+import gtneioreplugin.util.DimensionHelper;
+import util.AggregateFluidStackArray;
+import util.AggregateItemStackArray;
+
+public final class SingularityVoidCatalog {
+
+    private static final Map<String, SingularityVoidCatalog> DIMENSIONS = new LinkedHashMap<>();
+
+    public final ItemStack[] ores;
+    public final ItemStack[] gems;
+    public final ItemStack[] dusts;
+    public final ItemStack[] ingots;
+    public final FluidStack[] fluids;
+
+    private SingularityVoidCatalog(ItemStack[] ores, ItemStack[] gems, ItemStack[] dusts, ItemStack[] ingots,
+        FluidStack[] fluids) {
+        this.ores = AggregateItemStackArray.checkItemStack(ores);
+        this.gems = AggregateItemStackArray.checkItemStack(gems);
+        this.dusts = AggregateItemStackArray.checkItemStack(dusts);
+        this.ingots = AggregateItemStackArray.checkItemStack(ingots);
+        this.fluids = AggregateFluidStackArray.checkFluidStack(fluids);
+    }
+
+    public static void rebuild() {
+        Map<String, ItemStack[]> ores = SingularityOreRecipes.create();
+        Map<String, ItemStack[]> gems = SingularityGemRecipes.create();
+        Map<String, ItemStack[]> dusts = SingularityDustRecipes.create();
+        Map<String, ItemStack[]> ingots = SingularityIngotRecipes.create();
+        Map<String, FluidStack[]> fluids = SingularityFluidRecipes.create();
+        DIMENSIONS.clear();
+        for (DimensionHelper.Dimension dimension : DimensionHelper.getAllDim()) {
+            String id = dimension.abbr();
+            DIMENSIONS.put(
+                id,
+                new SingularityVoidCatalog(ores.get(id), gems.get(id), dusts.get(id), ingots.get(id), fluids.get(id)));
+        }
+    }
+
+    public static SingularityVoidCatalog get(String id) {
+        return DIMENSIONS.get(id);
+    }
+
+    static void forEach(BiConsumer<String, SingularityVoidCatalog> consumer) {
+        DIMENSIONS.forEach(consumer);
+    }
+}
