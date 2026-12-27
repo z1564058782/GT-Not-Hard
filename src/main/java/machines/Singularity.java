@@ -46,6 +46,7 @@ import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
 import Recipes.SingularityVoidCatalog;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Textures;
+import gregtech.api.gui.modularui.GTUITextures;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
@@ -85,24 +86,47 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         "Void Ingot", "Ecosystem", "Mod Item" };
     private final Random random = new Random();
     private String mLastDimensionOverride = "None";
-    private String machineType = MODE_NAMES[0];
+
+    @Override
+    public boolean supportsMachineModeSwitch() {
+        return true;
+    }
+
+    @Override
+    public void setMachineModeIcons() {
+        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_SINGULARITY);
+        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_CRUSHED_ORE);
+        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_GEM);
+        machineModeIcons.add(GTUITextures.OVERLAY_SLOT_DUST);
+        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_LPF_FLUID);
+        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_LPF_METAL);
+        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT);
+        machineModeIcons.add(GTUITextures.OVERLAY_BUTTON_MACHINEMODE_PACKAGER);
+    }
+
+    @Override
+    public String getMachineModeKey() {
+        return "gtnothard.mode." + MODE_NAMES[machineMode];
+    }
+
+    @Override
+    public int nextMachineMode() {
+        return (machineMode + 1) % MODE_NAMES.length;
+    }
 
     @Override
     public void saveNBTData(NBTTagCompound aNBT) {
         super.saveNBTData(aNBT);
         aNBT.setString("mLastDimensionOverride", this.mLastDimensionOverride);
-        aNBT.setInteger("mode", mode);
-        aNBT.setString(
-            "MachineType",
-            machineType == null ? MODE_NAMES[Math.floorMod(mode, MODE_NAMES.length)] : machineType);
+        aNBT.setInteger("mode", machineMode);
+        aNBT.setString("MachineType", MODE_NAMES[machineMode]);
     }
 
     @Override
     public void loadNBTData(NBTTagCompound aNBT) {
         super.loadNBTData(aNBT);
         this.mLastDimensionOverride = aNBT.getString("mLastDimensionOverride");
-        this.mode = Math.floorMod(aNBT.getInteger("mode"), MODE_NAMES.length);
-        this.machineType = MODE_NAMES[mode];
+        machineMode = Math.floorMod(aNBT.hasKey("mode") ? aNBT.getInteger("mode") : machineMode, MODE_NAMES.length);
     }
 
     private static final int mcasingIndex = Textures.BlockIcons.getTextureIndex(
@@ -256,14 +280,11 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         return new Singularity(this.mName);
     }
 
-    private int mode = 0;
-
     @Override
     public void onLeftclick(IGregTechTileEntity aBaseMetaTileEntity, EntityPlayer aPlayer) {
         if (getBaseMetaTileEntity() != null && aPlayer.isSneaking() && getBaseMetaTileEntity().isServerSide()) {
-            mode = (mode + 1) % MODE_NAMES.length;
-            machineType = MODE_NAMES[mode];
-            sendMode(aPlayer, machineType);
+            setMachineMode(nextMachineMode());
+            sendMode(aPlayer, MODE_NAMES[machineMode]);
         }
         super.onLeftclick(aBaseMetaTileEntity, aPlayer);
     }
@@ -271,6 +292,7 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
     @Nonnull
     @Override
     public CheckRecipeResult checkProcessing() {
+        int mode = getMachineMode();
         ItemStack slot = getControllerSlot();
         if (slot == null || slot.getItem() == null
             || ((mode == 0 || mode == 6) && ItemMachines.getMetaTileEntity(slot) == null)) {
@@ -674,7 +696,7 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         super.getWailaNBTData(player, tile, tag, world, x, y, z);
         if (getControllerSlot() != null) {
             tag.setString("EnumList/EnumListCheck", getControllerSlot().getDisplayName());
-            tag.setString("Type", machineType);
+            tag.setString("Type", MODE_NAMES[machineMode]);
         }
     }
 
