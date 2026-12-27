@@ -12,6 +12,7 @@ import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
 import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
 import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
 import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
+import gregtech.api.enums.OrePrefixes;
 import gtneioreplugin.util.DimensionHelper;
 import util.AggregateFluidStackArray;
 import util.AggregateItemStackArray;
@@ -43,14 +44,24 @@ public final class SingularityVoidCatalog {
         DIMENSIONS.clear();
         for (DimensionHelper.Dimension dimension : DimensionHelper.getAllDim()) {
             String id = dimension.abbr();
+            SingularityOreRecipes mining = new SingularityOreRecipes(dimension);
+            if (!gems.containsKey(id) || !dusts.containsKey(id) || !ingots.containsKey(id) || !fluids.containsKey(id)) {
+                SingularityVoidProducts products = new SingularityVoidProducts(mining.ores);
+                gems.computeIfAbsent(
+                    id,
+                    key -> products.items(
+                        OrePrefixes.gemChipped,
+                        OrePrefixes.gemFlawed,
+                        OrePrefixes.gem,
+                        OrePrefixes.gemFlawless,
+                        OrePrefixes.gemExquisite));
+                dusts.computeIfAbsent(id, key -> products.items(OrePrefixes.dust));
+                ingots.computeIfAbsent(id, key -> products.items(OrePrefixes.ingot));
+                fluids.computeIfAbsent(id, products::fluids);
+            }
             DIMENSIONS.put(
                 id,
-                new SingularityVoidCatalog(
-                    new SingularityOreRecipes(dimension),
-                    gems.get(id),
-                    dusts.get(id),
-                    ingots.get(id),
-                    fluids.get(id)));
+                new SingularityVoidCatalog(mining, gems.get(id), dusts.get(id), ingots.get(id), fluids.get(id)));
         }
     }
 
