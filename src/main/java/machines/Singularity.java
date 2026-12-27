@@ -710,9 +710,14 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
     public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
         int z) {
         super.getWailaNBTData(player, tile, tag, world, x, y, z);
-        if (getControllerSlot() != null) {
-            tag.setString("EnumList/EnumListCheck", getControllerSlot().getDisplayName());
-            tag.setString("Type", MODE_NAMES[machineMode]);
+        int mode = getMachineMode();
+        if (mode >= 0 && mode < MODE_NAMES.length) {
+            tag.setString("Type", MODE_NAMES[mode]);
+        }
+        ItemStack selector = getControllerSlot();
+        if (selector != null) {
+            tag.setString("EnumList/EnumListCheck", selector.getDisplayName());
+            tag.setInteger("SingularityParallel", getMaxParallel());
         }
     }
 
@@ -726,14 +731,18 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 translateToLocalFormatted(
                     "gtnothard.waila.item",
                     EnumChatFormatting.YELLOW + tag.getString("EnumList/EnumListCheck")));
+        }
+        if (tag.hasKey("Type")) {
             currentTip.add(
                 translateToLocalFormatted(
                     "gtnothard.waila.type",
                     EnumChatFormatting.YELLOW + translateMode(tag.getString("Type"))));
+        }
+        if (tag.hasKey("SingularityParallel")) {
             currentTip.add(
                 translateToLocalFormatted(
                     "gtnothard.waila.parallel",
-                    EnumChatFormatting.YELLOW.toString() + getMaxParallel()));
+                    EnumChatFormatting.YELLOW.toString() + tag.getInteger("SingularityParallel")));
         }
     }
 }
