@@ -20,15 +20,15 @@ public final class SingularityVoidCatalog {
 
     private static final Map<String, SingularityVoidCatalog> DIMENSIONS = new LinkedHashMap<>();
 
-    public final ItemStack[] ores;
+    public final SingularityOreRecipes mining;
     public final ItemStack[] gems;
     public final ItemStack[] dusts;
     public final ItemStack[] ingots;
     public final FluidStack[] fluids;
 
-    private SingularityVoidCatalog(ItemStack[] ores, ItemStack[] gems, ItemStack[] dusts, ItemStack[] ingots,
-        FluidStack[] fluids) {
-        this.ores = AggregateItemStackArray.checkItemStack(ores);
+    private SingularityVoidCatalog(SingularityOreRecipes mining, ItemStack[] gems, ItemStack[] dusts,
+        ItemStack[] ingots, FluidStack[] fluids) {
+        this.mining = mining;
         this.gems = AggregateItemStackArray.checkItemStack(gems);
         this.dusts = AggregateItemStackArray.checkItemStack(dusts);
         this.ingots = AggregateItemStackArray.checkItemStack(ingots);
@@ -36,7 +36,6 @@ public final class SingularityVoidCatalog {
     }
 
     public static void rebuild() {
-        Map<String, ItemStack[]> ores = SingularityOreRecipes.create();
         Map<String, ItemStack[]> gems = SingularityGemRecipes.create();
         Map<String, ItemStack[]> dusts = SingularityDustRecipes.create();
         Map<String, ItemStack[]> ingots = SingularityIngotRecipes.create();
@@ -46,7 +45,12 @@ public final class SingularityVoidCatalog {
             String id = dimension.abbr();
             DIMENSIONS.put(
                 id,
-                new SingularityVoidCatalog(ores.get(id), gems.get(id), dusts.get(id), ingots.get(id), fluids.get(id)));
+                new SingularityVoidCatalog(
+                    new SingularityOreRecipes(dimension),
+                    gems.get(id),
+                    dusts.get(id),
+                    ingots.get(id),
+                    fluids.get(id)));
         }
     }
 

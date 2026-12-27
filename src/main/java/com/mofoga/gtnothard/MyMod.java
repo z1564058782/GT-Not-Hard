@@ -48,7 +48,7 @@ import util.OriginGeneratorRegistry;
     version = Tags.VERSION,
     name = "GT Not Hard",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gregtech@[5.09.54.279,);required-after:gtnhlib@[0.11.60,)")
+    dependencies = "required-after:gregtech@[5.09.54.279,);required-after:gtnhlib@[0.11.60,);after:gtneioreplugin;after:bartworks;after:123technology")
 public class MyMod {
 
     public static final String MODID = "gtnothard";

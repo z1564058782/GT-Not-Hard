@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 
@@ -283,7 +284,8 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             SingularityVoidCatalog resources = SingularityVoidCatalog.get(dimension);
             if (resources != null) {
                 boolean produced = switch (mode) {
-                    case 1 -> outputRandomItems(resources.ores, 64);
+                    case 1 -> resources.mining.ores.length > 0
+                        && outputItems(() -> resources.mining.nextOre(random), 64);
                     case 2 -> outputRandomItems(resources.gems, 64);
                     case 3 -> outputRandomItems(resources.dusts, 64);
                     case 4 -> outputRandomFluids(resources.fluids);
@@ -630,9 +632,13 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             if (resource != null && resource.getItem() != null) available.add(resource);
         }
         if (available.isEmpty()) return false;
+        return outputItems(() -> available.get(random.nextInt(available.size())), draws);
+    }
+
+    private boolean outputItems(Supplier<ItemStack> choose, int draws) {
         int parallel = getMaxParallel();
         for (int draw = 0; draw < draws; draw++) {
-            ItemStack resource = available.get(random.nextInt(available.size()));
+            ItemStack resource = choose.get();
             for (int repeat = 0; repeat < 64; repeat++) {
                 // Atomic ejection consumes its argument, so each repeat needs its own copy.
                 ItemStack output = resource.copy();

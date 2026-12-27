@@ -76,7 +76,7 @@ public enum SingularityNEICatalog {
             Block block = ModBlocks.getBlock(id);
             if (block == null) return;
             ItemStack selector = new ItemStack(block);
-            VOID_ORE.addItems(selector, resources.ores);
+            VOID_ORE.addItems(selector, resources.mining.ores);
             VOID_GEM.addItems(selector, resources.gems);
             VOID_DUST.addItems(selector, resources.dusts);
             VOID_FLUID.addFluids(selector, resources.fluids);
