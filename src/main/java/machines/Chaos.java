@@ -39,6 +39,7 @@ import java.util.UUID;
 
 import javax.annotation.Nonnull;
 
+import Recipes.ChaosRecipes.ChaosOfMobRecipes;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -692,7 +693,7 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 15513, 15548, 15550,
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513, 15548, 15550,
         15564, 31021, 32018 };
 
     private boolean getSpecialMachine() {
@@ -743,7 +744,7 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     // "Circuit Assembly Line"-12735
     private static final String[] Circuit_Assembly_Line_Mode = { "Circuit Assembly Line", "Circuit Assembly" };
     private static final RecipeMap<?>[] Circuit_Assembly_Line_Mode_Recipes = {
-        ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes, RecipeMaps.circuitAssemblerRecipes };
+        ChaosRecipeMap.CircuitAssemblerLineRecipes, RecipeMaps.circuitAssemblerRecipes };
     private static final UITexture[] Circuit_Assembly_Line_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
         GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Advanced Assembly Line"-13532
@@ -785,6 +786,12 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
         GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE, GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE };
 
     // Non-original Machine Recipes
+    // "Extreme Entity Crusher"-14201
+    private static final String[] Extreme_Entity_Crusher_Mode = { "Mob Spawn", "Mob Drop" };
+    private static final RecipeMap<?>[] Extreme_Entity_Crusher_Recipes = {
+        ChaosRecipeMap.MobSpawnRecipes, ChaosRecipeMap.MobDropsRecipes};
+    private static final UITexture[] Extreme_Entity_Crusher_Icons = {
+        GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE, GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE };
     // "Research Completer"-13001
     private static final String[] Research_Completer_mod = { "Blood Magic", "Botania", "Essence Farm" };
     private static final RecipeMap<?>[] Research_Completer = { ChaosBloodMagicRecipes.addBloodMagicRecipes,
@@ -829,6 +836,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 13532 -> {
                 return Advanced_Assembly_Line_Mode_Recipes[Math.min(mode, 1)];
+            }
+            case 14201 -> {
+                return Extreme_Entity_Crusher_Recipes[Math.min(mode, 1)];
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Recipes[Math.min(mode, 1)];
@@ -1137,6 +1147,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             case 13532 -> {
                 return Advanced_Assembly_Line_Mode_Icons;
             }
+            case 14201 -> {
+                return Extreme_Entity_Crusher_Icons;
+            }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Icons;
             }
@@ -1261,6 +1274,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 13532 -> {
                 return Advanced_Assembly_Line_Mode[Math.min(mode, 1)];
+            }
+            case 14201 -> {
+                return Extreme_Entity_Crusher_Mode[Math.min(mode, 1)];
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode[Math.min(mode, 1)];

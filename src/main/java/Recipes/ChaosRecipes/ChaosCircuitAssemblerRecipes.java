@@ -1,5 +1,6 @@
 package Recipes.ChaosRecipes;
 
+import static Recipes.ChaosRecipes.ChaosRecipeMap.CircuitAssemblerLineRecipes;
 import static gregtech.api.enums.Mods.BartWorks;
 import static gregtech.api.enums.Mods.GTPlusPlus;
 import static gregtech.api.enums.Mods.GregTech;
@@ -8,6 +9,7 @@ import static gregtech.api.enums.Mods.NewHorizonsCoreMod;
 import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
+import gregtech.api.util.GTUtility;
 import net.minecraftforge.fluids.FluidRegistry;
 
 import gregtech.api.enums.GTValues;
@@ -17,15 +19,6 @@ import gregtech.api.recipe.RecipeMapBackend;
 import gregtech.api.recipe.RecipeMapBuilder;
 
 public class ChaosCircuitAssemblerRecipes {
-
-    public static final RecipeMap<RecipeMapBackend> addChaosCircuitAssemblerRecipes = RecipeMapBuilder
-        .of("Chaos of CircuitAssemblyLine")
-        .maxIO(6, 1, 1, 0)
-        .minInputs(1, 1)
-        .progressBar(GTUITextures.PROGRESSBAR_CIRCUIT_ASSEMBLER)
-        // .disableRegisterNEI()
-        // .disableOptimize()
-        .build();
 
     public static void addChaosCircuitAssemblerRecipes() {
         // Integrated Logic Circuit - 集成逻辑电路
@@ -41,7 +34,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32701))
             .duration(120 * SECONDS)
             .eut(16)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Good Integrated Circuit - 不错的集成电路
         GTValues.RA.stdBuilder()
@@ -56,7 +49,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32079))
             .duration(120 * SECONDS)
             .eut(24)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Good Integrated Circuit - 不错的集成电路
         GTValues.RA.stdBuilder()
@@ -71,7 +64,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32079))
             .duration(120 * SECONDS)
             .eut(24)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Good Electronic Circuit - 优质电子电路板
         GTValues.RA.stdBuilder()
@@ -84,7 +77,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32702))
             .duration(180 * SECONDS)
             .eut(30)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Integrated Processor - 集成处理器
         GTValues.RA.stdBuilder()
@@ -99,7 +92,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32080))
             .duration(60 * SECONDS)
             .eut(60)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Microprocessor - 微型处理器
         GTValues.RA.stdBuilder()
@@ -114,7 +107,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 32L, 32078))
             .duration(120 * SECONDS)
             .eut(60)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Integrated Processor - 集成处理器
         GTValues.RA.stdBuilder()
@@ -129,7 +122,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32080))
             .duration(120 * SECONDS)
             .eut(60)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Processor Assembly - 处理器集群
         GTValues.RA.stdBuilder()
@@ -144,7 +137,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32703))
             .duration(120 * SECONDS)
             .eut(96)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -157,7 +150,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32081))
             .duration(90 * SECONDS)
             .eut(120)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Workstation - 工作站
         GTValues.RA.stdBuilder()
@@ -172,7 +165,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32704))
             .duration(120 * SECONDS)
             .eut(120)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -185,7 +178,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32081))
             .duration(180 * SECONDS)
             .eut(120)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Processor Assembly - 处理器集群
         GTValues.RA.stdBuilder()
@@ -200,7 +193,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32703))
             .duration(240 * SECONDS)
             .eut(120)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Workstation - 工作站
         GTValues.RA.stdBuilder()
@@ -215,7 +208,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32704))
             .duration(240 * SECONDS)
             .eut(120)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -228,7 +221,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 32L, 32081))
             .duration(90 * SECONDS)
             .eut(480)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -241,7 +234,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 32L, 32081))
             .duration(180 * SECONDS)
             .eut(480)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Mainframe - 处理器主机
         GTValues.RA.stdBuilder()
@@ -256,7 +249,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32705))
             .duration(480 * SECONDS)
             .eut(480)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Mainframe - 处理器主机
         GTValues.RA.stdBuilder()
@@ -271,7 +264,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32705))
             .duration(960 * SECONDS)
             .eut(480)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Microprocessor - 微型处理器
         GTValues.RA.stdBuilder()
@@ -284,7 +277,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 32L, 32078))
             .duration(30 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor - 纳米处理器
         GTValues.RA.stdBuilder()
@@ -299,7 +292,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32082))
             .duration(60 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor - 纳米处理器
         GTValues.RA.stdBuilder()
@@ -314,7 +307,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32082))
             .duration(120 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor Assembly - 纳米处理器集群
         GTValues.RA.stdBuilder()
@@ -329,7 +322,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32083))
             .duration(120 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Elite Nanocomputer - 精英纳米电脑
         GTValues.RA.stdBuilder()
@@ -344,7 +337,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32084))
             .duration(120 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor Assembly - 纳米处理器集群
         GTValues.RA.stdBuilder()
@@ -359,7 +352,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32083))
             .duration(240 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Elite Nanocomputer - 精英纳米电脑
         GTValues.RA.stdBuilder()
@@ -374,7 +367,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32084))
             .duration(240 * SECONDS)
             .eut(600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -387,7 +380,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 64L, 32081))
             .duration(90 * SECONDS)
             .eut(1920)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // NAND Chip Array - NAND芯片阵列
         GTValues.RA.stdBuilder()
@@ -400,7 +393,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 64L, 32081))
             .duration(180 * SECONDS)
             .eut(1920)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor Mainframe - 纳米处理器主机
         GTValues.RA.stdBuilder()
@@ -415,7 +408,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32706))
             .duration(480 * SECONDS)
             .eut(1920)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor Mainframe - 纳米处理器主机
         GTValues.RA.stdBuilder()
@@ -430,7 +423,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 16L, 32706))
             .duration(960 * SECONDS)
             .eut(1920)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Integrated Processor - 集成处理器
         GTValues.RA.stdBuilder()
@@ -443,7 +436,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32080))
             .duration(30 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor - 量子处理器
         GTValues.RA.stdBuilder()
@@ -458,7 +451,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32085))
             .duration(60 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor - 量子处理器
         GTValues.RA.stdBuilder()
@@ -473,7 +466,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32085))
             .duration(120 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor Assembly - 量子处理器集群
         GTValues.RA.stdBuilder()
@@ -488,7 +481,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32086))
             .duration(120 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
         // Master Quantumcomputer - 大型量子电脑
         GTValues.RA.stdBuilder()
             .itemInputs(
@@ -502,7 +495,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32087))
             .duration(120 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor Assembly - 量子处理器集群
         GTValues.RA.stdBuilder()
@@ -517,7 +510,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32086))
             .duration(240 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Master Quantumcomputer - 大型量子电脑
         GTValues.RA.stdBuilder()
@@ -532,7 +525,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32087))
             .duration(240 * SECONDS)
             .eut(2400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor Mainframe - 量子处理器主机
         GTValues.RA.stdBuilder()
@@ -547,7 +540,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32088))
             .duration(480 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor Mainframe - 量子处理器主机
         GTValues.RA.stdBuilder()
@@ -562,7 +555,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32088))
             .duration(960 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // High Energy Flow Circuit - 高能量流电路
         GTValues.RA.stdBuilder()
@@ -577,7 +570,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "item.HighEnergyFlowCircuit", 16L))
             .duration(1440 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // High Energy Flow Circuit - 高能量流电路
         GTValues.RA.stdBuilder()
@@ -592,7 +585,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "item.HighEnergyFlowCircuit", 16L))
             .duration(1440 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // High Energy Flow Circuit - 高能量流电路
         GTValues.RA.stdBuilder()
@@ -607,7 +600,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "item.HighEnergyFlowCircuit", 16L))
             .duration(1440 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // High Energy Flow Circuit - 高能量流电路
         GTValues.RA.stdBuilder()
@@ -622,7 +615,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "item.HighEnergyFlowCircuit", 16L))
             .duration(1440 * SECONDS)
             .eut(7680)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Nanoprocessor - 纳米处理器
         GTValues.RA.stdBuilder()
@@ -635,7 +628,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32082))
             .duration(30 * SECONDS)
             .eut(9600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Crystalprocessor - 晶体处理器
         GTValues.RA.stdBuilder()
@@ -650,7 +643,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32089))
             .duration(60 * SECONDS)
             .eut(9600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Crystalprocessor Assembly - 晶体处理器集群
         GTValues.RA.stdBuilder()
@@ -665,7 +658,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32096))
             .duration(120 * SECONDS)
             .eut(9600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Ultimate Crystalcomputer - 终极晶体电脑
         GTValues.RA.stdBuilder()
@@ -680,7 +673,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32090))
             .duration(240 * SECONDS)
             .eut(9600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor Mainframe - 量子处理器主机
         GTValues.RA.stdBuilder()
@@ -695,7 +688,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32091))
             .duration(480 * SECONDS)
             .eut(30720)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Quantumprocessor - 量子处理器
         GTValues.RA.stdBuilder()
@@ -708,7 +701,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32085))
             .duration(30 * SECONDS)
             .eut(38400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetwareprocessor - 湿件处理器
         GTValues.RA.stdBuilder()
@@ -723,7 +716,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32092))
             .duration(120 * SECONDS)
             .eut(38400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetwareprocessor Assembly - 湿件处理器集群
         GTValues.RA.stdBuilder()
@@ -738,7 +731,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32093))
             .duration(180 * SECONDS)
             .eut(38400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetware Supercomputer - 湿件处理器超级电脑
         GTValues.RA.stdBuilder()
@@ -753,7 +746,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32094))
             .duration(360 * SECONDS)
             .eut(38400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetwareprocessor - 湿件处理器
         GTValues.RA.stdBuilder()
@@ -768,7 +761,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32092))
             .duration(15 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetwareprocessor Assembly - 湿件处理器集群
         GTValues.RA.stdBuilder()
@@ -783,7 +776,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32093))
             .duration(22 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Crystalprocessor - 晶体处理器
         GTValues.RA.stdBuilder()
@@ -796,7 +789,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32089))
             .duration(30 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetware Supercomputer - 湿件处理器超级电脑
         GTValues.RA.stdBuilder()
@@ -811,7 +804,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32094))
             .duration(45 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Bioprocessor - 生物处理器
         GTValues.RA.stdBuilder()
@@ -826,7 +819,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32097))
             .duration(180 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Biowareprocessor Assembly - 生物处理器集群
         GTValues.RA.stdBuilder()
@@ -841,7 +834,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32098))
             .duration(240 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Bioprocessor - 生物处理器
         GTValues.RA.stdBuilder()
@@ -856,7 +849,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32097))
             .duration(180 * SECONDS)
             .eut(153600)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Wetwareprocessor - 湿件处理器
         GTValues.RA.stdBuilder()
@@ -869,7 +862,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32092))
             .duration(30 * SECONDS)
             .eut(614400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Biowareprocessor Assembly - 生物处理器集群
         GTValues.RA.stdBuilder()
@@ -884,7 +877,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32098))
             .duration(30 * SECONDS)
             .eut(614400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Optical Processor - 光学处理器
         GTValues.RA.stdBuilder()
@@ -899,7 +892,7 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32154))
             .duration(240 * SECONDS)
             .eut(614400)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
 
         // Bioprocessor - 生物处理器
         GTValues.RA.stdBuilder()
@@ -912,6 +905,6 @@ public class ChaosCircuitAssemblerRecipes {
             .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.03", 16L, 32097))
             .duration(45 * SECONDS)
             .eut(7864320)
-            .addTo(addChaosCircuitAssemblerRecipes);
+            .addTo(CircuitAssemblerLineRecipes);
     }
 }

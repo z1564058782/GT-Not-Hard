@@ -1,11 +1,13 @@
 package Recipes.ChaosRecipes;
 
+import gregtech.api.gui.modularui.GTUITextures;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBackend;
 import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.recipe.maps.AssemblyLineFrontend;
 import util.GTNotHardLargeRecipeBackend;
 import util.RecipesFrontend.MobDropsOfChaosFrontend;
+import util.RecipesFrontend.OneToManyItemsFrontend_Small;
 import util.RecipesFrontend.SpecialAssemblyLineFluidFrontend;
 import util.RecipesFrontend.SpecialAssemblyLineItemFrontend;
 
@@ -49,10 +51,26 @@ public class ChaosRecipeMap {
             .bindRecipeMap(AssemblyLineFluidRecipe);
     }
 
+    public static final RecipeMap<RecipeMapBackend> CircuitAssemblerLineRecipes = RecipeMapBuilder
+        .of("Chaos of Circuit Assembly Line")
+        .maxIO(6, 1, 1, 0)
+        .minInputs(1, 1)
+        .progressBar(GTUITextures.PROGRESSBAR_CIRCUIT_ASSEMBLER)
+        .build();
+
     public static final RecipeMap<RecipeMapBackend> MobDropsRecipes = RecipeMapBuilder.of("Mob Drops")
         .maxIO(1, 78, 0, 2)
         .minInputs(1, 0)
-        .neiHandlerInfo(builder -> builder.setHeight(335))
+        .neiHandlerInfo(builder -> builder.setHeight(246))
         .frontend(MobDropsOfChaosFrontend::new)
+        .build();
+
+    public static final RecipeMap<RecipeMapBackend> MobSpawnRecipes = RecipeMapBuilder
+        .of("Mob Spawn")
+        .maxIO(2, 27, 0, 0)
+        .minInputs(1, 0)
+        .neiHandlerInfo(builder -> builder.setHeight(165))
+        .frontend(OneToManyItemsFrontend_Small::new)
+        .neiTransferRect(81, 27, 14, 16)
         .build();
 }

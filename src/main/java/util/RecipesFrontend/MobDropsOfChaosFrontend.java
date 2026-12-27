@@ -25,7 +25,7 @@ public class MobDropsOfChaosFrontend extends RecipeMapFrontend {
         NEIRecipePropertiesBuilder neiRecipePropertiesBuilder) {
         super(
             uiPropertiesBuilder.logoPos(new Pos2d(8, 8)),
-            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 225)));
+            neiRecipePropertiesBuilder.recipeBackgroundSize(new Size(170, 214)));
     }
 
     @Override
