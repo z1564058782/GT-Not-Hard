@@ -35,7 +35,6 @@ gtnothard.tooltip.singularity.selector=在控制器内放入指定物品，以�
 gtnothard.tooltip.singularity.types=支持八种资源类型：
 gtnothard.tooltip.singularity.types_materials=虚空矿石 / 虚空宝石 / 虚空粉末 / 虚空流体 / 虚空锭
 gtnothard.tooltip.singularity.types_other=生态资源 / 创造资源 / 抽奖
-gtnothard.tooltip.singularity.switch_mode=潜行左键点击控制器即可切换资源类型
 
 # 按钮、聊天与 Waila
 gtnothard.gui.wireless_mode=无线模式

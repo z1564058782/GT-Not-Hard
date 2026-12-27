@@ -15,19 +15,19 @@ import static gregtech.api.enums.Textures.BlockIcons.casingTexturePages;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
-import static util.MachineLocalization.sendMode;
 import static util.MachineLocalization.translateMode;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.Map;
 import java.util.Random;
+import java.util.function.Supplier;
+import java.util.function.ToIntBiFunction;
 
 import javax.annotation.Nonnull;
 
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -44,27 +44,29 @@ import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
 import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
 import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
-import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
-import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
-import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
+import Recipes.SingularityVoidCatalog;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
+import gregtech.api.modularui2.GTGuiTextures;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.structure.error.StructureError;
 import gregtech.api.structure.error.StructureErrorRegistry;
+import gregtech.api.util.FluidEjectionHelper;
 import gregtech.api.util.GTUtility;
+import gregtech.api.util.GTUtility.FluidId;
+import gregtech.api.util.GTUtility.ItemId;
+import gregtech.api.util.ItemEjectionHelper;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.blocks.ItemMachines;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import gtneioreplugin.plugin.item.ItemDimensionDisplay;
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
@@ -80,6 +82,11 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         super(aName);
     }
 
+    @Override
+    public int getRecipeCatalystPriority() {
+        return -10_000;
+    }
+
     @Nonnull
     @Override
     public Collection<RecipeMap<?>> getAvailableRecipeMaps() {
@@ -90,24 +97,48 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         "Void Ingot", "Ecosystem", "Mod Item" };
     private final Random random = new Random();
     private String mLastDimensionOverride = "None";
-    private String machineType = MODE_NAMES[0];
+
+    @Override
+    public boolean supportsMachineModeSwitch() {
+        return true;
+    }
+
+    @Override
+    protected MTEMultiBlockBaseGui<?> getGui() {
+        return super.getGui().withMachineModeIcons(
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_SINGULARITY,
+            GTGuiTextures.OVERLAY_SLOT_CRUSHED_ORE,
+            GTGuiTextures.OVERLAY_SLOT_GEM,
+            GTGuiTextures.OVERLAY_SLOT_DUST,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_FLUID,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_METAL,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT,
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_PACKAGER);
+    }
+
+    @Override
+    public String getMachineModeKey() {
+        return "gtnothard.mode." + MODE_NAMES[machineMode];
+    }
+
+    @Override
+    public int nextMachineMode() {
+        return (machineMode + 1) % MODE_NAMES.length;
+    }
 
     @Override
     public void saveNBTData(NBTTagCompound aNBT) {
         super.saveNBTData(aNBT);
         aNBT.setString("mLastDimensionOverride", this.mLastDimensionOverride);
-        aNBT.setInteger("mode", mode);
-        aNBT.setString(
-            "MachineType",
-            machineType == null ? MODE_NAMES[Math.floorMod(mode, MODE_NAMES.length)] : machineType);
+        aNBT.setInteger("mode", machineMode);
+        aNBT.setString("MachineType", MODE_NAMES[machineMode]);
     }
 
     @Override
     public void loadNBTData(NBTTagCompound aNBT) {
         super.loadNBTData(aNBT);
         this.mLastDimensionOverride = aNBT.getString("mLastDimensionOverride");
-        this.mode = Math.floorMod(aNBT.getInteger("mode"), MODE_NAMES.length);
-        this.machineType = MODE_NAMES[mode];
+        machineMode = Math.floorMod(aNBT.hasKey("mode") ? aNBT.getInteger("mode") : machineMode, MODE_NAMES.length);
     }
 
     private static final int mcasingIndex = Textures.BlockIcons.getTextureIndex(
@@ -178,7 +209,6 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types"))
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types_materials"))
             .addInfo(translateToLocal("gtnothard.tooltip.singularity.types_other"))
-            .addInfo(translateToLocal("gtnothard.tooltip.singularity.switch_mode"))
             .addSeparator()
             .addInfo(translateToLocal("gtnothard.tooltip.added_by"))
             .beginStructureBlock(3, 3, 3, true)
@@ -261,162 +291,33 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
         return new Singularity(this.mName);
     }
 
-    private int mode = 0;
-
-    @Override
-    public void onLeftclick(IGregTechTileEntity aBaseMetaTileEntity, EntityPlayer aPlayer) {
-        if (getBaseMetaTileEntity() != null && aPlayer.isSneaking() && getBaseMetaTileEntity().isServerSide()) {
-            mode = (mode + 1) % MODE_NAMES.length;
-            machineType = MODE_NAMES[mode];
-            sendMode(aPlayer, machineType);
-        }
-        super.onLeftclick(aBaseMetaTileEntity, aPlayer);
-    }
-
     @Nonnull
     @Override
     public CheckRecipeResult checkProcessing() {
+        int mode = getMachineMode();
         ItemStack slot = getControllerSlot();
         if (slot == null || slot.getItem() == null
             || ((mode == 0 || mode == 6) && ItemMachines.getMetaTileEntity(slot) == null)) {
             stopMachine(ShutDownReasonRegistry.NONE);
             return CheckRecipeResultRegistry.NO_RECIPE;
         }
-        mMaxProgresstime = 60;
-        String dim = Optional.ofNullable(this.mInventory[1])
-            .filter(s -> s.getItem() instanceof ItemDimensionDisplay)
-            .map(ItemDimensionDisplay::getDimension)
-            .orElse("None");
-        // Singularity of Void Ore
-        if (mode == 1) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
+        CheckRecipeResult result = CheckRecipeResultRegistry.NO_RECIPE;
+        if (mode >= 1 && mode <= 5) {
+            String dimension = ItemDimensionDisplay.getDimension(slot);
+            mLastDimensionOverride = dimension == null ? "None" : dimension;
+            SingularityVoidCatalog resources = SingularityVoidCatalog.get(dimension);
+            if (resources != null) {
+                result = switch (mode) {
+                    case 1 -> resources.mining.ores.length == 0 ? CheckRecipeResultRegistry.NO_RECIPE
+                        : outputItems(() -> resources.mining.nextOre(random), 64);
+                    case 2 -> outputRandomItems(resources.gems, 64);
+                    case 3 -> outputRandomItems(resources.dusts, 64);
+                    case 4 -> outputRandomFluids(resources.fluids);
+                    case 5 -> outputRandomItems(resources.ingots, 64);
+                    default -> CheckRecipeResultRegistry.NO_RECIPE;
+                };
             }
-
-            ItemStack[] OreRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA", "Eg" -> SingularityOreRecipes.VoidOreRecipes_T0.get(dim);
-                case "Mo" -> SingularityOreRecipes.VoidOreRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityOreRecipes.VoidOreRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityOreRecipes.VoidOreRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityOreRecipes.VoidOreRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityOreRecipes.VoidOreRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityOreRecipes.VoidOreRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityOreRecipes.VoidOreRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityOreRecipes.VoidOreRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityOreRecipes.VoidOreRecipes_T9.get(dim);
-                case "DD" -> SingularityOreRecipes.VoidOreRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(OreRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Gem
-        else if (mode == 2) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] GemRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityGemRecipes.VoidGemRecipes_T0.get(dim);
-                case "Mo" -> SingularityGemRecipes.VoidGemRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityGemRecipes.VoidGemRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityGemRecipes.VoidGemRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityGemRecipes.VoidGemRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityGemRecipes.VoidGemRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityGemRecipes.VoidGemRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityGemRecipes.VoidGemRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityGemRecipes.VoidGemRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityGemRecipes.VoidGemRecipes_T9.get(dim);
-                case "DD" -> SingularityGemRecipes.VoidGemRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(GemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Dust
-        else if (mode == 3) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] DustRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA", "Eg" -> SingularityDustRecipes.VoidDustRecipes_T0.get(dim);
-                case "Mo" -> SingularityDustRecipes.VoidDustRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityDustRecipes.VoidDustRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityDustRecipes.VoidDustRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityDustRecipes.VoidDustRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityDustRecipes.VoidDustRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityDustRecipes.VoidDustRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityDustRecipes.VoidDustRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityDustRecipes.VoidDustRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityDustRecipes.VoidDustRecipes_T9.get(dim);
-                case "DD" -> SingularityDustRecipes.VoidDustRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomItems(DustRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Void Fluid
-        else if (mode == 4) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            FluidStack[] FluidRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityFluidRecipes.VoidFluidRecipes_T0.get(dim);
-                case "Mo" -> SingularityFluidRecipes.VoidFluidRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityFluidRecipes.VoidFluidRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityFluidRecipes.VoidFluidRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityFluidRecipes.VoidFluidRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityFluidRecipes.VoidFluidRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityFluidRecipes.VoidFluidRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityFluidRecipes.VoidFluidRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityFluidRecipes.VoidFluidRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityFluidRecipes.VoidFluidRecipes_T9.get(dim);
-                case "DD" -> SingularityFluidRecipes.VoidFluidRecipes_T10.get(dim);
-                default -> null;
-            };
-
-            if (outputRandomFluids(FluidRecipes)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        } else if (mode == 5) {
-            if (!Objects.equals(dim, mLastDimensionOverride)) {
-                mLastDimensionOverride = dim;
-            }
-
-            ItemStack[] IngotRecipes = switch (dim) {
-                case "Ow", "Ne", "TF", "ED", "EA" -> SingularityIngotRecipes.VoidIngotRecipes_T0.get(dim);
-                case "Mo" -> SingularityIngotRecipes.VoidIngotRecipes_T1.get(dim);
-                case "De", "Ma", "Ph" -> SingularityIngotRecipes.VoidIngotRecipes_T2.get(dim);
-                case "As", "Ca", "Ce", "Eu", "Ga", "Rb" -> SingularityIngotRecipes.VoidIngotRecipes_T3.get(dim);
-                case "Io", "Me", "Ve" -> SingularityIngotRecipes.VoidIngotRecipes_T4.get(dim);
-                case "En", "Mi", "Ob", "Ti", "Ra" -> SingularityIngotRecipes.VoidIngotRecipes_T5.get(dim);
-                case "Pr", "Tr" -> SingularityIngotRecipes.VoidIngotRecipes_T6.get(dim);
-                case "Ha", "KB", "MM", "Pl" -> SingularityIngotRecipes.VoidIngotRecipes_T7.get(dim);
-                case "BC", "BE", "BF", "CB", "TE", "VB" -> SingularityIngotRecipes.VoidIngotRecipes_T8.get(dim);
-                case "An", "Ho", "Mh", "MB", "Np", "Se" -> SingularityIngotRecipes.VoidIngotRecipes_T9.get(dim);
-                case "DD" -> SingularityIngotRecipes.VoidIngotRecipes_T10.get(dim);
-
-                default -> null;
-            };
-
-            if (outputRandomItems(IngotRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
-        }
-
-        // Singularity of Ecosystem
-        else if (mode == 6) {
+        } else if (mode == 6) {
             int machineID = getControllerSlot().getItemDamage();
 
             ItemStack[] EcosystemRecipes = switch (machineID) {
@@ -435,16 +336,12 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 default -> null;
             };
 
-            if (outputRandomItems(EcosystemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(EcosystemRecipes, 64);
         }
 
         else if (mode == 7) {
             ItemStack[] ModItemRecipes = getCreativeItemsForSelector(slot);
-            if (outputRandomItems(ModItemRecipes, 64)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(ModItemRecipes, 64);
         }
         // Singularity of Pachinko
         else if (mode == 0) {
@@ -739,60 +636,88 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 default -> null;
             };
 
-            if (outputRandomItems(PachinkoRecipes, 4)) {
-                return CheckRecipeResultRegistry.SUCCESSFUL;
-            }
+            result = outputRandomItems(PachinkoRecipes, 4);
         }
-        this.stopMachine(ShutDownReasonRegistry.NONE);
-        return CheckRecipeResultRegistry.NO_RECIPE;
+        if (result.wasSuccessful()) {
+            mMaxProgresstime = 60;
+        } else if (result == CheckRecipeResultRegistry.NO_RECIPE) {
+            stopMachine(ShutDownReasonRegistry.NONE);
+        }
+        return result;
     }
 
-    private boolean outputRandomItems(ItemStack[] resources, int draws) {
-        if (resources == null) return false;
+    private CheckRecipeResult outputRandomItems(ItemStack[] resources, int draws) {
+        if (resources == null) return CheckRecipeResultRegistry.NO_RECIPE;
         ArrayList<ItemStack> available = new ArrayList<>();
         for (ItemStack resource : resources) {
             if (resource != null && resource.getItem() != null) available.add(resource);
         }
-        if (available.isEmpty()) return false;
-        int parallel = getMaxParallel();
-        for (int draw = 0; draw < draws; draw++) {
-            ItemStack resource = available.get(random.nextInt(available.size()));
-            for (int repeat = 0; repeat < 64; repeat++) {
-                // Atomic ejection consumes its argument, so each repeat needs its own copy.
-                ItemStack output = resource.copy();
-                output.stackSize = parallel;
-                addOutputAtomic(output);
-            }
-        }
-        return true;
+        if (available.isEmpty()) return CheckRecipeResultRegistry.NO_RECIPE;
+        return outputItems(() -> available.get(random.nextInt(available.size())), draws);
     }
 
-    private boolean outputRandomFluids(FluidStack[] resources) {
-        if (resources == null) return false;
+    private CheckRecipeResult outputItems(Supplier<ItemStack> choose, int draws) {
+        ItemEjectionHelper output = new ItemEjectionHelper(getOutputBusses(), true);
+        boolean stored = ejectBatch(
+            () -> ItemId.create(choose.get()),
+            draws,
+            64,
+            (id, amount) -> output.ejectStack(id.getItemStack(amount)));
+        if (!stored) return CheckRecipeResultRegistry.ITEM_OUTPUT_FULL;
+        output.commit();
+        return CheckRecipeResultRegistry.SUCCESSFUL;
+    }
+
+    private CheckRecipeResult outputRandomFluids(FluidStack[] resources) {
+        if (resources == null) return CheckRecipeResultRegistry.NO_RECIPE;
         ArrayList<FluidStack> available = new ArrayList<>();
         for (FluidStack resource : resources) {
             if (resource != null && resource.getFluid() != null) available.add(resource);
         }
-        if (available.isEmpty()) return false;
-        int parallel = getMaxParallel();
-        for (int draw = 0; draw < 64; draw++) {
-            FluidStack output = available.get(random.nextInt(available.size()))
-                .copy();
-            output.amount = parallel;
-            for (int repeat = 0; repeat < 1000; repeat++) {
-                addOutput(output);
+        if (available.isEmpty()) return CheckRecipeResultRegistry.NO_RECIPE;
+        FluidEjectionHelper output = new FluidEjectionHelper(getOutputHatches(), true);
+        boolean stored = ejectBatch(
+            () -> FluidId.create(available.get(random.nextInt(available.size()))),
+            64,
+            1000,
+            (id, amount) -> output.ejectStack(id.getFluidStack(amount)));
+        if (!stored) return CheckRecipeResultRegistry.FLUID_OUTPUT_FULL;
+        output.commit();
+        return CheckRecipeResultRegistry.SUCCESSFUL;
+    }
+
+    private <K> boolean ejectBatch(Supplier<K> choose, int draws, int repeats, ToIntBiFunction<K, Integer> eject) {
+        Map<K, Long> amounts = new LinkedHashMap<>();
+        long perDraw = (long) getMaxParallel() * repeats;
+        for (int draw = 0; draw < draws; draw++) {
+            amounts.merge(choose.get(), perDraw, Long::sum);
+        }
+        boolean stored = false;
+        for (Map.Entry<K, Long> entry : amounts.entrySet()) {
+            long remaining = entry.getValue();
+            while (remaining > 0) {
+                int batch = (int) Math.min(remaining, Integer.MAX_VALUE);
+                int accepted = eject.applyAsInt(entry.getKey(), batch);
+                stored |= accepted > 0;
+                if (accepted < batch) break;
+                remaining -= batch;
             }
         }
-        return true;
+        return stored;
     }
 
     @Override
     public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
         int z) {
         super.getWailaNBTData(player, tile, tag, world, x, y, z);
-        if (getControllerSlot() != null) {
-            tag.setString("EnumList/EnumListCheck", getControllerSlot().getDisplayName());
-            tag.setString("Type", machineType);
+        int mode = getMachineMode();
+        if (mode >= 0 && mode < MODE_NAMES.length) {
+            tag.setString("Type", MODE_NAMES[mode]);
+        }
+        ItemStack selector = getControllerSlot();
+        if (selector != null) {
+            tag.setString("EnumList/EnumListCheck", selector.getDisplayName());
+            tag.setInteger("SingularityParallel", getMaxParallel());
         }
     }
 
@@ -806,14 +731,18 @@ public class Singularity extends MTEExtendedPowerMultiBlockBase<Singularity> imp
                 translateToLocalFormatted(
                     "gtnothard.waila.item",
                     EnumChatFormatting.YELLOW + tag.getString("EnumList/EnumListCheck")));
+        }
+        if (tag.hasKey("Type")) {
             currentTip.add(
                 translateToLocalFormatted(
                     "gtnothard.waila.type",
                     EnumChatFormatting.YELLOW + translateMode(tag.getString("Type"))));
+        }
+        if (tag.hasKey("SingularityParallel")) {
             currentTip.add(
                 translateToLocalFormatted(
                     "gtnothard.waila.parallel",
-                    EnumChatFormatting.YELLOW.toString() + getMaxParallel()));
+                    EnumChatFormatting.YELLOW.toString() + tag.getInteger("SingularityParallel")));
         }
     }
 }

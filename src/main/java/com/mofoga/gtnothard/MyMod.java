@@ -28,11 +28,7 @@ import Recipes.ChaosRecipes.ChaosZhuHaiRecipes;
 import Recipes.SingularityNEICatalog;
 import Recipes.SingularityRecipes_Ecosystem.SingularityEcosystemRecipes;
 import Recipes.SingularityRecipes_Pachinko.SingularityPachinkoRecipes;
-import Recipes.SingularityRecipes_VoidDust.SingularityDustRecipes;
-import Recipes.SingularityRecipes_VoidFluid.SingularityFluidRecipes;
-import Recipes.SingularityRecipes_VoidGem.SingularityGemRecipes;
-import Recipes.SingularityRecipes_VoidIngot.SingularityIngotRecipes;
-import Recipes.SingularityRecipes_VoidOre.SingularityOreRecipes;
+import Recipes.SingularityVoidCatalog;
 import Tools.FluidExporter;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
@@ -52,7 +48,7 @@ import util.OriginGeneratorRegistry;
     version = Tags.VERSION,
     name = "GT Not Hard",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gregtech@[5.09.54.279,);required-after:gtnhlib@[0.11.60,)")
+    dependencies = "required-after:gregtech@[5.09.54.279,);required-after:gtnhlib@[0.11.60,);after:gtneioreplugin;after:bartworks;after:123technology")
 public class MyMod {
 
     public static final String MODID = "gtnothard";
@@ -120,66 +116,6 @@ public class MyMod {
 
         OriginGeneratorRegistry.registerRecipes();
 
-        // Singularity of Void Ore
-        SingularityOreRecipes.addVoidOreRecipes_T0();
-        SingularityOreRecipes.addVoidOreRecipes_T1();
-        SingularityOreRecipes.addVoidOreRecipes_T2();
-        SingularityOreRecipes.addVoidOreRecipes_T3();
-        SingularityOreRecipes.addVoidOreRecipes_T4();
-        SingularityOreRecipes.addVoidOreRecipes_T5();
-        SingularityOreRecipes.addVoidOreRecipes_T6();
-        SingularityOreRecipes.addVoidOreRecipes_T7();
-        SingularityOreRecipes.addVoidOreRecipes_T8();
-        SingularityOreRecipes.addVoidOreRecipes_T9();
-
-        // Singularity of Void Gem
-        SingularityGemRecipes.addVoidGemRecipes_T0();
-        SingularityGemRecipes.addVoidGemRecipes_T1();
-        SingularityGemRecipes.addVoidGemRecipes_T2();
-        SingularityGemRecipes.addVoidGemRecipes_T3();
-        SingularityGemRecipes.addVoidGemRecipes_T4();
-        SingularityGemRecipes.addVoidGemRecipes_T5();
-        SingularityGemRecipes.addVoidGemRecipes_T6();
-        SingularityGemRecipes.addVoidGemRecipes_T7();
-        SingularityGemRecipes.addVoidGemRecipes_T8();
-        SingularityGemRecipes.addVoidGemRecipes_T9();
-
-        // Singularity of Void Dust
-        SingularityDustRecipes.addVoidDustRecipes_T0();
-        SingularityDustRecipes.addVoidDustRecipes_T1();
-        SingularityDustRecipes.addVoidDustRecipes_T2();
-        SingularityDustRecipes.addVoidDustRecipes_T3();
-        SingularityDustRecipes.addVoidDustRecipes_T4();
-        SingularityDustRecipes.addVoidDustRecipes_T5();
-        SingularityDustRecipes.addVoidDustRecipes_T6();
-        SingularityDustRecipes.addVoidDustRecipes_T7();
-        SingularityDustRecipes.addVoidDustRecipes_T8();
-        SingularityDustRecipes.addVoidDustRecipes_T9();
-
-        // Singularity of Void Fluid
-        SingularityFluidRecipes.addVoidFluidRecipes_T0();
-        SingularityFluidRecipes.addVoidFluidRecipes_T1();
-        SingularityFluidRecipes.addVoidFluidRecipes_T2();
-        SingularityFluidRecipes.addVoidFluidRecipes_T3();
-        SingularityFluidRecipes.addVoidFluidRecipes_T4();
-        SingularityFluidRecipes.addVoidFluidRecipes_T5();
-        SingularityFluidRecipes.addVoidFluidRecipes_T6();
-        SingularityFluidRecipes.addVoidFluidRecipes_T7();
-        SingularityFluidRecipes.addVoidFluidRecipes_T8();
-        SingularityFluidRecipes.addVoidFluidRecipes_T9();
-
-        // Singularity of Void Ingot
-        SingularityIngotRecipes.addVoidIngotRecipes_T0();
-        SingularityIngotRecipes.addVoidIngotRecipes_T1();
-        SingularityIngotRecipes.addVoidIngotRecipes_T2();
-        SingularityIngotRecipes.addVoidIngotRecipes_T3();
-        SingularityIngotRecipes.addVoidIngotRecipes_T4();
-        SingularityIngotRecipes.addVoidIngotRecipes_T5();
-        SingularityIngotRecipes.addVoidIngotRecipes_T6();
-        SingularityIngotRecipes.addVoidIngotRecipes_T7();
-        SingularityIngotRecipes.addVoidIngotRecipes_T8();
-        SingularityIngotRecipes.addVoidIngotRecipes_T9();
-
         // Singularity of Ecosystem
         SingularityEcosystemRecipes.addEcosystemRecipes_AlgaeFarm();
         SingularityEcosystemRecipes.addEcosystemRecipes_Comb();
@@ -218,11 +154,7 @@ public class MyMod {
     @Mod.EventHandler
     public void completeInit(FMLLoadCompleteEvent event) {
         ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes();
-        SingularityOreRecipes.addVoidOreRecipes_T10();
-        SingularityGemRecipes.addVoidGemRecipes_T10();
-        SingularityDustRecipes.addVoidDustRecipes_T10();
-        SingularityFluidRecipes.addVoidFluidRecipes_T10();
-        SingularityIngotRecipes.addVoidIngotRecipes_T10();
+        SingularityVoidCatalog.rebuild();
         SingularityNEICatalog.rebuild();
     }
 
