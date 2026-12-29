@@ -8,280 +8,140 @@ import EnumList.EnumFluidList.MoltenList;
 
 public class OreProductFluidList {
 
-    public static final FluidStack[] Bismutite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Carbon_Dioxide,
-        GasList.Oxygen,
-        MoltenList.Molten_Bismuth
-    };
+    public static final FluidStack[] Bismutite_Ore_Product_Fluid = new FluidStack[] { GasList.Carbon_Dioxide,
+        GasList.Oxygen, MoltenList.Molten_Bismuth };
 
-    public static final FluidStack[] Bismuthinite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Bismuth
-    };
+    public static final FluidStack[] Bismuthinite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Bismuth };
 
-    public static final FluidStack[] Fluor_Buergerite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Liquid_Sodium,
-        GasList.Fluorine,
-        GasList.Oxygen,
-        MoltenList.Molten_Aluminium,
-        MoltenList.Molten_Bismuth,
-        MoltenList.Molten_Iron_GregTech,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Fluor_Buergerite_Ore_Product_Fluid = new FluidStack[] { FluidList.Liquid_Sodium,
+        GasList.Fluorine, GasList.Oxygen, MoltenList.Molten_Aluminium, MoltenList.Molten_Bismuth,
+        MoltenList.Molten_Iron_GregTech, MoltenList.Molten_Raw_Silicon };
     public static final FluidStack[] Chromo_Alumino_Povondraite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Liquid_Sodium,
-        GasList.Hydrogen,
-        GasList.Oxygen,
-        MoltenList.Molten_Aluminium,
-        MoltenList.Molten_Boron,
-        MoltenList.Molten_Chrome,
-        MoltenList.Molten_Magnalium,
-        MoltenList.Molten_Magnesium,
-        MoltenList.Molten_Raw_Silicon
-    };
+        FluidList.Liquid_Sodium, GasList.Hydrogen, GasList.Oxygen, MoltenList.Molten_Aluminium, MoltenList.Molten_Boron,
+        MoltenList.Molten_Chrome, MoltenList.Molten_Magnalium, MoltenList.Molten_Magnesium,
+        MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Vanadio_Oxy_Dravite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Liquid_Sodium,
-        GasList.Hydrogen,
-        GasList.Oxygen,
-        MoltenList.Molten_Aluminium,
-        MoltenList.Molten_Boron,
-        MoltenList.Molten_Magnalium,
-        MoltenList.Molten_Magnesium,
-        MoltenList.Molten_Raw_Silicon,
-        MoltenList.Molten_Vanadium
-    };
+    public static final FluidStack[] Vanadio_Oxy_Dravite_Ore_Product_Fluid = new FluidStack[] { FluidList.Liquid_Sodium,
+        GasList.Hydrogen, GasList.Oxygen, MoltenList.Molten_Aluminium, MoltenList.Molten_Boron,
+        MoltenList.Molten_Magnalium, MoltenList.Molten_Magnesium, MoltenList.Molten_Raw_Silicon,
+        MoltenList.Molten_Vanadium };
 
-    public static final FluidStack[] Olenite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Liquid_Sodium,
-        GasList.Hydrogen,
-        GasList.Oxygen,
-        MoltenList.Molten_Aluminium,
-        MoltenList.Molten_Boron,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Olenite_Ore_Product_Fluid = new FluidStack[] { FluidList.Liquid_Sodium,
+        GasList.Hydrogen, GasList.Oxygen, MoltenList.Molten_Aluminium, MoltenList.Molten_Boron,
+        MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Arsenopyrite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Arsenic,
-        MoltenList.Molten_Iron_GregTech
-    };
+    public static final FluidStack[] Arsenopyrite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Arsenic,
+        MoltenList.Molten_Iron_GregTech };
 
-    public static final FluidStack[] Ferberite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Iron_GregTech,
-        MoltenList.Molten_Tungsten
-    };
+    public static final FluidStack[] Ferberite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Iron_GregTech, MoltenList.Molten_Tungsten };
 
-    public static final FluidStack[] Loellingite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Arsenic,
-        MoltenList.Molten_Iron_GregTech
-    };
+    public static final FluidStack[] Loellingite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Arsenic,
+        MoltenList.Molten_Iron_GregTech };
 
-    public static final FluidStack[] Roquesite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Copper_GregTech,
-        MoltenList.Molten_Indium
-    };
+    public static final FluidStack[] Roquesite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Copper_GregTech,
+        MoltenList.Molten_Indium };
 
-    public static final FluidStack[] Bornite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Copper_GregTech,
-        MoltenList.Molten_Iron_GregTech
-    };
+    public static final FluidStack[] Bornite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Copper_GregTech,
+        MoltenList.Molten_Iron_GregTech };
 
-    public static final FluidStack[] Wittichenite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Bismuth,
-        MoltenList.Molten_Copper_GregTech
-    };
+    public static final FluidStack[] Wittichenite_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Bismuth,
+        MoltenList.Molten_Copper_GregTech };
 
     public static final FluidStack[] Djurleite_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Copper_GregTech
-    };
+        MoltenList.Molten_Copper_GregTech };
 
-    public static final FluidStack[] Huebnerite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Manganese,
-        MoltenList.Molten_Tungsten
-    };
+    public static final FluidStack[] Huebnerite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Manganese, MoltenList.Molten_Tungsten };
 
-    public static final FluidStack[] Thorianite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Thorium
-    };
+    public static final FluidStack[] Thorianite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Thorium };
 
-    public static final FluidStack[] Red_Zircon_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Raw_Silicon,
-        MoltenList.Molten_Zirconium
-    };
+    public static final FluidStack[] Red_Zircon_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Raw_Silicon, MoltenList.Molten_Zirconium };
 
-    public static final FluidStack[] Fayalite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Iron_GregTech,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Fayalite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Iron_GregTech, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Forsterite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Magnesium,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Forsterite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Magnesium, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Hedenbergite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Calcium,
-        MoltenList.Molten_Iron_GregTech,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Hedenbergite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Calcium, MoltenList.Molten_Iron_GregTech, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Red_Descloizite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Copper_GregTech,
-        MoltenList.Molten_Lead_GregTech,
-        MoltenList.Molten_Vanadium,
-        MoltenList.Molten_Zinc
-    };
+    public static final FluidStack[] Red_Descloizite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Copper_GregTech, MoltenList.Molten_Lead_GregTech, MoltenList.Molten_Vanadium,
+        MoltenList.Molten_Zinc };
 
-    public static final FluidStack[] Orange_Descloizite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Copper_GregTech,
-        MoltenList.Molten_Lead_GregTech,
-        MoltenList.Molten_Vanadium,
-        MoltenList.Molten_Zinc
-    };
+    public static final FluidStack[] Orange_Descloizite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Copper_GregTech, MoltenList.Molten_Lead_GregTech, MoltenList.Molten_Vanadium,
+        MoltenList.Molten_Zinc };
 
-    public static final FluidStack[] Green_Fuchsite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Hydrogen,
-        GasList.Oxygen,
-        MoltenList.Molten_Aluminium,
-        MoltenList.Molten_Potassium,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Green_Fuchsite_Ore_Product_Fluid = new FluidStack[] { GasList.Hydrogen,
+        GasList.Oxygen, MoltenList.Molten_Aluminium, MoltenList.Molten_Potassium, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Red_Fuchsite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Hydrogen,
-        GasList.Oxygen,
-        MoltenList.Molten_Chrome,
-        MoltenList.Molten_Potassium,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Red_Fuchsite_Ore_Product_Fluid = new FluidStack[] { GasList.Hydrogen,
+        GasList.Oxygen, MoltenList.Molten_Chrome, MoltenList.Molten_Potassium, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] Prasiolite_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Oxygen,
-        MoltenList.Molten_Iron_GregTech,
-        MoltenList.Molten_Raw_Silicon
-    };
+    public static final FluidStack[] Prasiolite_Ore_Product_Fluid = new FluidStack[] { GasList.Oxygen,
+        MoltenList.Molten_Iron_GregTech, MoltenList.Molten_Raw_Silicon };
 
-    public static final FluidStack[] BArTiMaEuSNeK_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Argon,
-        GasList.Neon,
-        MoltenList.Molten_BArTiMaEuSNeK,
-        MoltenList.Molten_Boron,
-        MoltenList.Molten_Europium,
-        MoltenList.Molten_Potassium,
-        MoltenList.Molten_Titanium,
-    };
+    public static final FluidStack[] BArTiMaEuSNeK_Ore_Product_Fluid = new FluidStack[] { GasList.Argon, GasList.Neon,
+        MoltenList.Molten_BArTiMaEuSNeK, MoltenList.Molten_Boron, MoltenList.Molten_Europium,
+        MoltenList.Molten_Potassium, MoltenList.Molten_Titanium, };
 
     public static final FluidStack[] Platinum_Metallic_Powder_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Iridium,
-        MoltenList.Molten_Osmium,
-        MoltenList.Molten_Palladium,
-        MoltenList.Molten_Platinum,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Ruthenium
-    };
+        MoltenList.Molten_Iridium, MoltenList.Molten_Osmium, MoltenList.Molten_Palladium, MoltenList.Molten_Platinum,
+        MoltenList.Molten_Rhodium, MoltenList.Molten_Ruthenium };
 
     public static final FluidStack[] Palladium_Metallic_Powder_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Palladium,
-        MoltenList.Molten_Platinum,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Rhodium_Plated_Palladium
-    };
+        MoltenList.Molten_Palladium, MoltenList.Molten_Platinum, MoltenList.Molten_Rhodium,
+        MoltenList.Molten_Rhodium_Plated_Palladium };
 
-    public static final FluidStack[] Leach_Residue_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Iridium,
-        MoltenList.Molten_Osmium,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Ruthenium
-    };
+    public static final FluidStack[] Leach_Residue_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Iridium,
+        MoltenList.Molten_Osmium, MoltenList.Molten_Rhodium, MoltenList.Molten_Ruthenium };
 
     public static final FluidStack[] Rarest_Metal_Residue_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Iridium,
-        MoltenList.Molten_Osmiridium,
-        MoltenList.Molten_Osmium
-    };
+        MoltenList.Molten_Iridium, MoltenList.Molten_Osmiridium, MoltenList.Molten_Osmium };
 
     public static final FluidStack[] Iridium_Metal_Residue_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Iridium,
-        MoltenList.Molten_Osmiridium,
-        MoltenList.Molten_Osmium,
-        MoltenList.Molten_Platinum,
-    };
+        MoltenList.Molten_Iridium, MoltenList.Molten_Osmiridium, MoltenList.Molten_Osmium,
+        MoltenList.Molten_Platinum, };
 
     public static final FluidStack[] Crude_Rhodium_Metal_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Palladium,
-        MoltenList.Molten_Platinum,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Rhodium_Plated_Palladium
-    };
+        MoltenList.Molten_Palladium, MoltenList.Molten_Platinum, MoltenList.Molten_Rhodium,
+        MoltenList.Molten_Rhodium_Plated_Palladium };
 
-    public static final FluidStack[] Fluorspar_Ore_Product_Fluid = new FluidStack[] {
-        GasList.Fluorine,
-        MoltenList.Molten_Calcium
-    };
+    public static final FluidStack[] Fluorspar_Ore_Product_Fluid = new FluidStack[] { GasList.Fluorine,
+        MoltenList.Molten_Calcium };
 
-    public static final FluidStack[] Atheneite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Mercury,
-        MoltenList.Molten_Arsenic,
-        MoltenList.Molten_Palladium,
-        MoltenList.Molten_Platinum,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Rhodium_Plated_Palladium
-    };
+    public static final FluidStack[] Atheneite_Ore_Product_Fluid = new FluidStack[] { FluidList.Mercury,
+        MoltenList.Molten_Arsenic, MoltenList.Molten_Palladium, MoltenList.Molten_Platinum, MoltenList.Molten_Rhodium,
+        MoltenList.Molten_Rhodium_Plated_Palladium };
 
-    public static final FluidStack[] Temagamite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Mercury,
-        MoltenList.Molten_Palladium,
-        MoltenList.Molten_Platinum,
-        MoltenList.Molten_Rhodium,
-        MoltenList.Molten_Rhodium_Plated_Palladium,
-        MoltenList.Molten_Tellurium
-    };
+    public static final FluidStack[] Temagamite_Ore_Product_Fluid = new FluidStack[] { FluidList.Mercury,
+        MoltenList.Molten_Palladium, MoltenList.Molten_Platinum, MoltenList.Molten_Rhodium,
+        MoltenList.Molten_Rhodium_Plated_Palladium, MoltenList.Molten_Tellurium };
 
-    public static final FluidStack[] Terlinguaite_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Mercury,
-        GasList.Chlorine,
-        GasList.Oxygen
-    };
+    public static final FluidStack[] Terlinguaite_Ore_Product_Fluid = new FluidStack[] { FluidList.Mercury,
+        GasList.Chlorine, GasList.Oxygen };
 
-    public static final FluidStack[] Orundum_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Orundum
-    };
+    public static final FluidStack[] Orundum_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Orundum };
 
     public static final FluidStack[] Naquadah_Oxide_Mixture_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Adamantium,
-        MoltenList.Molten_Gallium,
-        MoltenList.Molten_Naquadah,
-        MoltenList.Molten_Titanium
-    };
+        MoltenList.Molten_Adamantium, MoltenList.Molten_Gallium, MoltenList.Molten_Naquadah,
+        MoltenList.Molten_Titanium };
 
     public static final FluidStack[] Enriched_Naquadah_Oxide_Mixture_Ore_Product_Fluid = new FluidStack[] {
-        FluidList.Waste_Liquid,
-        MoltenList.Molten_Enriched_Naquadah,
-        MoltenList.Molten_Trinium
-    };
+        FluidList.Waste_Liquid, MoltenList.Molten_Enriched_Naquadah, MoltenList.Molten_Trinium };
 
     public static final FluidStack[] Naquadria_Oxide_Mixture_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Barium,
-        MoltenList.Molten_Indium,
-        MoltenList.Molten_Naquadria
-    };
+        MoltenList.Molten_Barium, MoltenList.Molten_Indium, MoltenList.Molten_Naquadria };
 
-    public static final FluidStack[] Ancient_Debris_Product_Fluid = new FluidStack[] {
-        FluidList.Nefarious_Oil
-    };
+    public static final FluidStack[] Ancient_Debris_Product_Fluid = new FluidStack[] { FluidList.Nefarious_Oil };
 
-    public static final FluidStack[] Lithium_Ore_Product_Fluid = new FluidStack[] {
-        MoltenList.Molten_Lithium
-    };
-    
+    public static final FluidStack[] Lithium_Ore_Product_Fluid = new FluidStack[] { MoltenList.Molten_Lithium };
+
     public static final FluidStack[] Beryllium_Ore_Product_Fluid = new FluidStack[] {};
     public static final FluidStack[] Carbon_Ore_Product_Fluid = new FluidStack[] {};
     public static final FluidStack[] Magnesium_Ore_Product_Fluid = new FluidStack[] {};

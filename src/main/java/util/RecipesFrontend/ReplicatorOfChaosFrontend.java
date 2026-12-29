@@ -4,8 +4,6 @@ import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import net.minecraft.util.StatCollector;
-
 import com.gtnewhorizons.modularui.api.math.Pos2d;
 import com.gtnewhorizons.modularui.api.math.Size;
 import com.gtnewhorizons.modularui.api.screen.ModularWindow;
@@ -21,9 +19,9 @@ import gregtech.nei.GTNEIDefaultHandler;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class FluidReplicatorOfChaosFrontend extends RecipeMapFrontend {
+public class ReplicatorOfChaosFrontend extends RecipeMapFrontend {
 
-    public FluidReplicatorOfChaosFrontend(BasicUIPropertiesBuilder uiPropertiesBuilder,
+    public ReplicatorOfChaosFrontend(BasicUIPropertiesBuilder uiPropertiesBuilder,
         NEIRecipePropertiesBuilder neiRecipePropertiesBuilder) {
         super(
             uiPropertiesBuilder.logoPos(new Pos2d(8, 8)),
@@ -32,23 +30,19 @@ public class FluidReplicatorOfChaosFrontend extends RecipeMapFrontend {
 
     @Override
     public List<Pos2d> getItemInputPositions(int itemInputCount) {
-        return UIHelper.getGridPositions(itemInputCount, 40, 8, 2, 1);
+        return UIHelper.getGridPositions(itemInputCount, 32, 8, 1, 1);
     }
 
     public List<Pos2d> getItemOutputPositions(int itemOutputCount) {
-        return UIHelper.getGridPositions(itemOutputCount, 0, 0, 0, 0);
+        return UIHelper.getGridPositions(itemOutputCount, 118, 8, 1, 1);
     }
 
     public List<Pos2d> getFluidInputPositions(int fluidInputCount) {
-        return UIHelper.getGridPositions(fluidInputCount, 65, 8, 1, 1);
+        return UIHelper.getGridPositions(fluidInputCount, 54, 8, 2, 1);
     }
 
     public List<Pos2d> getFluidOutputPositions(int fluidOutputCount) {
-        return UIHelper.getGridPositions(fluidOutputCount, 115, 8, 1, 1);
-    }
-
-    public void drawNEIOverlays(GTNEIDefaultHandler.CachedDefaultRecipe neiCachedRecipe) {
-        this.drawNEIOverlayText(StatCollector.translateToLocal("NC"), neiCachedRecipe.mInputs.get(0));
+        return UIHelper.getGridPositions(fluidOutputCount, 140, 8, 1, 1);
     }
 
     public void addProgressBar(ModularWindow.Builder builder, GTNEIDefaultHandler.NEITemplateContext ctx) {
@@ -57,7 +51,7 @@ public class FluidReplicatorOfChaosFrontend extends RecipeMapFrontend {
                 .setDirection(ProgressBar.Direction.RIGHT)
                 .setProgress(ctx.progressSupplier)
                 .setSynced(false, false)
-                .setPos((new Pos2d(90, 10)).add(ctx.windowOffset))
+                .setPos((new Pos2d(94, 9)).add(ctx.windowOffset))
                 .setSize(20, 16));
     }
 }

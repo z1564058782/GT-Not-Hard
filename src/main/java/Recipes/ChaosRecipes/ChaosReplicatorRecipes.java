@@ -1,869 +1,844 @@
 package Recipes.ChaosRecipes;
 
-import static gregtech.api.enums.Mods.BartWorks;
-import static gregtech.api.enums.Mods.GregTech;
+import static Recipes.ChaosRecipes.ChaosRecipeMap.ReplicatorRecipes_Fluid;
+import static Recipes.ChaosRecipes.ChaosRecipeMap.ReplicatorRecipes_Item;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
-import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
+import static util.Utils.setStackSize;
 
-import net.minecraftforge.fluids.FluidRegistry;
-
+import EnumList.EnumFluidList.FluidList;
+import EnumList.EnumFluidList.GasList;
+import EnumList.EnumItemList.EnumOreProductList.DustList;
 import gregtech.api.enums.GTValues;
-import gregtech.api.recipe.RecipeMap;
-import gregtech.api.recipe.RecipeMapBackend;
-import gregtech.api.recipe.RecipeMapBuilder;
-import util.RecipesFrontend.FluidReplicatorOfChaosFrontend;
-import util.RecipesFrontend.ItemReplicatorOfChaosFrontend;
+import gregtech.api.util.GTUtility;
 
 public class ChaosReplicatorRecipes {
 
-    public static final RecipeMap<RecipeMapBackend> ReplicatorRecipes_Item = RecipeMapBuilder
-        .of("Chaos of Replicator with Item")
-        .maxIO(1, 1, 1, 0)
-        .minInputs(1, 1)
-        .neiHandlerInfo(builder -> builder.setHeight(128))
-        .frontend(ItemReplicatorOfChaosFrontend::new)
-        .neiTransferRect(90, 10, 20, 16)
-        .build();
-
-    public static final RecipeMap<RecipeMapBackend> ReplicatorRecipes_Fluid = RecipeMapBuilder
-        .of("Chaos of Replicator with Fluid")
-        .maxIO(1, 0, 1, 1)
-        .minInputs(1, 1)
-        .neiHandlerInfo(builder -> builder.setHeight(128))
-        .frontend(FluidReplicatorOfChaosFrontend::new)
-        .neiTransferRect(90, 10, 20, 16)
-        .build();
-
     public static void addReplicatorRecipes_Item() {
-        // "Lithium Dust"
+        // Lithium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2006))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 10))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2006))
+            .itemInputs(setStackSize(DustList.Lithium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(10, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Lithium_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(256 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Beryllium Dust"
+        // Beryllium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2008))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 13))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2008))
-            .duration(333 * SECONDS)
+            .itemInputs(setStackSize(DustList.Beryllium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(13, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Beryllium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(6656)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Boron Dust"
+        // Boron Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2009))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 15))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2009))
+            .itemInputs(setStackSize(DustList.Boron_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(15, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Boron_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(384 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Carbon Dust"
+        // Carbon Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2010))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 19))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2010))
-            .duration(486 * SECONDS)
+            .itemInputs(setStackSize(DustList.Carbon_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(19, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Carbon_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(9728)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Sodium Dust"
+        // Sodium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2017))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 40))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2017))
+            .itemInputs(setStackSize(DustList.Sodium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(40, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Sodium_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(1024 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Magnesium Dust"
+        // Magnesium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2018))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 45))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2018))
+            .itemInputs(setStackSize(DustList.Magnesium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(45, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Magnesium_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(1152 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Aluminium Dust"
+        // Aluminium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2019))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 49))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2019))
-            .duration(1254 * SECONDS)
+            .itemInputs(setStackSize(DustList.Aluminium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(49, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Aluminium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(25088)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Raw Silicon Dust"
+        // Raw Silicon Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2020))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 54))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2020))
-            .duration(1382 * SECONDS)
+            .itemInputs(setStackSize(DustList.Raw_Silicon_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(54, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Raw_Silicon_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(27648)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Phosphorus Dust"
+        // Phosphorus Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2021))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 59))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2021))
-            .duration(1510 * SECONDS)
+            .itemInputs(setStackSize(DustList.Phosphorus_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(59, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Phosphorus_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(30208)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Sulfur Dust"
+        // Sulfur Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2022))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 64))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2022))
-            .duration(1638 * SECONDS)
+            .itemInputs(setStackSize(DustList.Sulfur_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(64, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Sulfur_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(32768)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Potassium Dust"
+        // Potassium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2025))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 81))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2025))
-            .duration(2074 * SECONDS)
+            .itemInputs(setStackSize(DustList.Potassium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(81, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Potassium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(41472)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Calcium Dust"
+        // Calcium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2026))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 83))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2026))
-            .duration(2125 * SECONDS)
+            .itemInputs(setStackSize(DustList.Calcium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(83, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Calcium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(42496)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Scandium Dust"
+        // Scandium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2027))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 96))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2027))
-            .duration(2458 * SECONDS)
+            .itemInputs(setStackSize(DustList.Scandium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(96, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Scandium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(49152)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Titanium Dust"
+        // Titanium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2028))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 104))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2028))
-            .duration(2662 * SECONDS)
+            .itemInputs(setStackSize(DustList.Titanium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(104, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Titanium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(53248)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Desh Dust"
+        // Desh Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2884))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 106))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2884))
-            .duration(2714 * SECONDS)
+            .itemInputs(setStackSize(DustList.Desh_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(106, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Desh_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(54272)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Vanadium Dust"
+        // Vanadium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2029))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 111))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2029))
-            .duration(2842 * SECONDS)
+            .itemInputs(setStackSize(DustList.Vanadium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(111, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Vanadium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(56832)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Chrome Dust"
+        // Chrome Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2030))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 114))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2030))
-            .duration(2918 * SECONDS)
+            .itemInputs(setStackSize(DustList.Chrome_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(114, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Chrome_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(58368)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Manganese Dust"
+        // Manganese Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2031))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 122))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2031))
-            .duration(3123 * SECONDS)
+            .itemInputs(setStackSize(DustList.Manganese_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(122, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Manganese_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(62464)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Iron Dust"
+        // Iron Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2032))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 125))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2032))
+            .itemInputs(setStackSize(DustList.Iron_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(125, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Iron_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(3200 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Nickel Dust"
+        // Nickel Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2034))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 130))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2034))
+            .itemInputs(setStackSize(DustList.Nickel_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(130, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Nickel_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(3328 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Cobalt Dust"
+        // Cobalt Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2033))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 133))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2033))
-            .duration(3405 * SECONDS)
+            .itemInputs(setStackSize(DustList.Cobalt_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(133, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Cobalt_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(68096)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Copper Dust"
+        // Copper Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2035))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 144))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2035))
-            .duration(3686 * SECONDS)
+            .itemInputs(setStackSize(DustList.Copper_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(144, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Copper_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(73728)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Zinc Dust"
+        // Zinc Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2036))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 149))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2036))
-            .duration(3814 * SECONDS)
+            .itemInputs(setStackSize(DustList.Zinc_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(149, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Zinc_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(76288)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Meteoric Iron Dust"
+        // Meteoric Iron Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2340))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 158))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2340))
-            .duration(4045 * SECONDS)
+            .itemInputs(setStackSize(DustList.Meteoric_Iron_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(158, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Meteoric_Iron_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(80896)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Gallium Dust"
+        // Gallium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2037))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 163))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2037))
-            .duration(4173 * SECONDS)
+            .itemInputs(setStackSize(DustList.Gallium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(163, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Gallium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(83456)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Arsenic Dust"
+        // Arsenic Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2039))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 177))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2039))
-            .duration(4531 * SECONDS)
+            .itemInputs(setStackSize(DustList.Arsenic_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(177, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Arsenic_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(90624)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Rubidium Dust"
+        // Rubidium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2043))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 206))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2043))
-            .duration(5274 * SECONDS)
+            .itemInputs(setStackSize(DustList.Rubidium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(206, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Rubidium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(105472)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Strontium Dust"
+        // Strontium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2044))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 212))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2044))
-            .duration(5427 * SECONDS)
+            .itemInputs(setStackSize(DustList.Strontium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(212, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Strontium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(108544)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Yttrium Dust"
+        // Yttrium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2045))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 218))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2045))
-            .duration(5581 * SECONDS)
+            .itemInputs(setStackSize(DustList.Yttrium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(218, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Yttrium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(111616)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Zirconium Dust"
+        // Zirconium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 3))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 224))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 3))
-            .duration(5734 * SECONDS)
+            .itemInputs(setStackSize(DustList.Zirconium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(224, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Zirconium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(114688)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Niobium Dust"
+        // Niobium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2047))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 233))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2047))
-            .duration(5965 * SECONDS)
+            .itemInputs(setStackSize(DustList.Niobium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(233, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Niobium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(119296)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Molybdenum Dust"
+        // Molybdenum Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2048))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 236))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2048))
-            .duration(6042 * SECONDS)
+            .itemInputs(setStackSize(DustList.Molybdenum_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(236, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Molybdenum_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(120832)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Neutronium Dust"
+        // Neutronium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2129))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 251))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2129))
-            .duration(6426 * SECONDS)
+            .itemInputs(setStackSize(DustList.Neutronium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(251, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Neutronium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(128512)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Ruthenium Dust"
+        // Ruthenium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 64))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 254))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 1L, 64))
-            .duration(6502 * SECONDS)
+            .itemInputs(setStackSize(DustList.Ruthenium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(254, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Ruthenium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(130048)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Rhodium Dust"
+        // Rhodium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 78))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 260))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 1L, 78))
+            .itemInputs(setStackSize(DustList.Rhodium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(260, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Rhodium_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(6656 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Palladium Dust"
+        // Palladium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2052))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 269))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2052))
-            .duration(6886 * SECONDS)
+            .itemInputs(setStackSize(DustList.Palladium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(269, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Palladium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(137728)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Silver Dust"
+        // Silver Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2054))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 272))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2054))
-            .duration(6963 * SECONDS)
+            .itemInputs(setStackSize(DustList.Silver_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(272, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Silver_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(139264)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Cadmium Dust"
+        // Cadmium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2055))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 287))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2055))
-            .duration(7347 * SECONDS)
+            .itemInputs(setStackSize(DustList.Cadmium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(287, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Cadmium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(146944)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Indium Dust"
+        // Indium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2056))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 293))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2056))
-            .duration(7501 * SECONDS)
+            .itemInputs(setStackSize(DustList.Indium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(293, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Indium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(150016)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tin Dust"
+        // Tin Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2057))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 306))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2057))
-            .duration(7834 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tin_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(306, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tin_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(156672)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Antimony Dust"
+        // Antimony Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2058))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 315))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2058))
+            .itemInputs(setStackSize(DustList.Antimony_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(315, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Antimony_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(8064 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tellurium Dust"
+        // Tellurium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2059))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 334))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2059))
-            .duration(8550 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tellurium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(334, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tellurium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(171008)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Iodine Dust"
+        // Iodine Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 11012))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 334))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 1L, 11012))
-            .duration(8550 * SECONDS)
+            .itemInputs(setStackSize(DustList.Iodine_Dust_BartWorks.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(334, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Iodine_Dust_BartWorks.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(171008)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Caesium Dust"
+        // Caesium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2062))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 350))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2062))
+            .itemInputs(setStackSize(DustList.Caesium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(350, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Caesium_Dust.copy(), 64))
+            .eut(RECIPE_LV)
             .duration(8960 * SECONDS)
-            .eut(RECIPE_LV)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Barium Dust"
+        // Barium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2063))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 366))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2063))
-            .duration(9370 * SECONDS)
+            .itemInputs(setStackSize(DustList.Barium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(366, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Barium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(187392)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Barium Dust"
+        // Lanthanum Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2064))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 369))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2064))
-            .duration(9446 * SECONDS)
+            .itemInputs(setStackSize(DustList.Lanthanum_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(369, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Lanthanum_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(188928)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Cerium Dust"
+        // Cerium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2065))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 376))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2065))
-            .duration(9626 * SECONDS)
+            .itemInputs(setStackSize(DustList.Cerium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(376, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Cerium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(192512)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Praseodymium Dust"
+        // Praseodymium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2066))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 376))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2066))
-            .duration(9626 * SECONDS)
+            .itemInputs(setStackSize(DustList.Praseodymium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(376, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Praseodymium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(192512)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Neodymium Dust"
+        // Neodymium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2067))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 389))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2067))
-            .duration(9958 * SECONDS)
+            .itemInputs(setStackSize(DustList.Neodymium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(389, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Neodymium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(199168)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Promethium Dust"
+        // Promethium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2068))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 389))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2068))
-            .duration(9958 * SECONDS)
+            .itemInputs(setStackSize(DustList.Promethium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(389, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Promethium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(199168)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Samarium Dust"
+        // Samarium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2069))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 408))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2069))
-            .duration(10_445 * SECONDS)
+            .itemInputs(setStackSize(DustList.Samarium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(408, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Samarium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(208896)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Europium Dust"
+        // Europium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2070))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 411))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2070))
-            .duration(10_522 * SECONDS)
+            .itemInputs(setStackSize(DustList.Europium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(411, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Europium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(210432)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Gadolinium Dust"
+        // Gadolinium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2071))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 431))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2071))
-            .duration(11_034 * SECONDS)
+            .itemInputs(setStackSize(DustList.Gadolinium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(431, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Gadolinium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(220672)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Terbium Dust"
+        // Terbium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2072))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 434))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2072))
-            .duration(11_110 * SECONDS)
+            .itemInputs(setStackSize(DustList.Terbium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(434, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Terbium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(222208)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Dysprosium Dust"
+        // Dysprosium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2073))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 448))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2073))
-            .duration(11_469 * SECONDS)
+            .itemInputs(setStackSize(DustList.Dysprosium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(448, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Dysprosium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(229376)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Holmium Dust"
+        // Holmium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2074))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 454))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2074))
-            .duration(11_622 * SECONDS)
+            .itemInputs(setStackSize(DustList.Holmium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(454, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Holmium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(232448)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Erbium Dust"
+        // Erbium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2075))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 464))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2075))
-            .duration(11_878 * SECONDS)
+            .itemInputs(setStackSize(DustList.Erbium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(464, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Erbium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(237568)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Thulium Dust"
+        // Thulium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2076))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 468))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2076))
-            .duration(11_981 * SECONDS)
+            .itemInputs(setStackSize(DustList.Thulium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(468, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Thulium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(239616)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Ytterbium Dust"
+        // Ytterbium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2077))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 484))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2077))
-            .duration(12_390 * SECONDS)
+            .itemInputs(setStackSize(DustList.Ytterbium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(484, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Ytterbium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(247808)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Lutetium Dust"
+        // Lutetium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2078))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 488))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2078))
-            .duration(12_493 * SECONDS)
+            .itemInputs(setStackSize(DustList.Lutetium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(488, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Lutetium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(249856)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Hafnium Dust"
+        // Hafnium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 11000))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 501))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 11000))
-            .duration(12_826 * SECONDS)
+            .itemInputs(setStackSize(DustList.Hafnium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(501, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Hafnium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(256512)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tantalum Dust"
+        // Tantalum Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2080))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 508))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2080))
-            .duration(13_005 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tantalum_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(508, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tantalum_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(260096)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tungsten Dust"
+        // Tungsten Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2081))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 518))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2081))
-            .duration(13_261 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tungsten_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(518, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tungsten_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(265216)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Osmium Dust"
+        // Osmium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2083))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 542))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2083))
-            .duration(13_875 * SECONDS)
+            .itemInputs(setStackSize(DustList.Osmium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(542, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Osmium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(277504)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Iridium Dust"
+        // Iridium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2084))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 549))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2084))
-            .duration(14_054 * SECONDS)
+            .itemInputs(setStackSize(DustList.Iridium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(549, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Iridium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(281088)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Platinum Dust"
+        // Platinum Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2085))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 559))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2085))
-            .duration(14_310 * SECONDS)
+            .itemInputs(setStackSize(DustList.Platinum_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(559, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Platinum_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(286208)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Gold Dust"
+        // Gold Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2086))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 563))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2086))
-            .duration(14_413 * SECONDS)
+            .itemInputs(setStackSize(DustList.Gold_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(563, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Gold_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(288256)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Oriharukon Dust"
+        // Oriharukon Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2393))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 580))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2393))
-            .duration(14_878 * SECONDS)
+            .itemInputs(setStackSize(DustList.Oriharukon_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(580, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Oriharukon_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(14848 * SECONDS)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Lead Dust"
+        // Lead Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2089))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 601))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2089))
-            .duration(15_386 * SECONDS)
+            .itemInputs(setStackSize(DustList.Lead_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(601, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Lead_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(307712)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Bismuth Dust"
+        // Bismuth Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2090))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 604))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2090))
-            .duration(15_462 * SECONDS)
+            .itemInputs(setStackSize(DustList.Bismuth_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(604, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Bismuth_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(309248)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Thorium Dust"
+        // Francium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2096))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 682))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2096))
-            .duration(17_459 * SECONDS)
+            .itemInputs(setStackSize(DustList.Francium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(650, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Francium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(16640 * SECONDS)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Uranium 238 Dust"
+        // Thorium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2098))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 711))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2098))
-            .duration(18_202 * SECONDS)
+            .itemInputs(setStackSize(DustList.Thorium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(682, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Thorium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(349184)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Americium Dust"
+        // Uranium 238 Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2103))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 736))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2103))
-            .duration(18_842 * SECONDS)
+            .itemInputs(setStackSize(DustList.Uranium_238_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(711, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Uranium_238_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(364032)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Plutonium 239 Dust"
+        // Americium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2100))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 739))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2100))
-            .duration(18_918 * SECONDS)
+            .itemInputs(setStackSize(DustList.Americium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(736, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Americium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(376832)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Californium Dust"
+        // Plutonium 239 Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 39))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 757))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 1L, 39))
-            .duration(19_379 * SECONDS)
+            .itemInputs(setStackSize(DustList.Plutonium_239_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(739, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Plutonium_239_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(378368)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Flerovium Dust"
+        // Californium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2984))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 897))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2984))
-            .duration(22_963 * SECONDS)
+            .itemInputs(setStackSize(DustList.Californium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(757, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Californium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(387584)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tritanium Dust"
+        // Flerovium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2329))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 1025))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2329))
-            .duration(26_240 * SECONDS)
+            .itemInputs(setStackSize(DustList.Flerovium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(897, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Flerovium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(459264)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Tiberium Dust"
+        // Tritanium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 0L, 89))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 1037))
-            .itemOutputs(getModItem(BartWorks.ID, "gt.bwMetaGenerateddust", 1L, 89))
-            .duration(26_547 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tritanium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(1025, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tritanium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(26240 * SECONDS)
             .addTo(ReplicatorRecipes_Item);
 
-        // "Naquadah Dust"
+        // Tiberium Dust
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 2324))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 1052))
-            .itemOutputs(getModItem(GregTech.ID, "gt.metaitem.01", 1L, 2324))
-            .duration(26_931 * SECONDS)
+            .itemInputs(setStackSize(DustList.Tiberium_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(1037, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Tiberium_Dust.copy(), 64))
             .eut(RECIPE_LV)
+            .duration(530944)
+            .addTo(ReplicatorRecipes_Item);
+
+        // Naquadah Dust
+        GTValues.RA.stdBuilder()
+            .itemInputs(setStackSize(DustList.Naquadah_Dust.copy(), 0))
+            .fluidInputs(GTUtility.copyAmount(1052, FluidList.UU_Matter))
+            .itemOutputs(setStackSize(DustList.Naquadah_Dust.copy(), 64))
+            .eut(RECIPE_LV)
+            .duration(538624)
             .addTo(ReplicatorRecipes_Item);
     }
 
     public static void addReplicatorRecipes_Fluid() {
         // Hydrogen
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30001))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 1))
-            .fluidOutputs(FluidRegistry.getFluidStack("hydrogen", 1000))
-            .duration(26 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Helium), GTUtility.copyAmount(1, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Hydrogen))
             .eut(RECIPE_LV)
+            .duration(512)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Helium
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30004))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 5))
-            .fluidOutputs(FluidRegistry.getFluidStack("helium", 1000))
-            .duration(128 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Helium), GTUtility.copyAmount(5, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Helium))
             .eut(RECIPE_LV)
+            .duration(128 * SECONDS)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Nitrogen
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30012))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 23))
-            .fluidOutputs(FluidRegistry.getFluidStack("nitrogen", 1000))
-            .duration(589 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Nitrogen), GTUtility.copyAmount(23, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Nitrogen))
             .eut(RECIPE_LV)
+            .duration(11776)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Oxygen
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30013))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 27))
-            .fluidOutputs(FluidRegistry.getFluidStack("oxygen", 1000))
-            .duration(691 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Oxygen), GTUtility.copyAmount(27, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Oxygen))
             .eut(RECIPE_LV)
+            .duration(13824)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Fluorine
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30014))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 32))
-            .fluidOutputs(FluidRegistry.getFluidStack("fluorine", 1000))
-            .duration(819 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Fluorine), GTUtility.copyAmount(32, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Fluorine))
             .eut(RECIPE_LV)
+            .duration(16384)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Neon
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGeneratedcell", 0L, 41))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 36))
-            .fluidOutputs(FluidRegistry.getFluidStack("neon", 1000))
-            .duration(SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Neon), GTUtility.copyAmount(36, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Neon))
             .eut(RECIPE_LV)
+            .duration(18432)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Chlorine
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30023))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 71))
-            .fluidOutputs(FluidRegistry.getFluidStack("chlorine", 1000))
-            .duration(1818 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Chlorine), GTUtility.copyAmount(71, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Chlorine))
             .eut(RECIPE_LV)
+            .duration(36352)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Argon
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30024))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 83))
-            .fluidOutputs(FluidRegistry.getFluidStack("argon", 1000))
-            .duration(2125 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Argon), GTUtility.copyAmount(83, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Argon))
             .eut(RECIPE_LV)
+            .duration(42496)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Krypton
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGeneratedcell", 0L, 42))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 203))
-            .fluidOutputs(FluidRegistry.getFluidStack("krypton", 1000))
-            .duration(5197 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Krypton), GTUtility.copyAmount(203, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Krypton))
             .eut(RECIPE_LV)
+            .duration(103936)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Xenon
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGeneratedcell", 0L, 37))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 347))
-            .fluidOutputs(FluidRegistry.getFluidStack("xenon", 1000))
-            .duration(8883 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Xenon), GTUtility.copyAmount(347, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Xenon))
             .eut(RECIPE_LV)
+            .duration(177664)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Mercury
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30087))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 577))
-            .fluidOutputs(FluidRegistry.getFluidStack("mercury", 1000))
-            .duration(14_771 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, FluidList.Mercury), GTUtility.copyAmount(577, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, FluidList.Mercury))
             .eut(RECIPE_LV)
+            .duration(295424)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Radon
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(GregTech.ID, "gt.metaitem.01", 0L, 30093))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 647))
-            .fluidOutputs(FluidRegistry.getFluidStack("radon", 1000))
-            .duration(16_563 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Radon), GTUtility.copyAmount(647, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Radon))
             .eut(RECIPE_LV)
+            .duration(331264)
             .addTo(ReplicatorRecipes_Fluid);
 
         // Oganesson
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(BartWorks.ID, "gt.bwMetaGeneratedcell", 0L, 38))
-            .fluidInputs(FluidRegistry.getFluidStack("ic2uumatter", 916))
-            .fluidOutputs(FluidRegistry.getFluidStack("oganesson", 1000))
-            .duration(23_450 * SECONDS)
+            .fluidInputs(GTUtility.copyAmount(0, GasList.Oganesson), GTUtility.copyAmount(916, FluidList.UU_Matter))
+            .fluidOutputs(GTUtility.copyAmount(1000 * 64, GasList.Oganesson))
             .eut(RECIPE_LV)
+            .duration(468992)
             .addTo(ReplicatorRecipes_Fluid);
     }
 }

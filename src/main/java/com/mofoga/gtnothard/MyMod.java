@@ -14,8 +14,8 @@ import EnumList.EnumListCheck.EnumFluidListCheck;
 import EnumList.EnumListCheck.EnumItemListCheck;
 import EnumList.EnumListCheck.ItemNBTCheck;
 import Recipes.ChaosRecipes.ChaosAntimatterRecipes;
+import Recipes.ChaosRecipes.ChaosCircuitAssemblerRecipes;
 import Recipes.ChaosRecipes.ChaosExoticRecipes;
-import Recipes.ChaosRecipes.ChaosOfMobRecipes;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_CasingRecipe_Normal;
@@ -28,6 +28,7 @@ import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_ItemRecipe_Nor
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Fluid;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Item;
 import Recipes.ChaosRecipes.ChaosOfAssemblyLine.ChaosAssemblyLine_MachineRecipe_Normal;
+import Recipes.ChaosRecipes.ChaosOfMobRecipes;
 import Recipes.ChaosRecipes.ChaosOreRecipes;
 import Recipes.ChaosRecipes.ChaosReplicatorRecipes;
 import Recipes.ChaosRecipes.ChaosSpecialCompressRecipes;
@@ -167,9 +168,12 @@ public class MyMod {
         ChaosExoticRecipes.addExoticRecipes_Magmatter();
         ChaosAntimatterRecipes.addAntimatterRecipes();
         ChaosOreRecipes.addChaosOreRecipes();
-        ChaosSpecialCompressRecipes.addSpecialCompressRecipes();
+        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_BHC();
+        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_HIP();
         ChaosOfMobRecipes.addChaosMobDropsRecipes();
         ChaosOfMobRecipes.addChaosMobSpawnRecipes();
+        ChaosZhuHaiRecipes.addChaosZhuHaiFisheryRecipes();
+        ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes();
 
         // OriginGeneratorRecipes
         // OriginGeneratorRecipes_Steam.addGeneratorRecipes_Steam();
@@ -324,7 +328,6 @@ public class MyMod {
         SingularityPachinkoRecipes.addPachinkoRecipes_Storage();
         FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_Storage();
 
-        ChaosZhuHaiRecipes.addChaosZhuHaiFisheryRecipes();
         // ChaosXtremeCraftingRecipes.addChaosXtremeCraftingRecipes();
 
         // ChaosArcaneWorktableRecipes.addArcaneWorktableRecipes();
@@ -382,7 +385,6 @@ public class MyMod {
         // AssemblyLineWithoutResearchRecipePool assemblyLineWithoutResearchRecipePool = new
         // AssemblyLineWithoutResearchRecipePool();
         // assemblyLineWithoutResearchRecipePool.loadRecipes();
-        // ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes();
         // FakeSingularityModItemRecipes_Show.addFakeModItemRecipes_Show();
 
         // ChaosArcaneWorktableRecipes.addArcaneWorktableRecipes();

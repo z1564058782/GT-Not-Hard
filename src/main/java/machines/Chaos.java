@@ -2,6 +2,7 @@ package machines;
 
 import static Recipes.ChaosRecipes.ChaosOreRecipes.addFakeChaosOreRecipes;
 import static Recipes.ChaosRecipes.ChaosRecipeMap.AssemblyLineNormalRecipe;
+import static Recipes.ChaosRecipes.ChaosRecipeMap.ZhuHaiFisheryRecipes;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
@@ -39,7 +40,6 @@ import java.util.UUID;
 
 import javax.annotation.Nonnull;
 
-import Recipes.ChaosRecipes.ChaosOfMobRecipes;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -67,14 +67,11 @@ import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 import Recipes.ChaosRecipes.ChaosArcaneWorktableRecipes;
 import Recipes.ChaosRecipes.ChaosBloodMagicRecipes;
 import Recipes.ChaosRecipes.ChaosBotaniaRecipes;
-import Recipes.ChaosRecipes.ChaosCircuitAssemblerRecipes;
 import Recipes.ChaosRecipes.ChaosCrucibleRecipes;
 import Recipes.ChaosRecipes.ChaosEssenceFarmRecipes;
 import Recipes.ChaosRecipes.ChaosExoticRecipes;
 import Recipes.ChaosRecipes.ChaosRecipeMap;
-import Recipes.ChaosRecipes.ChaosReplicatorRecipes;
 import Recipes.ChaosRecipes.ChaosRunicMatrixRecipes;
-import Recipes.ChaosRecipes.ChaosSpecialCompressRecipes;
 import goodgenerator.api.recipe.GoodGeneratorRecipeMaps;
 import gregtech.GTMod;
 import gregtech.api.GregTechAPI;
@@ -693,8 +690,8 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513, 15548, 15550,
-        15564, 31021, 32018 };
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513, 15544,
+        15548, 15550, 15564, 31021, 32018 };
 
     private boolean getSpecialMachine() {
         try {
@@ -731,14 +728,14 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     // "Hot Isostatic Pressurization Unit"-3006
     private static final String[] Hot_Isostatic_Pressurization_Unit_Mode = { "Compressor", "HIP Compressor" };
     private static final RecipeMap<?>[] Hot_Isostatic_Pressurization_Unit_Mode_Recipes = { RecipeMaps.compressorRecipes,
-        ChaosSpecialCompressRecipes.SpecialCompressRecipes_HIP };
+        ChaosRecipeMap.SpecialCompressRecipes_HIP };
     private static final UITexture[] Hot_Isostatic_Pressurization_Unit_Mode_Icons = {
         GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE, GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Pseudostable Black Hole Containment Field"-3008
     private static final String[] Pseudostable_Black_Hole_Containment_Field_Mode = { "BHC Compressor",
         "Advanced Neutronium Compressor" };
     private static final RecipeMap<?>[] Pseudostable_Black_Hole_Containment_Field_Mode_Recipes = {
-        ChaosSpecialCompressRecipes.SpecialCompressRecipes_BHC, RecipeMaps.neutroniumCompressorRecipes };
+        ChaosRecipeMap.SpecialCompressRecipes_BHC, RecipeMaps.neutroniumCompressorRecipes };
     private static final UITexture[] Pseudostable_Black_Hole_Containment_Field_Mode_Icons = {
         GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE, GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Circuit Assembly Line"-12735
@@ -788,10 +785,10 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     // Non-original Machine Recipes
     // "Extreme Entity Crusher"-14201
     private static final String[] Extreme_Entity_Crusher_Mode = { "Mob Spawn", "Mob Drop" };
-    private static final RecipeMap<?>[] Extreme_Entity_Crusher_Recipes = {
-        ChaosRecipeMap.MobSpawnRecipes, ChaosRecipeMap.MobDropsRecipes};
-    private static final UITexture[] Extreme_Entity_Crusher_Icons = {
-        GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE, GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE };
+    private static final RecipeMap<?>[] Extreme_Entity_Crusher_Recipes = { ChaosRecipeMap.MobSpawnRecipes,
+        ChaosRecipeMap.MobDropsRecipes };
+    private static final UITexture[] Extreme_Entity_Crusher_Icons = { GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE,
+        GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE };
     // "Research Completer"-13001
     private static final String[] Research_Completer_mod = { "Blood Magic", "Botania", "Essence Farm" };
     private static final RecipeMap<?>[] Research_Completer = { ChaosBloodMagicRecipes.addBloodMagicRecipes,
@@ -802,8 +799,8 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
         ChaosExoticRecipes.ExoticRecipes_DegenerateQuarkGluon, ChaosExoticRecipes.ExoticRecipes_Magmatter };
     // "Elemental Duplicator"-31050
     private static final String[] Elemental_Duplicator_mod = { "Replicator Item", "Replicator Fluid" };
-    private static final RecipeMap<?>[] Elemental_Duplicator = { ChaosReplicatorRecipes.ReplicatorRecipes_Item,
-        ChaosReplicatorRecipes.ReplicatorRecipes_Fluid };
+    private static final RecipeMap<?>[] Elemental_Duplicator = { ChaosRecipeMap.ReplicatorRecipes_Item,
+        ChaosRecipeMap.ReplicatorRecipes_Fluid };
     // "Large Essentia Smeltery"-32024
     private static final String[] Large_Essentia_Smeltery_mod = { "Arcane Worktable", "Crucible", "Runic Matrix" };
     private static final RecipeMap<?>[] Large_Essentia_Smeltery = {
@@ -842,6 +839,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Recipes[Math.min(mode, 1)];
+            }
+            case 15544 -> {
+                return ZhuHaiFisheryRecipes;
             }
             case 15548 -> {
                 return Industrial_Arc_Furnace_Mode_Recipes[Math.min(mode, 1)];

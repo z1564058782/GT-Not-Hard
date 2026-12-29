@@ -1149,50 +1149,7 @@ public class GTPlusPlusList {
     public static final ItemStack Hot_Quantum_Ingot = getModItem(GTPlusPlus.ID, "itemHotIngotQuantum", 1L);
     public static final ItemStack Wood_s_Glass_Lens = getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32140);
     public static final ItemStack Clay_Plate = getModItem(GTPlusPlus.ID, "itemPlateClay", 1L);
-    public static final ItemStack Superdense_Botmium_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseBotmium",
-        1L);
-    public static final ItemStack Superdense_Quantum_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseQuantum",
-        1L);
-    public static final ItemStack Superdense_Laurenium_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseLaurenium",
-        1L);
-    public static final ItemStack Superdense_Abyssal_Alloy_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseAbyssalAlloy",
-        1L);
-    public static final ItemStack Superdense_Hypogen_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseHypogen",
-        1L);
-    public static final ItemStack Superdense_Celestial_Tungsten_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseCelestialTungsten",
-        1L);
-    public static final ItemStack Superdense_Astral_Titanium_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseAstralTitanium",
-        1L);
-    public static final ItemStack Superdense_Rhugnor_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseRhugnor",
-        1L);
-    public static final ItemStack Superdense_Advanced_Nitinol_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseAdvancedNitinol",
-        1L);
-    public static final ItemStack Superdense_Chromatic_Glass_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseChromaticGlass",
-        1L);
-    public static final ItemStack Superdense_Dragonblood_Plate = getModItem(
-        GTPlusPlus.ID,
-        "itemPlateSuperDenseDragonblood",
-        1L);
+
     public static final ItemStack Sodium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSodium", 1L);
     public static final ItemStack Selenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSelenium", 1L);
     public static final ItemStack Iodine_Plate = getModItem(GTPlusPlus.ID, "itemPlateIodine", 1L);

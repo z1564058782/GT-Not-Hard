@@ -10,6 +10,7 @@ public class CircuitList {
 
     // Circuit
     // Circuit - ULV
+    public static final ItemStack NAND_Chip_Array = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32081);
     public static final ItemStack Vacuum_Tube = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32700);
     public static final ItemStack NAND_Chip = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 32075);
     // Circuit - LV

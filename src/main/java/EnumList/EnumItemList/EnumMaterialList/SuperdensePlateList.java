@@ -1,6 +1,8 @@
 package EnumList.EnumItemList.EnumMaterialList;
 
+import static gregtech.api.enums.Mods.BartWorks;
 import static gregtech.api.enums.Mods.GTNHLanthanides;
+import static gregtech.api.enums.Mods.GTPlusPlus;
 import static gregtech.api.enums.Mods.GregTech;
 import static gregtech.api.enums.Mods.KekzTech;
 import static gregtech.api.util.GTModHandler.getModItem;
@@ -8,6 +10,127 @@ import static gregtech.api.util.GTModHandler.getModItem;
 import net.minecraft.item.ItemStack;
 
 public class SuperdensePlateList {
+
+    public static final ItemStack Superdense_Botmium_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseBotmium",
+        1L);
+    public static final ItemStack Superdense_Quantum_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseQuantum",
+        1L);
+    public static final ItemStack Superdense_Laurenium_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseLaurenium",
+        1L);
+    public static final ItemStack Superdense_Abyssal_Alloy_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseAbyssalAlloy",
+        1L);
+    public static final ItemStack Superdense_Hypogen_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseHypogen",
+        1L);
+    public static final ItemStack Superdense_Celestial_Tungsten_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseCelestialTungsten",
+        1L);
+    public static final ItemStack Superdense_Astral_Titanium_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseAstralTitanium",
+        1L);
+    public static final ItemStack Superdense_Rhugnor_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseRhugnor",
+        1L);
+    public static final ItemStack Superdense_Advanced_Nitinol_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseAdvancedNitinol",
+        1L);
+    public static final ItemStack Superdense_Chromatic_Glass_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseChromaticGlass",
+        1L);
+    public static final ItemStack Superdense_Dragonblood_Plate = getModItem(
+        GTPlusPlus.ID,
+        "itemPlateSuperDenseDragonblood",
+        1L);
+
+    public static final ItemStack Superdense_Rhodium_Plated_Palladium_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        88);
+    public static final ItemStack Superdense_Ruridit_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        90);
+    public static final ItemStack Superdense_High_Durability_Compound_Steel_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        92);
+    public static final ItemStack Superdense_Ademic_Steel_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        96);
+    public static final ItemStack Superdense_Atomic_Separation_Catalyst_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10022);
+    public static final ItemStack Superdense_Extremely_Unstable_Naquadah_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10024);
+    public static final ItemStack Superdense_Adamantium_Alloy_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10085);
+    public static final ItemStack Superdense_MAR_M200_Steel_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10096);
+    public static final ItemStack Superdense_MAR_Ce_M200_Steel_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10097);
+    public static final ItemStack Superdense_Tairitsu_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10106);
+    public static final ItemStack Superdense_Precious_Metals_Alloy_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10109);
+    public static final ItemStack Superdense_Enriched_Naquadah_Alloy_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10110);
+    public static final ItemStack Superdense_Metastable_Oganesson_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10111);
+    public static final ItemStack Superdense_Shirabon_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        10112);
+    public static final ItemStack Superdense_Mu_metal_Plate = getModItem(
+        BartWorks.ID,
+        "gt.bwMetaGeneratedplateSuperdense",
+        1L,
+        11351);
 
     public static final ItemStack Superdense_Lithium_Plate = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 6006);
     public static final ItemStack Superdense_Beryllium_Plate = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 6008);
