@@ -348,7 +348,6 @@ public class FrameBoxList {
     public static final ItemStack Shirabon = getModItem(GregTech.ID, "bw.frames", 1L, 10112);
     public static final ItemStack Mu_metal = getModItem(GregTech.ID, "bw.frames", 1L, 11351);
     public static final ItemStack Selenium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtSelenium", 1L);
-    public static final ItemStack Iodine_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtIodine", 1L);
     public static final ItemStack Rhenium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtRhenium", 1L);
     public static final ItemStack Thallium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtThallium", 1L);
     public static final ItemStack Germanium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtGermanium", 1L);
@@ -520,18 +519,18 @@ public class FrameBoxList {
         Atomic_Separation_Catalyst, Extremely_Unstable_Naquadah, Zircaloy_4, Zircaloy_2, Incoloy_903, Adamantium_Alloy,
         MAR_M200_Steel, MAR_Ce_M200_Steel, Signalium, Lumiium, Artherium_Sn, Tanmolyium_Beta_C, Dalisenite, Hikarium,
         Tairitsu, Precious_Metals_Alloy, Enriched_Naquadah_Alloy, Metastable_Oganesson, Shirabon, Mu_metal,
-        Selenium_Frame_Box, Iodine_Frame_Box, Rhenium_Frame_Box, Thallium_Frame_Box, Germanium_Frame_Box,
-        Astral_Titanium_Frame_Box, Celestial_Tungsten_Frame_Box, Hypogen_Frame_Box, Chromatic_Glass_Frame_Box,
-        Black_Metal_Frame_Box, Dragonblood_Frame_Box, Silicon_Carbide_Frame_Box, Zirconium_Carbide_Frame_Box,
-        Tantalum_Carbide_Frame_Box, Niobium_Carbide_Frame_Box, Tungsten_Titanium_Carbide_Frame_Box,
-        Energy_Crystal_Frame_Box, Blood_Steel_Frame_Box, Zeron_100_Frame_Box, Tumbaga_Frame_Box, Potin_Frame_Box,
-        Staballoy_Frame_Box, Tantalloy_60_Frame_Box, Tantalloy_61_Frame_Box, Inconel_625_Frame_Box,
-        Inconel_690_Frame_Box, Inconel_792_Frame_Box, Eglin_Steel_Frame_Box, Maraging_Steel_250_Frame_Box,
-        Maraging_Steel_300_Frame_Box, Maraging_Steel_350_Frame_Box, Watertight_Steel_Frame_Box, Nitinol_60_Frame_Box,
-        Stellite_Frame_Box, Talonite_Frame_Box, Hastelloy_W_Frame_Box, Hastelloy_X_Frame_Box, Hastelloy_C276_Frame_Box,
-        Hastelloy_N_Frame_Box, Incoloy_020_Frame_Box, Incoloy_DS_Frame_Box, Incoloy_MA956_Frame_Box, Grisium_Frame_Box,
-        Trinium_Titanium_Alloy_Frame_Box, Trinium_Naquadah_Carbonite_Frame_Box, Arceus_Alloy_2B_Frame_Box,
-        HeLiCoPtEr_Frame_Box, Lafium_Compound_Frame_Box, Cinobite_A243_Frame_Box, Pikyonium_64B_Frame_Box,
-        Abyssal_Alloy_Frame_Box, Laurenium_Frame_Box, Botmium_Frame_Box, HS188_A_Frame_Box, Titansteel_Frame_Box,
-        Arcanite_Frame_Box, Octiron_Frame_Box, Quantum_Frame_Box, Diamond_Frame_Box };
+        Selenium_Frame_Box, Rhenium_Frame_Box, Thallium_Frame_Box, Germanium_Frame_Box, Astral_Titanium_Frame_Box,
+        Celestial_Tungsten_Frame_Box, Hypogen_Frame_Box, Chromatic_Glass_Frame_Box, Black_Metal_Frame_Box,
+        Dragonblood_Frame_Box, Silicon_Carbide_Frame_Box, Zirconium_Carbide_Frame_Box, Tantalum_Carbide_Frame_Box,
+        Niobium_Carbide_Frame_Box, Tungsten_Titanium_Carbide_Frame_Box, Energy_Crystal_Frame_Box, Blood_Steel_Frame_Box,
+        Zeron_100_Frame_Box, Tumbaga_Frame_Box, Potin_Frame_Box, Staballoy_Frame_Box, Tantalloy_60_Frame_Box,
+        Tantalloy_61_Frame_Box, Inconel_625_Frame_Box, Inconel_690_Frame_Box, Inconel_792_Frame_Box,
+        Eglin_Steel_Frame_Box, Maraging_Steel_250_Frame_Box, Maraging_Steel_300_Frame_Box, Maraging_Steel_350_Frame_Box,
+        Watertight_Steel_Frame_Box, Nitinol_60_Frame_Box, Stellite_Frame_Box, Talonite_Frame_Box, Hastelloy_W_Frame_Box,
+        Hastelloy_X_Frame_Box, Hastelloy_C276_Frame_Box, Hastelloy_N_Frame_Box, Incoloy_020_Frame_Box,
+        Incoloy_DS_Frame_Box, Incoloy_MA956_Frame_Box, Grisium_Frame_Box, Trinium_Titanium_Alloy_Frame_Box,
+        Trinium_Naquadah_Carbonite_Frame_Box, Arceus_Alloy_2B_Frame_Box, HeLiCoPtEr_Frame_Box,
+        Lafium_Compound_Frame_Box, Cinobite_A243_Frame_Box, Pikyonium_64B_Frame_Box, Abyssal_Alloy_Frame_Box,
+        Laurenium_Frame_Box, Botmium_Frame_Box, HS188_A_Frame_Box, Titansteel_Frame_Box, Arcanite_Frame_Box,
+        Octiron_Frame_Box, Quantum_Frame_Box, Diamond_Frame_Box };
 }

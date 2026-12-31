@@ -19,6 +19,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import com.cleanroommc.modularui.factory.PosGuiData;
 import com.cleanroommc.modularui.screen.ModularPanel;
@@ -75,7 +76,7 @@ import mcp.mobius.waila.api.IWailaDataAccessor;
 /**
  * Placeable GT output bus with a long-count AE cache, using the same provider as Output Hatch (ME).
  * Native GT recipe fragments are merged by item identity (including NBT), never clamped to int.
- * Requires the GT5U 5.09.54.265 output transaction API used by this repository.
+ * Uses the GT5U 5.09.54.279 ME output environment and Waila APIs.
  */
 @IMetaTileEntity.SkipGenerateDescription
 public class SuperOutputBusME extends MTEHatchOutputBus implements IPowerChannelState, IMEConnectable, ICellContainer,
@@ -640,12 +641,15 @@ public class SuperOutputBusME extends MTEHatchOutputBus implements IPowerChannel
             translateToLocalFormatted(
                 "GT5U.waila.hatch.outputme.item_cache_capacity",
                 formatNumber(tag.getLong("cacheCapacity"))));
+        // 普通提示显示等待输出到 ME 网络的物品和下次尝试输出的倒计时。
+        provider.getWailaCacheBody(ss, accessor);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public boolean hasWailaAdvancedBody(ItemStack itemStack, IWailaDataAccessor accessor, IWailaConfigHandler config) {
-        return true;
+        // 存储元件缓存有独立的同步字段，由 GT5U 判断是否提供高级提示。
+        return MTEHatchOutputMEBase.hasWailaAdvancedBody(accessor);
     }
 
     @Override
@@ -653,7 +657,7 @@ public class SuperOutputBusME extends MTEHatchOutputBus implements IPowerChannel
     public void getWailaAdvancedBody(ItemStack itemStack, List<String> ss, IWailaDataAccessor accessor,
         IWailaConfigHandler config) {
         super.getWailaAdvancedBody(itemStack, ss, accessor, config);
-        MTEHatchOutputMEBase.WailaHelper.getWailaAdvancedBody("item", ss, accessor);
+        provider.getWailaAdvancedBody(ss, accessor);
     }
 
     @Override
@@ -663,6 +667,28 @@ public class SuperOutputBusME extends MTEHatchOutputBus implements IPowerChannel
             "GT5U.infodata.hatch.output_bus_me",
             (IAEItemStack s) -> s.getItem()
                 .getItemStackDisplayName(s.getItemStack()));
+    }
+
+    /** 返回 GT5U 的物品缓存翻译键前缀，用于选择 Waila 提示文本。 */
+    @Override
+    public @NotNull String getTypePrefix() {
+        return "item";
+    }
+
+    /** 物品数量按件计，沿用 GT5U 物品输出总线的空单位后缀。 */
+    @Override
+    public @NotNull String getUnitSuffix() {
+        return "";
+    }
+
+    /**
+     * Waila 同步的是 AE2 直接写入的物品 NBT，世界存档则由 saveStackToNBT 将物品数据放在 itemStack 子标签里。
+     * 在客户端读取显示名，使用玩家的语言并保留自定义名称。GT5U 会跳过无法解析的条目。
+     */
+    @Override
+    public @Nullable String getLocalizedName(NBTTagCompound nbt) {
+        ItemStack stack = ItemStack.loadItemStackFromNBT(nbt);
+        return stack == null ? null : stack.getDisplayName();
     }
 
     @Override

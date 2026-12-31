@@ -473,7 +473,6 @@ public class PlateList {
     public static final ItemStack Clay_Plate = getModItem(GTPlusPlus.ID, "itemPlateClay", 1L);
     public static final ItemStack Sodium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSodium", 1L);
     public static final ItemStack Selenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSelenium", 1L);
-    public static final ItemStack Iodine_Plate = getModItem(GTPlusPlus.ID, "itemPlateIodine", 1L);
     public static final ItemStack Rhenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateRhenium", 1L);
     public static final ItemStack Thallium_Plate = getModItem(GTPlusPlus.ID, "itemPlateThallium", 1L);
     public static final ItemStack Germanium_Plate = getModItem(GTPlusPlus.ID, "itemPlateGermanium", 1L);
@@ -629,18 +628,18 @@ public class PlateList {
         Cosmic_Neutronium_Plate, Flerovium_Plate, Superconductor_Base_UHV_Plate, Superconductor_Base_UV_Plate,
         Superconductor_Base_MV_Plate, Superconductor_Base_HV_Plate, Superconductor_Base_EV_Plate,
         Superconductor_Base_IV_Plate, Superconductor_Base_LuV_Plate, Superconductor_Base_ZPM_Plate, Clay_Plate,
-        Sodium_Plate, Selenium_Plate, Iodine_Plate, Rhenium_Plate, Thallium_Plate, Germanium_Plate, Technetium_Plate,
-        Lithium_7_Plate, Uranium_232_Plate, Uranium_233_Plate, Advanced_Nitinol_Plate, Astral_Titanium_Plate,
-        Celestial_Tungsten_Plate, Hypogen_Plate, Chromatic_Glass_Plate, Black_Metal_Plate, Ancient_Granite_Plate,
-        Runite_Plate, Dragonblood_Plate, Silicon_Carbide_Plate, Zirconium_Carbide_Plate, Tantalum_Carbide_Plate,
-        Niobium_Carbide_Plate, Tungsten_Titanium_Carbide_Plate, Energy_Crystal_Plate, Blood_Steel_Plate,
-        Zeron_100_Plate, Tumbaga_Plate, Potin_Plate, Staballoy_Plate, Tantalloy_60_Plate, Tantalloy_61_Plate,
-        Inconel_625_Plate, Inconel_690_Plate, Inconel_792_Plate, Eglin_Steel_Plate, Maraging_Steel_250_Plate,
-        Maraging_Steel_300_Plate, Maraging_Steel_350_Plate, Watertight_Steel_Plate, Nitinol_60_Plate, Stellite_Plate,
-        Talonite_Plate, Hastelloy_W_Plate, Hastelloy_X_Plate, Hastelloy_C276_Plate, Hastelloy_N_Plate,
-        Incoloy_020_Plate, Incoloy_DS_Plate, Incoloy_MA956_Plate, Grisium_Plate, HG_1223_Plate,
-        Trinium_Titanium_Alloy_Plate, Trinium_Naquadah_Alloy_Plate, Trinium_Naquadah_Carbonite_Plate,
-        Arceus_Alloy_2B_Plate, HeLiCoPtEr_Plate, Lafium_Compound_Plate, Cinobite_A243_Plate, Pikyonium_64B_Plate,
-        Abyssal_Alloy_Plate, Laurenium_Plate, Botmium_Plate, HS188_A_Plate, Titansteel_Plate, Arcanite_Plate,
-        Octiron_Plate, Babbit_Alloy_Plate, Black_Titanium_Plate, Indalloy_140_Plate, Rhugnor_Plate, Quantum_Plate };
+        Sodium_Plate, Selenium_Plate, Rhenium_Plate, Thallium_Plate, Germanium_Plate, Technetium_Plate, Lithium_7_Plate,
+        Uranium_232_Plate, Uranium_233_Plate, Advanced_Nitinol_Plate, Astral_Titanium_Plate, Celestial_Tungsten_Plate,
+        Hypogen_Plate, Chromatic_Glass_Plate, Black_Metal_Plate, Ancient_Granite_Plate, Runite_Plate, Dragonblood_Plate,
+        Silicon_Carbide_Plate, Zirconium_Carbide_Plate, Tantalum_Carbide_Plate, Niobium_Carbide_Plate,
+        Tungsten_Titanium_Carbide_Plate, Energy_Crystal_Plate, Blood_Steel_Plate, Zeron_100_Plate, Tumbaga_Plate,
+        Potin_Plate, Staballoy_Plate, Tantalloy_60_Plate, Tantalloy_61_Plate, Inconel_625_Plate, Inconel_690_Plate,
+        Inconel_792_Plate, Eglin_Steel_Plate, Maraging_Steel_250_Plate, Maraging_Steel_300_Plate,
+        Maraging_Steel_350_Plate, Watertight_Steel_Plate, Nitinol_60_Plate, Stellite_Plate, Talonite_Plate,
+        Hastelloy_W_Plate, Hastelloy_X_Plate, Hastelloy_C276_Plate, Hastelloy_N_Plate, Incoloy_020_Plate,
+        Incoloy_DS_Plate, Incoloy_MA956_Plate, Grisium_Plate, HG_1223_Plate, Trinium_Titanium_Alloy_Plate,
+        Trinium_Naquadah_Alloy_Plate, Trinium_Naquadah_Carbonite_Plate, Arceus_Alloy_2B_Plate, HeLiCoPtEr_Plate,
+        Lafium_Compound_Plate, Cinobite_A243_Plate, Pikyonium_64B_Plate, Abyssal_Alloy_Plate, Laurenium_Plate,
+        Botmium_Plate, HS188_A_Plate, Titansteel_Plate, Arcanite_Plate, Octiron_Plate, Babbit_Alloy_Plate,
+        Black_Titanium_Plate, Indalloy_140_Plate, Rhugnor_Plate, Quantum_Plate };
 }

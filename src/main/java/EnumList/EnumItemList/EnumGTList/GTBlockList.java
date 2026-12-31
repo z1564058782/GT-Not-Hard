@@ -749,7 +749,6 @@ public class GTBlockList {
         "gt.blockmachines",
         1L,
         15477);
-    public static final ItemStack Infinite_Item_Chest = getModItem(GregTech.ID, "gt.blockmachines", 1L, 31010);
     public static final ItemStack Laser_Vacuum_Mirror = getModItem(GregTech.ID, "gt.blockmachines", 1L, 15466);
     public static final ItemStack Laser_Vacuum_Pipe = getModItem(GregTech.ID, "gt.blockmachines", 1L, 15465);
     public static final ItemStack Laser_Vacuum_Pipe_Casing = getModItem(GregTech.ID, "gt.blockmachines", 1L, 15472);
@@ -918,7 +917,7 @@ public class GTBlockList {
         Wireless_Charger_MKV, Wireless_Charger_MKVI, Wireless_Charger_MKVII, Wireless_Charger_MKVIII,
         Wireless_Charger_MKIX,
         // Special Block
-        Beam_Pipe, Bose_Einstein_Condensate_Conduit, Bose_Einstein_Condensate_Conduit_Casing, Infinite_Item_Chest,
-        Laser_Vacuum_Mirror, Laser_Vacuum_Pipe, Laser_Vacuum_Pipe_Casing, Long_Distance_Fluid_Pipeline,
-        Long_Distance_Item_Pipeline, Optical_Fiber_Cable, Optical_Fiber_Cable_Casing, Vacuum_Conveyor_Pipe };
+        Beam_Pipe, Bose_Einstein_Condensate_Conduit, Bose_Einstein_Condensate_Conduit_Casing, Laser_Vacuum_Mirror,
+        Laser_Vacuum_Pipe, Laser_Vacuum_Pipe_Casing, Long_Distance_Fluid_Pipeline, Long_Distance_Item_Pipeline,
+        Optical_Fiber_Cable, Optical_Fiber_Cable_Casing, Vacuum_Conveyor_Pipe };
 }

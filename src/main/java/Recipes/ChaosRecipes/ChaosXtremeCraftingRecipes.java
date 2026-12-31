@@ -1,7 +1,10 @@
 package Recipes.ChaosRecipes;
 
 import static Recipes.ChaosRecipes.ChaosRecipeMap.XtremeCraftingRecipes;
+import static gregtech.api.enums.Mods.CompactKineticGenerators;
+import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
+import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static util.Utils.getMaterialInput;
 import static util.Utils.setStackSize;
@@ -265,6 +268,312 @@ public class ChaosXtremeCraftingRecipes {
                 GTUtility.copyAmount(144 * 20, MoltenList.Molten_Cosmic_Neutronium),
                 GTUtility.copyAmount(144 * 5, MoltenList.Molten_Infinity))
             .itemOutputs(setStackSize(BotaniaList.Asgardandelion.copy(), 1))
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        // Low Kinetic Wind Generator
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                getMaterialInput(OrePrefixes.circuit, Materials.IV, 2),
+                getModItem(IndustrialCraft2.ID, "blockKineticGenerator", 4L),
+                setStackSize(GTBlockList.Machine_Hull_EV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_EV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_EV.copy(), 1)
+                )
+            .fluidInputs(
+                GTUtility.copyAmount(144 * 2, MoltenList.Molten_Desh),
+                GTUtility.copyAmount(144 * 2, MoltenList.Molten_Tungsten),
+                GTUtility.copyAmount(144 * 26, MoltenList.Molten_Tungstensteel)
+            )
+            .itemOutputs(
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 1L)
+            )
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        // Medium Kinetic Wind Generator
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                getMaterialInput(OrePrefixes.circuit, Materials.LuV, 2),
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 4L),
+                setStackSize(GTBlockList.Machine_Hull_IV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_IV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_IV.copy(), 1)
+                )
+            .fluidInputs(
+                GTUtility.copyAmount(144 * 4, MoltenList.Molten_HSS_G),
+                GTUtility.copyAmount(144 * 26, MoltenList.Molten_Iridium),
+                GTUtility.copyAmount(144 * 2, MoltenList.Molten_Oriharukon)
+            )
+            .itemOutputs(
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 1L, 1))
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        // High Kinetic Wind Generator
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                getMaterialInput(OrePrefixes.circuit, Materials.ZPM, 2),
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 4L, 1),
+                setStackSize(GTBlockList.Machine_Hull_LuV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_LuV.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_LuV.copy(), 1),
+                setStackSize(NewHorizonsCoreModList.Iridium_Alloy_Item_Casing.copy(), 4)
+                )
+            .fluidInputs(
+                GTUtility.copyAmount(144 * 2, MoltenList.Molten_Draconium),
+                GTUtility.copyAmount(144 * 24, MoltenList.Molten_Naquadah),
+                GTUtility.copyAmount(144 * 4, MoltenList.Molten_Vanadium_Gallium)
+            )
+            .itemOutputs(
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 1L, 2))
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        // Extreme Kinetic Wind Generator
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                getMaterialInput(OrePrefixes.circuit, Materials.UV, 2),
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 4L, 2),
+                setStackSize(GTBlockList.Machine_Hull_ZPM.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_ZPM.copy(), 1),
+                setStackSize(GTItemList.Electric_Motor_ZPM.copy(), 1)
+                )
+            .fluidInputs(
+                GTUtility.copyAmount(144 * 8, MoltenList.Molten_Duranium),
+                GTUtility.copyAmount(144 * 2, MoltenList.Molten_Fluxed_Electrum),
+                GTUtility.copyAmount(144 * 26, MoltenList.Molten_Neutronium)
+            )
+            .itemOutputs(
+                getModItem(CompactKineticGenerators.ID, "BlockCkg", 1L, 3))
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
+            .duration(SECONDS)
+            .eut(RECIPE_LV)
+            .addTo(XtremeCraftingRecipes);
+
+        //
+        GTValues.RA.stdBuilder()
+            .itemInputs()
+            .fluidInputs(
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, ),
+                GTUtility.copyAmount(, )
+            )
+            .itemOutputs()
             .duration(SECONDS)
             .eut(RECIPE_LV)
             .addTo(XtremeCraftingRecipes);

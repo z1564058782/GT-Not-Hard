@@ -252,7 +252,6 @@ public class RotorList {
     public static final ItemStack Cosmic_Neutronium_Rotor = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 21982);
     public static final ItemStack Flerovium_Rotor = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 21984);
     public static final ItemStack Selenium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorSelenium", 1L);
-    public static final ItemStack Iodine_Rotor = getModItem(GTPlusPlus.ID, "itemRotorIodine", 1L);
     public static final ItemStack Rhenium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorRhenium", 1L);
     public static final ItemStack Thallium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorThallium", 1L);
     public static final ItemStack Germanium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorGermanium", 1L);
@@ -358,15 +357,15 @@ public class RotorList {
         Endium_Rotor, Wood_Rotor, Trinium_Rotor, Desh_Rotor, Sealed_Wood_Rotor, Chrysotile_Rotor, Realgar_Rotor,
         Ceruclase_Rotor, Orichalcum_Rotor, Void_Metal_Rotor, Draconium_Rotor, Awakened_Draconium_Rotor,
         Blood_Infused_Iron_Rotor, Ichorium_Rotor, Cosmic_Neutronium_Rotor, Flerovium_Rotor, Selenium_Rotor,
-        Iodine_Rotor, Rhenium_Rotor, Thallium_Rotor, Germanium_Rotor, Astral_Titanium_Rotor, Celestial_Tungsten_Rotor,
-        Hypogen_Rotor, Chromatic_Glass_Rotor, Black_Metal_Rotor, Dragonblood_Rotor, Silicon_Carbide_Rotor,
-        Zirconium_Carbide_Rotor, Tantalum_Carbide_Rotor, Niobium_Carbide_Rotor, Tungsten_Titanium_Carbide_Rotor,
-        Energy_Crystal_Rotor, Blood_Steel_Rotor, Zeron_100_Rotor, Tumbaga_Rotor, Potin_Rotor, Staballoy_Rotor,
-        Tantalloy_60_Rotor, Tantalloy_61_Rotor, Inconel_625_Rotor, Inconel_690_Rotor, Inconel_792_Rotor,
-        Eglin_Steel_Rotor, Maraging_Steel_250_Rotor, Maraging_Steel_300_Rotor, Maraging_Steel_350_Rotor,
-        Watertight_Steel_Rotor, Nitinol_60_Rotor, Stellite_Rotor, Talonite_Rotor, Hastelloy_W_Rotor, Hastelloy_X_Rotor,
-        Hastelloy_C276_Rotor, Hastelloy_N_Rotor, Incoloy_020_Rotor, Incoloy_DS_Rotor, Incoloy_MA956_Rotor,
-        Grisium_Rotor, Trinium_Titanium_Alloy_Rotor, Trinium_Naquadah_Carbonite_Rotor, Arceus_Alloy_2B_Rotor,
-        HeLiCoPtEr_Rotor, Lafium_Compound_Rotor, Cinobite_A243_Rotor, Pikyonium_64B_Rotor, Abyssal_Alloy_Rotor,
-        Laurenium_Rotor, Botmium_Rotor, HS188_A_Rotor, Titansteel_Rotor, Arcanite_Rotor, Octiron_Rotor, Quantum_Rotor };
+        Rhenium_Rotor, Thallium_Rotor, Germanium_Rotor, Astral_Titanium_Rotor, Celestial_Tungsten_Rotor, Hypogen_Rotor,
+        Chromatic_Glass_Rotor, Black_Metal_Rotor, Dragonblood_Rotor, Silicon_Carbide_Rotor, Zirconium_Carbide_Rotor,
+        Tantalum_Carbide_Rotor, Niobium_Carbide_Rotor, Tungsten_Titanium_Carbide_Rotor, Energy_Crystal_Rotor,
+        Blood_Steel_Rotor, Zeron_100_Rotor, Tumbaga_Rotor, Potin_Rotor, Staballoy_Rotor, Tantalloy_60_Rotor,
+        Tantalloy_61_Rotor, Inconel_625_Rotor, Inconel_690_Rotor, Inconel_792_Rotor, Eglin_Steel_Rotor,
+        Maraging_Steel_250_Rotor, Maraging_Steel_300_Rotor, Maraging_Steel_350_Rotor, Watertight_Steel_Rotor,
+        Nitinol_60_Rotor, Stellite_Rotor, Talonite_Rotor, Hastelloy_W_Rotor, Hastelloy_X_Rotor, Hastelloy_C276_Rotor,
+        Hastelloy_N_Rotor, Incoloy_020_Rotor, Incoloy_DS_Rotor, Incoloy_MA956_Rotor, Grisium_Rotor,
+        Trinium_Titanium_Alloy_Rotor, Trinium_Naquadah_Carbonite_Rotor, Arceus_Alloy_2B_Rotor, HeLiCoPtEr_Rotor,
+        Lafium_Compound_Rotor, Cinobite_A243_Rotor, Pikyonium_64B_Rotor, Abyssal_Alloy_Rotor, Laurenium_Rotor,
+        Botmium_Rotor, HS188_A_Rotor, Titansteel_Rotor, Arcanite_Rotor, Octiron_Rotor, Quantum_Rotor };
 }

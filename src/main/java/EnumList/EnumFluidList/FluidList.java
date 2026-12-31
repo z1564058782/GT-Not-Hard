@@ -683,7 +683,6 @@ public class FluidList {
     public static final FluidStack Ruthenium_Tetroxide_Solution = FluidRegistry
         .getFluidStack("ruthenium tetroxide solution", 1);
     public static final FluidStack Salt_Water = FluidRegistry.getFluidStack("saltwater", 1);
-    public static final FluidStack Salty_Water = FluidRegistry.getFluidStack("potion.saltywater", 1);
     public static final FluidStack Samarium_Chloride_Concentrate = FluidRegistry
         .getFluidStack("samarium chloride concentrate", 1);
     public static final FluidStack Samarium_Extracting_Nano_Resin = FluidRegistry
@@ -978,7 +977,7 @@ public class FluidList {
         Reactive_Ion_Etching_Mixture, Real_J_germeister, Red_Mud, Red_Mud_Slurry, Redstone_Froth, Reed_Water,
         Refined_Glue, Rhodium_Filter_Cake_Solution, Rhodium_Salt_Solution, Rhodium_Sulfate_Solution, Rich_Nether_Waste,
         Rocket_Fuel, RP_1, Rp_1_Rocket_Fuel, Ruby_Juice, Rum, Ruthenium_Tetroxide, Ruthenium_Tetroxide_Solution,
-        Salt_Water, Salty_Water, Samarium_Chloride_Concentrate, Samarium_Extracting_Nano_Resin, Samarium_Rare_Earth_Mud,
+        Salt_Water, Samarium_Chloride_Concentrate, Samarium_Extracting_Nano_Resin, Samarium_Rare_Earth_Mud,
         Sapphire_Juice, Saturated_Phononic_Crystal_Solution, Scotch, Seared_Stone, Seaweed_Broth, Seaweed_Byproducts,
         Seaweed_Concentrate, Seed_Oil, Selenious_Acid, Selenium_Dioxide, Semi_Stable_Antimatter,
         Severely_Cracked_Heavy_Naquadah_Fuel, Severely_Cracked_Light_Naquadah_Fuel, Severely_Cracked_Naquadah_Asphalt,

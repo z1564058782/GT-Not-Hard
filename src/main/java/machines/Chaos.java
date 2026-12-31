@@ -692,7 +692,7 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15331, 15513,
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513,
         15544, 15548, 15550, 15564, 31021, 32018 };
 
     private boolean getSpecialMachine() {
@@ -751,12 +751,6 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     private static final RecipeMap<?>[] Advanced_Assembly_Line_Mode_Recipes = { ChaosRecipeMap.AssemblyLineItemRecipe,
         ChaosRecipeMap.AssemblyLineFluidRecipe };
     private static final UITexture[] Advanced_Assembly_Line_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
-        GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
-    // "Research Station"-15331
-    private static final String[] Research_Station_Mode = { "Scanner", "Research Station" };
-    private static final RecipeMap<?>[] Research_Station_Mode_Recipes = { scannerFakeRecipes,
-        TecTechRecipeMaps.researchStationFakeRecipes };
-    private static final UITexture[] Research_Station_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
         GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Amazon Warehousing Depot"-15513
     private static final String[] Amazon_Warehousing_Depot_Mode = { "Packager", "Unpackeager" };
@@ -844,9 +838,6 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 14201 -> {
                 return Extreme_Entity_Crusher_Mode_Recipes[Math.min(mode, 1)];
-            }
-            case 15331 -> {
-                return Research_Station_Mode_Recipes[Math.min(mode, 1)];
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Recipes[Math.min(mode, 1)];
@@ -1160,9 +1151,6 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 14201 -> {
                 return Extreme_Entity_Crusher_Mode_Icons;
-            }
-            case 15331 -> {
-                return Research_Station_Mode_Icons;
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Icons;

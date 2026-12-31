@@ -68,7 +68,6 @@ public class GTPlusPlusList {
     public static final ItemStack Oak_Leaves = getModItem(GTPlusPlus.ID, "blockRainforestOakLeaves", 1L);
     public static final ItemStack Pine_Leaves = getModItem(GTPlusPlus.ID, "blockPineLeaves", 1L);
     public static final ItemStack Selenium_Ingot = getModItem(GTPlusPlus.ID, "itemIngotSelenium", 1L);
-    public static final ItemStack Iodine_Ingot = getModItem(GTPlusPlus.ID, "itemIngotIodine", 1L);
     public static final ItemStack Rhenium_Ingot = getModItem(GTPlusPlus.ID, "itemIngotRhenium", 1L);
     public static final ItemStack Thallium_Ingot = getModItem(GTPlusPlus.ID, "itemIngotThallium", 1L);
     public static final ItemStack Germanium_Ingot = getModItem(GTPlusPlus.ID, "itemIngotGermanium", 1L);
@@ -703,7 +702,6 @@ public class GTPlusPlusList {
     public static final ItemStack Raisin_Juice_Cell = getModItem(GTPlusPlus.ID, "RaisinJuice", 1L);
     public static final ItemStack Mob_Essence_Cell = getModItem(GTPlusPlus.ID, "mobessence", 1L);
     public static final ItemStack Dense_Selenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseSelenium", 1L);
-    public static final ItemStack Dense_Iodine_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseIodine", 1L);
     public static final ItemStack Dense_Rhenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseRhenium", 1L);
     public static final ItemStack Dense_Thallium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseThallium", 1L);
     public static final ItemStack Dense_Germanium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseGermanium", 1L);
@@ -828,7 +826,6 @@ public class GTPlusPlusList {
     public static final ItemStack Dense_Quantum_Plate = getModItem(GTPlusPlus.ID, "itemPlateDenseQuantum", 1L);
     public static final ItemStack Tumbaga_Mix_Dust = getModItem(GTPlusPlus.ID, "itemDustMixTumbaga", 1L);
     public static final ItemStack Selenium_Dust = getModItem(GTPlusPlus.ID, "itemDustSelenium", 1L);
-    public static final ItemStack Iodine_Dust = getModItem(GTPlusPlus.ID, "itemDustIodine", 1L);
     public static final ItemStack Rhenium_Dust = getModItem(GTPlusPlus.ID, "itemDustRhenium", 1L);
     public static final ItemStack Thallium_Dust = getModItem(GTPlusPlus.ID, "itemDustThallium", 1L);
     public static final ItemStack Germanium_Dust = getModItem(GTPlusPlus.ID, "itemDustGermanium", 1L);
@@ -1152,7 +1149,6 @@ public class GTPlusPlusList {
 
     public static final ItemStack Sodium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSodium", 1L);
     public static final ItemStack Selenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateSelenium", 1L);
-    public static final ItemStack Iodine_Plate = getModItem(GTPlusPlus.ID, "itemPlateIodine", 1L);
     public static final ItemStack Rhenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateRhenium", 1L);
     public static final ItemStack Thallium_Plate = getModItem(GTPlusPlus.ID, "itemPlateThallium", 1L);
     public static final ItemStack Germanium_Plate = getModItem(GTPlusPlus.ID, "itemPlateGermanium", 1L);
@@ -1254,7 +1250,6 @@ public class GTPlusPlusList {
     public static final ItemStack Arceus_Alloy_2B_Foil = getModItem(GTPlusPlus.ID, "itemFoilArceusAlloy2B", 1L);
     public static final ItemStack Chromatic_Glass_Foil = getModItem(GTPlusPlus.ID, "itemFoilChromaticGlass", 1L);
     public static final ItemStack Selenium_Rod = getModItem(GTPlusPlus.ID, "itemRodSelenium", 1L);
-    public static final ItemStack Iodine_Rod = getModItem(GTPlusPlus.ID, "itemRodIodine", 1L);
     public static final ItemStack Rhenium_Rod = getModItem(GTPlusPlus.ID, "itemRodRhenium", 1L);
     public static final ItemStack Thallium_Rod = getModItem(GTPlusPlus.ID, "itemRodThallium", 1L);
     public static final ItemStack Germanium_Rod = getModItem(GTPlusPlus.ID, "itemRodGermanium", 1L);
@@ -1378,7 +1373,6 @@ public class GTPlusPlusList {
         "item.itemRodRadioactiveMineralMix",
         1L);
     public static final ItemStack Long_Selenium_Rod = getModItem(GTPlusPlus.ID, "itemRodLongSelenium", 1L);
-    public static final ItemStack Long_Iodine_Rod = getModItem(GTPlusPlus.ID, "itemRodLongIodine", 1L);
     public static final ItemStack Long_Rhenium_Rod = getModItem(GTPlusPlus.ID, "itemRodLongRhenium", 1L);
     public static final ItemStack Long_Thallium_Rod = getModItem(GTPlusPlus.ID, "itemRodLongThallium", 1L);
     public static final ItemStack Long_Germanium_Rod = getModItem(GTPlusPlus.ID, "itemRodLongGermanium", 1L);
@@ -1536,7 +1530,6 @@ public class GTPlusPlusList {
         1L);
     public static final ItemStack Rhugnor_Gear = getModItem(GTPlusPlus.ID, "itemGearRhugnor", 1L);
     public static final ItemStack Selenium_Gear = getModItem(GTPlusPlus.ID, "itemGearSelenium", 1L);
-    public static final ItemStack Iodine_Gear = getModItem(GTPlusPlus.ID, "itemGearIodine", 1L);
     public static final ItemStack Rhenium_Gear = getModItem(GTPlusPlus.ID, "itemGearRhenium", 1L);
     public static final ItemStack Thallium_Gear = getModItem(GTPlusPlus.ID, "itemGearThallium", 1L);
     public static final ItemStack Germanium_Gear = getModItem(GTPlusPlus.ID, "itemGearGermanium", 1L);
@@ -1603,7 +1596,6 @@ public class GTPlusPlusList {
     public static final ItemStack Octiron_Gear = getModItem(GTPlusPlus.ID, "itemGearOctiron", 1L);
     public static final ItemStack Quantum_Gear = getModItem(GTPlusPlus.ID, "itemGearQuantum", 1L);
     public static final ItemStack Selenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltSelenium", 1L);
-    public static final ItemStack Iodine_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIodine", 1L);
     public static final ItemStack Rhenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltRhenium", 1L);
     public static final ItemStack Thallium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltThallium", 1L);
     public static final ItemStack Germanium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltGermanium", 1L);
@@ -1670,7 +1662,6 @@ public class GTPlusPlusList {
     public static final ItemStack Octiron_Bolt = getModItem(GTPlusPlus.ID, "itemBoltOctiron", 1L);
     public static final ItemStack Quantum_Bolt = getModItem(GTPlusPlus.ID, "itemBoltQuantum", 1L);
     public static final ItemStack Selenium_Screw = getModItem(GTPlusPlus.ID, "itemScrewSelenium", 1L);
-    public static final ItemStack Iodine_Screw = getModItem(GTPlusPlus.ID, "itemScrewIodine", 1L);
     public static final ItemStack Rhenium_Screw = getModItem(GTPlusPlus.ID, "itemScrewRhenium", 1L);
     public static final ItemStack Thallium_Screw = getModItem(GTPlusPlus.ID, "itemScrewThallium", 1L);
     public static final ItemStack Germanium_Screw = getModItem(GTPlusPlus.ID, "itemScrewGermanium", 1L);
@@ -1740,7 +1731,6 @@ public class GTPlusPlusList {
     public static final ItemStack Octiron_Screw = getModItem(GTPlusPlus.ID, "itemScrewOctiron", 1L);
     public static final ItemStack Quantum_Screw = getModItem(GTPlusPlus.ID, "itemScrewQuantum", 1L);
     public static final ItemStack Selenium_Ring = getModItem(GTPlusPlus.ID, "itemRingSelenium", 1L);
-    public static final ItemStack Iodine_Ring = getModItem(GTPlusPlus.ID, "itemRingIodine", 1L);
     public static final ItemStack Rhenium_Ring = getModItem(GTPlusPlus.ID, "itemRingRhenium", 1L);
     public static final ItemStack Thallium_Ring = getModItem(GTPlusPlus.ID, "itemRingThallium", 1L);
     public static final ItemStack Germanium_Ring = getModItem(GTPlusPlus.ID, "itemRingGermanium", 1L);
@@ -1823,7 +1813,6 @@ public class GTPlusPlusList {
         "itemSmallSpringBlackTitanium",
         1L);
     public static final ItemStack Selenium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorSelenium", 1L);
-    public static final ItemStack Iodine_Rotor = getModItem(GTPlusPlus.ID, "itemRotorIodine", 1L);
     public static final ItemStack Rhenium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorRhenium", 1L);
     public static final ItemStack Thallium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorThallium", 1L);
     public static final ItemStack Germanium_Rotor = getModItem(GTPlusPlus.ID, "itemRotorGermanium", 1L);
@@ -1911,7 +1900,6 @@ public class GTPlusPlusList {
     public static final ItemStack Fine_Rhugnor_Wire = getModItem(GTPlusPlus.ID, "itemFineWireRhugnor", 1L);
     public static final ItemStack Double_Clay_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleClay", 1L);
     public static final ItemStack Double_Selenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleSelenium", 1L);
-    public static final ItemStack Double_Iodine_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleIodine", 1L);
     public static final ItemStack Double_Rhenium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleRhenium", 1L);
     public static final ItemStack Double_Thallium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleThallium", 1L);
     public static final ItemStack Double_Germanium_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleGermanium", 1L);
@@ -2072,7 +2060,6 @@ public class GTPlusPlusList {
     public static final ItemStack Double_Rhugnor_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleRhugnor", 1L);
     public static final ItemStack Double_Quantum_Plate = getModItem(GTPlusPlus.ID, "itemPlateDoubleQuantum", 1L);
     public static final ItemStack Selenium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtSelenium", 1L);
-    public static final ItemStack Iodine_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtIodine", 1L);
     public static final ItemStack Rhenium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtRhenium", 1L);
     public static final ItemStack Thallium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtThallium", 1L);
     public static final ItemStack Germanium_Frame_Box = getModItem(GTPlusPlus.ID, "blockFrameGtGermanium", 1L);
@@ -2180,7 +2167,6 @@ public class GTPlusPlusList {
     public static final ItemStack Extruder_Shape_Shaft = getModItem(GTPlusPlus.ID, "MU-metaitem.01", 1L, 32040);
     public static final ItemStack Extruder_Shape_Pellet = getModItem(GTPlusPlus.ID, "item.BasicAgrichemItem", 1L, 22);
     public static final ItemStack Selenium_Nugget = getModItem(GTPlusPlus.ID, "itemNuggetSelenium", 1L);
-    public static final ItemStack Iodine_Nugget = getModItem(GTPlusPlus.ID, "itemNuggetIodine", 1L);
     public static final ItemStack Rhenium_Nugget = getModItem(GTPlusPlus.ID, "itemNuggetRhenium", 1L);
     public static final ItemStack Thallium_Nugget = getModItem(GTPlusPlus.ID, "itemNuggetThallium", 1L);
     public static final ItemStack Germanium_Nugget = getModItem(GTPlusPlus.ID, "itemNuggetGermanium", 1L);

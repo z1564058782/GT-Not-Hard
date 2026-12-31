@@ -91,8 +91,6 @@ public class NewHorizonsCoreModList {
     public static final ItemStack Long_Stone_Rod = getModItem(NewHorizonsCoreMod.ID, "LongStoneRod", 1L);
     public static final ItemStack Stone_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeStone", 1L);
     public static final ItemStack Diamond_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeDiamond", 1L);
-    public static final ItemStack Ardite_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeArdite", 1L);
-    public static final ItemStack Manyullyn_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeManyullyn", 1L);
     public static final ItemStack Ruby_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeRuby", 1L);
     public static final ItemStack Sapphire_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladeSapphire", 1L);
     public static final ItemStack Peridot_Saw_Blade = getModItem(NewHorizonsCoreMod.ID, "SawBladePeridot", 1L);
@@ -1317,12 +1315,12 @@ public class NewHorizonsCoreModList {
         Triton_Stone_Dust, Vega_B_Stone_Dust, Venus_Stone_Dust, Hot_Netherrack_Brick, Quite_Certain_Crystal_Lens,
         Reinforced_Glass_Lens, Radox_Polymer_Lens, Chromatic_Lens, Cosmic_Music_Disc, Charged_Certus_Quartz_Rod,
         Cobblestone_Rod, Sandstone_Rod, Long_Obsidian_Rod, Long_Stone_Rod, Stone_Saw_Blade, Diamond_Saw_Blade,
-        Ardite_Saw_Blade, Manyullyn_Saw_Blade, Ruby_Saw_Blade, Sapphire_Saw_Blade, Peridot_Saw_Blade, Sand_Clay_Mix,
-        Piston_Block, Diamond_Frame_Box, Compressed_Graphite, Callisto_Cold_Ice_Block, Block_of_Ledox,
-        Mysterious_Crystal_Block, Block_of_Mytryl, Block_of_Quantium, Block_of_Black_Plutonium, Block_of_Sulfur,
-        Bronze_Plated_Reinforced_Stone, Steel_Plated_Reinforced_Stone, Titanium_Plated_Reinforced_Stone,
-        Tungstensteel_Plated_Reinforced_Stone, Naquadah_Plated_Reinforced_Stone, Neutronium_Plated_Reinforced_Stone,
-        Block_of_Charcoal, Block_of_Compressed_Charcoal, Block_of_Compressed_Coal, Block_of_Compressed_Coal_Coke,
+        Ruby_Saw_Blade, Sapphire_Saw_Blade, Peridot_Saw_Blade, Sand_Clay_Mix, Piston_Block, Diamond_Frame_Box,
+        Compressed_Graphite, Callisto_Cold_Ice_Block, Block_of_Ledox, Mysterious_Crystal_Block, Block_of_Mytryl,
+        Block_of_Quantium, Block_of_Black_Plutonium, Block_of_Sulfur, Bronze_Plated_Reinforced_Stone,
+        Steel_Plated_Reinforced_Stone, Titanium_Plated_Reinforced_Stone, Tungstensteel_Plated_Reinforced_Stone,
+        Naquadah_Plated_Reinforced_Stone, Neutronium_Plated_Reinforced_Stone, Block_of_Charcoal,
+        Block_of_Compressed_Charcoal, Block_of_Compressed_Coal, Block_of_Compressed_Coal_Coke,
         Block_of_Double_Compressed_Charcoal, Block_of_Double_Compressed_Coal, Block_of_Double_Compressed_Coal_Coke,
         Block_of_Triple_Compressed_Charcoal, Block_of_Triple_Compressed_Coal, Block_of_Triple_Compressed_Coal_Coke,
         Block_of_Quadruple_Compressed_Charcoal, Block_of_Quadruple_Compressed_Coal,

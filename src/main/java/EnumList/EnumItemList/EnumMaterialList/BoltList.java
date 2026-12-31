@@ -409,7 +409,6 @@ public class BoltList {
     public static final ItemStack Inconel_625_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel625", 1L);
     public static final ItemStack Inconel_690_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel690", 1L);
     public static final ItemStack Inconel_792_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel792", 1L);
-    public static final ItemStack Iodine_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIodine", 1L);
     public static final ItemStack Lafium_Compound_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLafiumCompound", 1L);
     public static final ItemStack Laurenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLaurenium", 1L);
     public static final ItemStack Maraging_Steel_250_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel250", 1L);
@@ -502,16 +501,15 @@ public class BoltList {
         Radox_Polymer_Bolt, Gallium_Arsenide_Bolt, Indium_Gallium_Phosphide_Bolt, Cosmic_Neutronium_Bolt,
         Flerovium_Bolt, Superconductor_Base_UHV_Bolt, Superconductor_Base_UV_Bolt, Superconductor_Base_MV_Bolt,
         Superconductor_Base_HV_Bolt, Superconductor_Base_EV_Bolt, Superconductor_Base_IV_Bolt,
-        Superconductor_Base_LuV_Bolt, Superconductor_Base_ZPM_Bolt, Selenium_Bolt, Iodine_Bolt, Rhenium_Bolt,
-        Thallium_Bolt, Germanium_Bolt, Astral_Titanium_Bolt, Celestial_Tungsten_Bolt, Hypogen_Bolt,
-        Chromatic_Glass_Bolt, Black_Metal_Bolt, Dragonblood_Bolt, Silicon_Carbide_Bolt, Zirconium_Carbide_Bolt,
-        Tantalum_Carbide_Bolt, Niobium_Carbide_Bolt, Tungsten_Titanium_Carbide_Bolt, Energy_Crystal_Bolt,
-        Blood_Steel_Bolt, Zeron_100_Bolt, Tumbaga_Bolt, Potin_Bolt, Staballoy_Bolt, Tantalloy_60_Bolt,
-        Tantalloy_61_Bolt, Inconel_625_Bolt, Inconel_690_Bolt, Inconel_792_Bolt, Eglin_Steel_Bolt,
-        Maraging_Steel_250_Bolt, Maraging_Steel_300_Bolt, Maraging_Steel_350_Bolt, Watertight_Steel_Bolt,
-        Nitinol_60_Bolt, Stellite_Bolt, Talonite_Bolt, Hastelloy_W_Bolt, Hastelloy_X_Bolt, Hastelloy_C276_Bolt,
-        Hastelloy_N_Bolt, Incoloy_020_Bolt, Incoloy_DS_Bolt, Incoloy_MA956_Bolt, Grisium_Bolt,
-        Trinium_Titanium_Alloy_Bolt, Trinium_Naquadah_Carbonite_Bolt, Arceus_Alloy_2B_Bolt, HeLiCoPtEr_Bolt,
-        Lafium_Compound_Bolt, Cinobite_A243_Bolt, Pikyonium_64B_Bolt, Abyssal_Alloy_Bolt, Laurenium_Bolt, Botmium_Bolt,
-        HS188_A_Bolt, Titansteel_Bolt, Arcanite_Bolt, Octiron_Bolt, Quantum_Bolt };
+        Superconductor_Base_LuV_Bolt, Superconductor_Base_ZPM_Bolt, Selenium_Bolt, Rhenium_Bolt, Thallium_Bolt,
+        Germanium_Bolt, Astral_Titanium_Bolt, Celestial_Tungsten_Bolt, Hypogen_Bolt, Chromatic_Glass_Bolt,
+        Black_Metal_Bolt, Dragonblood_Bolt, Silicon_Carbide_Bolt, Zirconium_Carbide_Bolt, Tantalum_Carbide_Bolt,
+        Niobium_Carbide_Bolt, Tungsten_Titanium_Carbide_Bolt, Energy_Crystal_Bolt, Blood_Steel_Bolt, Zeron_100_Bolt,
+        Tumbaga_Bolt, Potin_Bolt, Staballoy_Bolt, Tantalloy_60_Bolt, Tantalloy_61_Bolt, Inconel_625_Bolt,
+        Inconel_690_Bolt, Inconel_792_Bolt, Eglin_Steel_Bolt, Maraging_Steel_250_Bolt, Maraging_Steel_300_Bolt,
+        Maraging_Steel_350_Bolt, Watertight_Steel_Bolt, Nitinol_60_Bolt, Stellite_Bolt, Talonite_Bolt, Hastelloy_W_Bolt,
+        Hastelloy_X_Bolt, Hastelloy_C276_Bolt, Hastelloy_N_Bolt, Incoloy_020_Bolt, Incoloy_DS_Bolt, Incoloy_MA956_Bolt,
+        Grisium_Bolt, Trinium_Titanium_Alloy_Bolt, Trinium_Naquadah_Carbonite_Bolt, Arceus_Alloy_2B_Bolt,
+        HeLiCoPtEr_Bolt, Lafium_Compound_Bolt, Cinobite_A243_Bolt, Pikyonium_64B_Bolt, Abyssal_Alloy_Bolt,
+        Laurenium_Bolt, Botmium_Bolt, HS188_A_Bolt, Titansteel_Bolt, Arcanite_Bolt, Octiron_Bolt, Quantum_Bolt };
 }
