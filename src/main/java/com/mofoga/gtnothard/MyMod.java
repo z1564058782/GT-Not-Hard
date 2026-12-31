@@ -381,20 +381,7 @@ public class MyMod {
     }
 
     @Mod.EventHandler
-    public void completeInit(FMLLoadCompleteEvent event) {
-        // AssemblyLineWithoutResearchRecipePool assemblyLineWithoutResearchRecipePool = new
-        // AssemblyLineWithoutResearchRecipePool();
-        // assemblyLineWithoutResearchRecipePool.loadRecipes();
-        // FakeSingularityModItemRecipes_Show.addFakeModItemRecipes_Show();
-
-        // ChaosArcaneWorktableRecipes.addArcaneWorktableRecipes();
-        // ChaosBloodMagicRecipes.addBloodMagicRecipes();
-        // ChaosBotaniaRecipes.addBotaniaRecipes();
-        // ChaosCrucibleRecipes.addCrucibleRecipes();
-        // ChaosRunicMatrixRecipes.addRunicMatrixRecipes_1();
-        // ChaosRunicMatrixRecipes.addRunicMatrixRecipes_2();
-
-    }
+    public void completeInit(FMLLoadCompleteEvent event) {}
 
     @Mod.EventHandler
     // register server commands in this event handler (Remove if not needed)
