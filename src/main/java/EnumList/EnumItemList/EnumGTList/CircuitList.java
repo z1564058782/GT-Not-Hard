@@ -274,6 +274,31 @@ public class CircuitList {
     public static final ItemStack Engraved_Crystal_Chip = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32713);
     public static final ItemStack Engraved_Lapotron_Chip = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32714);
 
+    // NAC
+    public static final ItemStack Lost_Quantum_Mainframe_Rack = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 32285);
+    public static final ItemStack Realized_Quantum_Mainframe_Rack = getModItem(
+        GregTech.ID,
+        "gt.metaitem.03",
+        1L,
+        32286);
+    public static final ItemStack Pulsating_Microcosmic_Wire_Strands = getModItem(
+        GregTech.ID,
+        "gt.metaitem.03",
+        1L,
+        32281);
+    public static final ItemStack Unbound_Microcosmic_Wire_Strands = getModItem(
+        GregTech.ID,
+        "gt.metaitem.03",
+        1L,
+        32282);
+    public static final ItemStack Macrocosmic_Wire_Strands = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 32283);
+    public static final ItemStack Isolated_Macrocosmic_Wire_Strands = getModItem(
+        GregTech.ID,
+        "gt.metaitem.03",
+        1L,
+        32284);
+    public static final ItemStack Raw_Manifold_Bud = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 32279);
+
     public static final ItemStack[] Circuit_List = new ItemStack[] {
         // Circuit
         // Circuit - ULV

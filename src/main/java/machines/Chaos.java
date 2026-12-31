@@ -22,6 +22,7 @@ import static gregtech.api.enums.Textures.BlockIcons.casingTexturePages;
 import static gregtech.api.enums.Textures.BlockIcons.getCasingTextureForId;
 import static gregtech.api.enums.Textures.BlockIcons.getTextureIndex;
 import static gregtech.api.metatileentity.implementations.MTEBasicMachine.isValidForLowGravity;
+import static gregtech.api.recipe.RecipeMaps.scannerFakeRecipes;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static gregtech.common.misc.WirelessNetworkManager.addEUToGlobalEnergyMap;
 
@@ -110,6 +111,7 @@ import hatch.SuperInputProcessing;
 import hatch.SuperOutputRouting;
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
+import tectech.recipe.TecTechRecipeMaps;
 import util.ChaosManager;
 
 public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISurvivalConstructable {
@@ -690,8 +692,8 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513, 15544,
-        15548, 15550, 15564, 31021, 32018 };
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15331, 15513,
+        15544, 15548, 15550, 15564, 31021, 32018 };
 
     private boolean getSpecialMachine() {
         try {
@@ -750,6 +752,12 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
         ChaosRecipeMap.AssemblyLineFluidRecipe };
     private static final UITexture[] Advanced_Assembly_Line_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
         GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
+    // "Research Station"-15331
+    private static final String[] Research_Station_Mode = { "Scanner", "Research Station" };
+    private static final RecipeMap<?>[] Research_Station_Mode_Recipes = { scannerFakeRecipes,
+        TecTechRecipeMaps.researchStationFakeRecipes };
+    private static final UITexture[] Research_Station_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE,
+        GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE };
     // "Amazon Warehousing Depot"-15513
     private static final String[] Amazon_Warehousing_Depot_Mode = { "Packager", "Unpackeager" };
     private static final RecipeMap<?>[] Amazon_Warehousing_Depot_Mode_Recipes = { RecipeMaps.packagerRecipes,
@@ -785,9 +793,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     // Non-original Machine Recipes
     // "Extreme Entity Crusher"-14201
     private static final String[] Extreme_Entity_Crusher_Mode = { "Mob Spawn", "Mob Drop" };
-    private static final RecipeMap<?>[] Extreme_Entity_Crusher_Recipes = { ChaosRecipeMap.MobSpawnRecipes,
+    private static final RecipeMap<?>[] Extreme_Entity_Crusher_Mode_Recipes = { ChaosRecipeMap.MobSpawnRecipes,
         ChaosRecipeMap.MobDropsRecipes };
-    private static final UITexture[] Extreme_Entity_Crusher_Icons = { GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE,
+    private static final UITexture[] Extreme_Entity_Crusher_Mode_Icons = { GTGuiTextures.OVERLAY_BUTTON_PRECISE_MODE,
         GTGuiTextures.OVERLAY_BUTTON_ASSEMBLER_MODE };
     // "Research Completer"-13001
     private static final String[] Research_Completer_mod = { "Blood Magic", "Botania", "Essence Farm" };
@@ -835,7 +843,10 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
                 return Advanced_Assembly_Line_Mode_Recipes[Math.min(mode, 1)];
             }
             case 14201 -> {
-                return Extreme_Entity_Crusher_Recipes[Math.min(mode, 1)];
+                return Extreme_Entity_Crusher_Mode_Recipes[Math.min(mode, 1)];
+            }
+            case 15331 -> {
+                return Research_Station_Mode_Recipes[Math.min(mode, 1)];
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Recipes[Math.min(mode, 1)];
@@ -1148,7 +1159,10 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
                 return Advanced_Assembly_Line_Mode_Icons;
             }
             case 14201 -> {
-                return Extreme_Entity_Crusher_Icons;
+                return Extreme_Entity_Crusher_Mode_Icons;
+            }
+            case 15331 -> {
+                return Research_Station_Mode_Icons;
             }
             case 15513 -> {
                 return Amazon_Warehousing_Depot_Mode_Icons;

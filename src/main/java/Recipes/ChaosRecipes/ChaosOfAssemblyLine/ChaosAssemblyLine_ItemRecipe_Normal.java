@@ -134,7 +134,7 @@ public class ChaosAssemblyLine_ItemRecipe_Normal {
 
                 setStackSize(CasingList.Fluxed_Electrum_Casing.copy(), 16),
                 setStackSize(FoilList.Thin_Silicone_Rubber_Sheet.copy(), 64),
-                setStackSize(BoltList.HSSS_Bolt.copy(), 32))
+                setStackSize(BoltList.HSS_S_Bolt.copy(), 32))
             .fluidInputs(
                 requiredFluid(FluidList.Sterilized_Bio_Catalyst_Medium, 500),
                 requiredFluid(FluidList.UU_Matter, 500),

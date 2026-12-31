@@ -232,9 +232,9 @@ public class BoltList {
     public static final ItemStack Conductive_Iron_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26369);
     public static final ItemStack Tungstencarbide_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26370);
     public static final ItemStack Vanadiumsteel_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26371);
-    public static final ItemStack HSSG_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26372);
-    public static final ItemStack HSSE_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26373);
-    public static final ItemStack HSSS_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26374);
+    public static final ItemStack HSS_G_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26372);
+    public static final ItemStack HSS_E_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26373);
+    public static final ItemStack HSS_S_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26374);
     public static final ItemStack Pulsating_Iron_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26378);
     public static final ItemStack Soularium_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26379);
     public static final ItemStack Enderium_Base_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26380);
@@ -267,12 +267,8 @@ public class BoltList {
     public static final ItemStack Vivid_Alloy_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26408);
     public static final ItemStack Epoxid_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26470);
     public static final ItemStack Silicone_Rubber_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26471);
-    public static final ItemStack Polycaprolactam_PCL_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26472);
-    public static final ItemStack Polytetrafluoroethylene_PTFE_Bolt = getModItem(
-        GregTech.ID,
-        "gt.metaitem.01",
-        1L,
-        26473);
+    public static final ItemStack Polycaprolactam_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26472);
+    public static final ItemStack Polytetrafluoroethylene_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26473);
     public static final ItemStack Alduorite_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26485);
     public static final ItemStack Rubracium_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26488);
     public static final ItemStack Vulcanite_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26489);
@@ -331,7 +327,7 @@ public class BoltList {
     public static final ItemStack White_Dwarf_Matter_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26585);
     public static final ItemStack Black_Dwarf_Matter_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26586);
     public static final ItemStack SpaceTime_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26588);
-    public static final ItemStack Polybenzimidazole_PBI_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26599);
+    public static final ItemStack Polybenzimidazole_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26599);
     public static final ItemStack Fiber_Reinforced_Epoxy_Resin_Bolt = getModItem(
         GregTech.ID,
         "gt.metaitem.01",
@@ -339,14 +335,10 @@ public class BoltList {
         26610);
     public static final ItemStack Borosilicate_Glass_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26611);
     public static final ItemStack Nickel_Zinc_Ferrite_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26613);
-    public static final ItemStack Polyphenylene_Sulfide_PPS_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26631);
-    public static final ItemStack Styrene_Butadiene_Rubber_SBR_Bolt = getModItem(
-        GregTech.ID,
-        "gt.metaitem.01",
-        1L,
-        26635);
-    public static final ItemStack Polystyrene_PS_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26636);
-    public static final ItemStack Polyvinyl_Chloride_PVC_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26649);
+    public static final ItemStack Polyphenylene_Sulfide_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26631);
+    public static final ItemStack Styrene_Butadiene_Rubber_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26635);
+    public static final ItemStack Polystyrene_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26636);
+    public static final ItemStack Polyvinyl_Chloride_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26649);
     public static final ItemStack Kevlar_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26765);
     public static final ItemStack Endium_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26770);
     public static final ItemStack Nickel_Aluminide_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26772);
@@ -359,7 +351,7 @@ public class BoltList {
         1L,
         26856);
     public static final ItemStack Trinium_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26868);
-    public static final ItemStack Polyethylene_PE_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26874);
+    public static final ItemStack Polyethylene_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26874);
     public static final ItemStack Rubber_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26880);
     public static final ItemStack Desh_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26884);
     public static final ItemStack Short_Sealed_Wood_Stick = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26889);
@@ -389,73 +381,74 @@ public class BoltList {
     public static final ItemStack Superconductor_Base_IV_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26990);
     public static final ItemStack Superconductor_Base_LuV_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26991);
     public static final ItemStack Superconductor_Base_ZPM_Bolt = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 26992);
-    public static final ItemStack Selenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltSelenium", 1L);
-    public static final ItemStack Iodine_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIodine", 1L);
-    public static final ItemStack Rhenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltRhenium", 1L);
-    public static final ItemStack Thallium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltThallium", 1L);
-    public static final ItemStack Germanium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltGermanium", 1L);
+    public static final ItemStack Abyssal_Alloy_Bolt = getModItem(GTPlusPlus.ID, "itemBoltAbyssalAlloy", 1L);
+    public static final ItemStack Arcanite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltArcanite", 1L);
+    public static final ItemStack Arceus_Alloy_2B_Bolt = getModItem(GTPlusPlus.ID, "itemBoltArceusAlloy2B", 1L);
     public static final ItemStack Astral_Titanium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltAstralTitanium", 1L);
-    public static final ItemStack Celestial_Tungsten_Bolt = getModItem(GTPlusPlus.ID, "itemBoltCelestialTungsten", 1L);
-    public static final ItemStack Hypogen_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHypogen", 1L);
-    public static final ItemStack Chromatic_Glass_Bolt = getModItem(GTPlusPlus.ID, "itemBoltChromaticGlass", 1L);
     public static final ItemStack Black_Metal_Bolt = getModItem(GTPlusPlus.ID, "itemBoltBlackMetal", 1L);
-    public static final ItemStack Dragonblood_Bolt = getModItem(GTPlusPlus.ID, "itemBoltDragonblood", 1L);
-    public static final ItemStack Silicon_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltSiliconCarbide", 1L);
-    public static final ItemStack Zirconium_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltZirconiumCarbide", 1L);
-    public static final ItemStack Tantalum_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalumCarbide", 1L);
-    public static final ItemStack Niobium_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltNiobiumCarbide", 1L);
-    public static final ItemStack Tungsten_Titanium_Carbide_Bolt = getModItem(
-        GTPlusPlus.ID,
-        "itemBoltTungstenTitaniumCarbide",
-        1L);
-    public static final ItemStack Energy_Crystal_Bolt = getModItem(GTPlusPlus.ID, "itemBoltEnergyCrystal", 1L);
     public static final ItemStack Blood_Steel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltBloodSteel", 1L);
-    public static final ItemStack Zeron_100_Bolt = getModItem(GTPlusPlus.ID, "itemBoltZeron100", 1L);
-    public static final ItemStack Tumbaga_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTumbaga", 1L);
-    public static final ItemStack Potin_Bolt = getModItem(GTPlusPlus.ID, "itemBoltPotin", 1L);
-    public static final ItemStack Staballoy_Bolt = getModItem(GTPlusPlus.ID, "itemBoltStaballoy", 1L);
-    public static final ItemStack Tantalloy_60_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalloy60", 1L);
-    public static final ItemStack Tantalloy_61_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalloy61", 1L);
-    public static final ItemStack Inconel_625_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel625", 1L);
-    public static final ItemStack Inconel_690_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel690", 1L);
-    public static final ItemStack Inconel_792_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel792", 1L);
+    public static final ItemStack Botmium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltBotmium", 1L);
+    public static final ItemStack Celestial_Tungsten_Bolt = getModItem(GTPlusPlus.ID, "itemBoltCelestialTungsten", 1L);
+    public static final ItemStack Chromatic_Glass_Bolt = getModItem(GTPlusPlus.ID, "itemBoltChromaticGlass", 1L);
+    public static final ItemStack Cinobite_A243_Bolt = getModItem(GTPlusPlus.ID, "itemBoltCinobiteA243", 1L);
+    public static final ItemStack Dragonblood_Bolt = getModItem(GTPlusPlus.ID, "itemBoltDragonblood", 1L);
     public static final ItemStack Eglin_Steel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltEglinSteel", 1L);
-    public static final ItemStack Maraging_Steel_250_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel250", 1L);
-    public static final ItemStack Maraging_Steel_300_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel300", 1L);
-    public static final ItemStack Maraging_Steel_350_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel350", 1L);
-    public static final ItemStack Watertight_Steel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltWatertightSteel", 1L);
-    public static final ItemStack Nitinol_60_Bolt = getModItem(GTPlusPlus.ID, "itemBoltNitinol60", 1L);
-    public static final ItemStack Stellite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltStellite", 1L);
-    public static final ItemStack Talonite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTalonite", 1L);
-    public static final ItemStack Hastelloy_W_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyW", 1L);
-    public static final ItemStack Hastelloy_X_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyX", 1L);
+    public static final ItemStack Energy_Crystal_Bolt = getModItem(GTPlusPlus.ID, "itemBoltEnergyCrystal", 1L);
+    public static final ItemStack Germanium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltGermanium", 1L);
+    public static final ItemStack Grisium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltGrisium", 1L);
+    public static final ItemStack HS188_A_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHS188A", 1L);
     public static final ItemStack Hastelloy_C276_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyC276", 1L);
     public static final ItemStack Hastelloy_N_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyN", 1L);
+    public static final ItemStack Hastelloy_W_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyW", 1L);
+    public static final ItemStack Hastelloy_X_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHastelloyX", 1L);
+    public static final ItemStack HeLiCoPtEr_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHeLiCoPtEr", 1L);
+    public static final ItemStack Hypogen_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHypogen", 1L);
     public static final ItemStack Incoloy_020_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIncoloy020", 1L);
     public static final ItemStack Incoloy_DS_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIncoloyDS", 1L);
     public static final ItemStack Incoloy_MA956_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIncoloyMA956", 1L);
-    public static final ItemStack Grisium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltGrisium", 1L);
-    public static final ItemStack Trinium_Titanium_Alloy_Bolt = getModItem(
-        GTPlusPlus.ID,
-        "itemBoltTriniumTitaniumAlloy",
-        1L);
+    public static final ItemStack Inconel_625_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel625", 1L);
+    public static final ItemStack Inconel_690_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel690", 1L);
+    public static final ItemStack Inconel_792_Bolt = getModItem(GTPlusPlus.ID, "itemBoltInconel792", 1L);
+    public static final ItemStack Iodine_Bolt = getModItem(GTPlusPlus.ID, "itemBoltIodine", 1L);
+    public static final ItemStack Lafium_Compound_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLafiumCompound", 1L);
+    public static final ItemStack Laurenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLaurenium", 1L);
+    public static final ItemStack Maraging_Steel_250_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel250", 1L);
+    public static final ItemStack Maraging_Steel_300_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel300", 1L);
+    public static final ItemStack Maraging_Steel_350_Bolt = getModItem(GTPlusPlus.ID, "itemBoltMaragingSteel350", 1L);
+    public static final ItemStack Niobium_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltNiobiumCarbide", 1L);
+    public static final ItemStack Nitinol_60_Bolt = getModItem(GTPlusPlus.ID, "itemBoltNitinol60", 1L);
+    public static final ItemStack Octiron_Bolt = getModItem(GTPlusPlus.ID, "itemBoltOctiron", 1L);
+    public static final ItemStack Pikyonium_64B_Bolt = getModItem(GTPlusPlus.ID, "itemBoltPikyonium64B", 1L);
+    public static final ItemStack Potin_Bolt = getModItem(GTPlusPlus.ID, "itemBoltPotin", 1L);
+    public static final ItemStack Quantum_Bolt = getModItem(GTPlusPlus.ID, "itemBoltQuantum", 1L);
+    public static final ItemStack Rhenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltRhenium", 1L);
+    public static final ItemStack Rhugnor_Bolt = getModItem(GTPlusPlus.ID, "itemBoltRhugnor", 1L);
+    public static final ItemStack Selenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltSelenium", 1L);
+    public static final ItemStack Silicon_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltSiliconCarbide", 1L);
+    public static final ItemStack Staballoy_Bolt = getModItem(GTPlusPlus.ID, "itemBoltStaballoy", 1L);
+    public static final ItemStack Stellite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltStellite", 1L);
+    public static final ItemStack Talonite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTalonite", 1L);
+    public static final ItemStack Tantalloy_60_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalloy60", 1L);
+    public static final ItemStack Tantalloy_61_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalloy61", 1L);
+    public static final ItemStack Tantalum_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTantalumCarbide", 1L);
+    public static final ItemStack Thallium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltThallium", 1L);
+    public static final ItemStack Titansteel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTitansteel", 1L);
     public static final ItemStack Trinium_Naquadah_Carbonite_Bolt = getModItem(
         GTPlusPlus.ID,
         "itemBoltTriniumNaquadahCarbonite",
         1L);
-    public static final ItemStack Arceus_Alloy_2B_Bolt = getModItem(GTPlusPlus.ID, "itemBoltArceusAlloy2B", 1L);
-    public static final ItemStack HeLiCoPtEr_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHeLiCoPtEr", 1L);
-    public static final ItemStack Lafium_Compound_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLafiumCompound", 1L);
-    public static final ItemStack Cinobite_A243_Bolt = getModItem(GTPlusPlus.ID, "itemBoltCinobiteA243", 1L);
-    public static final ItemStack Pikyonium_64B_Bolt = getModItem(GTPlusPlus.ID, "itemBoltPikyonium64B", 1L);
-    public static final ItemStack Abyssal_Alloy_Bolt = getModItem(GTPlusPlus.ID, "itemBoltAbyssalAlloy", 1L);
-    public static final ItemStack Laurenium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltLaurenium", 1L);
-    public static final ItemStack Botmium_Bolt = getModItem(GTPlusPlus.ID, "itemBoltBotmium", 1L);
-    public static final ItemStack HS188_A_Bolt = getModItem(GTPlusPlus.ID, "itemBoltHS188A", 1L);
-    public static final ItemStack Titansteel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTitansteel", 1L);
-    public static final ItemStack Arcanite_Bolt = getModItem(GTPlusPlus.ID, "itemBoltArcanite", 1L);
-    public static final ItemStack Octiron_Bolt = getModItem(GTPlusPlus.ID, "itemBoltOctiron", 1L);
-    public static final ItemStack Quantum_Bolt = getModItem(GTPlusPlus.ID, "itemBoltQuantum", 1L);
+    public static final ItemStack Trinium_Titanium_Alloy_Bolt = getModItem(
+        GTPlusPlus.ID,
+        "itemBoltTriniumTitaniumAlloy",
+        1L);
+    public static final ItemStack Tumbaga_Bolt = getModItem(GTPlusPlus.ID, "itemBoltTumbaga", 1L);
+    public static final ItemStack Tungsten_Titanium_Carbide_Bolt = getModItem(
+        GTPlusPlus.ID,
+        "itemBoltTungstenTitaniumCarbide",
+        1L);
+    public static final ItemStack Watertight_Steel_Bolt = getModItem(GTPlusPlus.ID, "itemBoltWatertightSteel", 1L);
+    public static final ItemStack Zeron_100_Bolt = getModItem(GTPlusPlus.ID, "itemBoltZeron100", 1L);
+    public static final ItemStack Zirconium_Carbide_Bolt = getModItem(GTPlusPlus.ID, "itemBoltZirconiumCarbide", 1L);
 
     public static final ItemStack[] Bolt_List = new ItemStack[] { Ruthenium_Bolt, Rhodium_Bolt,
         Rhodium_Plated_Palladium_Bolt, Tiberium_Bolt, Ruridit_Bolt, High_Durability_Compound_Steel_Bolt,
@@ -490,26 +483,20 @@ public class BoltList {
         Yttrium_Barium_Cuprate_Bolt, Niobium_Nitride_Bolt, Niobium_Titanium_Bolt, Chromium_Dioxide_Bolt,
         Knightmetal_Bolt, Tin_Alloy_Bolt, Dark_Steel_Bolt, Electrical_Steel_Bolt, Energetic_Alloy_Bolt,
         Vibrant_Alloy_Bolt, Shadow_Metal_Bolt, Conductive_Iron_Bolt, Tungstencarbide_Bolt, Vanadiumsteel_Bolt,
-        HSSG_Bolt, HSSE_Bolt, HSSS_Bolt, Pulsating_Iron_Bolt, Soularium_Bolt, Enderium_Base_Bolt, Redstone_Alloy_Bolt,
-        Ardite_Bolt, Reinforced_Bolt, Galgadorian_Bolt, Enhanced_Galgadorian_Bolt, Manyullyn_Bolt, Mytryl_Bolt,
-        Black_Plutonium_Bolt, Callisto_Ice_Bolt, Ledox_Bolt, Quantium_Bolt, Duralumin_Bolt, Oriharukon_Bolt,
-        Infinity_Catalyst_Bolt, Bedrockium_Bolt, Infinity_Bolt, Mysterious_Crystal_Bolt, Magnetic_Samarium_Bolt,
-        Obzinite_Bolt, End_Steel_Bolt, Clay_Compound_Bolt, Crystalline_Alloy_Bolt, Melodic_Alloy_Bolt,
-        Stellar_Alloy_Bolt, Crystalline_Pink_Slime_Bolt, Energetic_Silver_Bolt, Vivid_Alloy_Bolt, Epoxid_Bolt,
-        Silicone_Rubber_Bolt, Polycaprolactam_PCL_Bolt, Polytetrafluoroethylene_PTFE_Bolt, Alduorite_Bolt,
-        Rubracium_Bolt, Vulcanite_Bolt, Diamond_Bolt, Emerald_Bolt, Ruby_Bolt, Sapphire_Bolt, Green_Sapphire_Bolt,
-        Olivine_Bolt, Nether_Star_Bolt, Topaz_Bolt, Tanzanite_Bolt, Amethyst_Bolt, Opal_Bolt, Jasper_Bolt, Spinel_Bolt,
+        Pulsating_Iron_Bolt, Soularium_Bolt, Enderium_Base_Bolt, Redstone_Alloy_Bolt, Ardite_Bolt, Reinforced_Bolt,
+        Galgadorian_Bolt, Enhanced_Galgadorian_Bolt, Manyullyn_Bolt, Mytryl_Bolt, Black_Plutonium_Bolt,
+        Callisto_Ice_Bolt, Ledox_Bolt, Quantium_Bolt, Duralumin_Bolt, Oriharukon_Bolt, Infinity_Catalyst_Bolt,
+        Bedrockium_Bolt, Infinity_Bolt, Mysterious_Crystal_Bolt, Magnetic_Samarium_Bolt, Obzinite_Bolt, End_Steel_Bolt,
+        Clay_Compound_Bolt, Crystalline_Alloy_Bolt, Melodic_Alloy_Bolt, Stellar_Alloy_Bolt, Crystalline_Pink_Slime_Bolt,
+        Energetic_Silver_Bolt, Vivid_Alloy_Bolt, Epoxid_Bolt, Silicone_Rubber_Bolt, Alduorite_Bolt, Rubracium_Bolt,
+        Vulcanite_Bolt, Diamond_Bolt, Emerald_Bolt, Ruby_Bolt, Sapphire_Bolt, Green_Sapphire_Bolt, Olivine_Bolt,
+        Nether_Star_Bolt, Topaz_Bolt, Tanzanite_Bolt, Amethyst_Bolt, Opal_Bolt, Jasper_Bolt, Spinel_Bolt,
         Blue_Topaz_Bolt, Amber_Bolt, Dilithium_Bolt, Certus_Quartz_Bolt, Forcicium_Bolt, Forcillium_Bolt, Monazite_Bolt,
         Force_Bolt, Nether_Quartz_Bolt, Quartzite_Bolt, Lazurite_Bolt, Sodalite_Bolt, Lapis_Bolt, Red_Garnet_Bolt,
         Yellow_Garnet_Bolt, Vinteum_Bolt, Apatite_Bolt, Niter_Bolt, Enderpearl_Bolt, Endereye_Bolt,
         Tricalcium_Phosphate_Bolt, Coal_Bolt, Charcoal_Bolt, Jade_Bolt, Lignite_Coal_Bolt, Aer_Bolt, Ignis_Bolt,
         Terra_Bolt, Aqua_Bolt, Perditio_Bolt, Ordo_Bolt, TPV_Alloy_Bolt, Transcendent_Metal_Bolt, Enriched_Holmium_Bolt,
         Magnetohydrodynamically_Constrained_Star_Matter_Bolt, White_Dwarf_Matter_Bolt, Black_Dwarf_Matter_Bolt,
-        SpaceTime_Bolt, Polybenzimidazole_PBI_Bolt, Fiber_Reinforced_Epoxy_Resin_Bolt, Borosilicate_Glass_Bolt,
-        Nickel_Zinc_Ferrite_Bolt, Polyphenylene_Sulfide_PPS_Bolt, Styrene_Butadiene_Rubber_SBR_Bolt,
-        Polystyrene_PS_Bolt, Polyvinyl_Chloride_PVC_Bolt, Kevlar_Bolt, Endium_Bolt, Nickel_Aluminide_Bolt,
-        Obsidian_Bolt, Short_Wood_Stick, Deep_Iron_Bolt, Silicon_Solar_Grade_Poly_SI_Bolt, Trinium_Bolt,
-        Polyethylene_PE_Bolt, Rubber_Bolt, Desh_Bolt, Short_Sealed_Wood_Stick, Glass_Bolt, Chrysotile_Bolt,
         Realgar_Bolt, Vyroxeres_Bolt, Ceruclase_Bolt, Tartarite_Bolt, Orichalcum_Bolt, Void_Metal_Bolt,
         Superconductor_Base_UEV_Bolt, Draconium_Bolt, Awakened_Draconium_Bolt, Blood_Infused_Iron_Bolt, Ichorium_Bolt,
         Radox_Polymer_Bolt, Gallium_Arsenide_Bolt, Indium_Gallium_Phosphide_Bolt, Cosmic_Neutronium_Bolt,

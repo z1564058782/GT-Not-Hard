@@ -6,6 +6,8 @@ import static gregtech.api.util.GTModHandler.getModItem;
 
 import net.minecraft.item.ItemStack;
 
+import util.ItemUtils;
+
 public class BotaniaList {
 
     public static final ItemStack Shimmerwood_Planks = getModItem(Botania.ID, "shimmerwoodPlanks", 1L);
@@ -392,6 +394,8 @@ public class BotaniaList {
     public static final ItemStack Rune_of_Pride = getModItem(Botania.ID, "rune", 1L, 15);
     public static final ItemStack Signal_Flare = getModItem(Botania.ID, "signalFlare", 1L);
     public static final ItemStack Mana_Tablet = getModItem(Botania.ID, "manaTablet", 1L);
+    public static final ItemStack Mana_Tablet_Creative = ItemUtils
+        .getItemStack(getModItem(Botania.ID, "manaTablet", 1L), "{\"creative\":1b,\"mana\":500000}", null);
     public static final ItemStack Mana_Blaster = getModItem(Botania.ID, "manaGun", 1L);
     public static final ItemStack Biscuit_of_Totality = getModItem(Botania.ID, "manaCookie", 1L);
     public static final ItemStack Floral_Fertilizer = getModItem(Botania.ID, "fertilizer", 1L);
@@ -593,6 +597,8 @@ public class BotaniaList {
         "automatedConjurationPool",
         1L);
     public static final ItemStack Synthetic_Elven_Gateway = getModItem(BotanicHorizons.ID, "automatedAlfPortal", 1L);
+    public static final ItemStack Asgardandelion = ItemUtils
+        .getItemStack(getModItem(Botania.ID, "specialFlower", 1L), "{\"type\":\"asgardandelion\"}", null);
 
     public static final ItemStack[] Botania_List = new ItemStack[] { Shimmerwood_Planks, Mystical_White_Flower,
         Mystical_Orange_Flower, Mystical_Magenta_Flower, Mystical_Light_Blue_Flower, Mystical_Yellow_Flower,

@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.net.JarURLConnection;
@@ -14,6 +15,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -21,6 +25,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -34,14 +39,19 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.jar.JarFile;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentText;
@@ -49,6 +59,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.ClientCommandHandler;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
@@ -69,6 +80,8 @@ import com.mofoga.gtnothard.MyMod;
 import codechicken.nei.ItemList;
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.PositionedStack;
+import codechicken.nei.SearchField;
+import codechicken.nei.api.ItemFilter;
 import codechicken.nei.recipe.GuiCraftingRecipe;
 import codechicken.nei.recipe.GuiUsageRecipe;
 import codechicken.nei.recipe.ICraftingHandler;
@@ -91,21 +104,25 @@ import gregtech.api.util.GTRecipeConstants;
 import gregtech.nei.GTNEIDefaultHandler;
 import util.SnbtCodec;
 
-/** 按 NEI 页面名导出客户端已经注册的配方或图表。两个命令共用同一个导出队列。 */
+/** 导出 NEI 页面配方、图表及物品和流体清单。所有导出共用客户端任务队列。 */
 @SideOnly(Side.CLIENT)
 public final class ExportTool extends CommandBase {
 
     // 命令字也用作输出文件后缀。刷新候选项时只读取 handler 注册表和语言资源。
     private static final String dataCommand = "DataExport";
     private static final String recipeCommand = "RecipeExport";
+    private static final DateTimeFormatter catalogTime = DateTimeFormatter.ofPattern("uuuuMMdd_HHmmss", Locale.ROOT);
+    private static final Pattern laserHatchName = Pattern
+        .compile("^([A-Za-z][A-Za-z0-9]*)\\s+([0-9][0-9,]*)A/t\\s+Laser\\s+(Source|Target)\\s+Hatch$");
     private static final int listPageSize = 12; // 每次聊天窗口展示的页名数量。
     private static final long sliceNanos = 2_000_000L; // 串行查询每段的目标耗时上限。
     private static final int sliceRows = 32; // 快速 handler 每段最多读取的条目数。
     private static final Object[] noFormatArgs = new Object[0]; // 页面标题翻译没有格式参数。
-    private static final AtomicBoolean exporting = new AtomicBoolean(); // 两个命令共用的运行标记。
+    private static final AtomicBoolean exporting = new AtomicBoolean(); // 页面和清单任务共用的运行标记。
     // 后台线程最多提交一个同步任务，客户端在下一次 tick 的末尾接手。
     private static final AtomicReference<FutureTask<?>> clientTask = new AtomicReference<>();
     private static final Map<String, String> modNames = new HashMap<>(); // 注册 Mod ID 到 GT 枚举名。
+    private static final Set<String> modConstantNames;
     // 游戏运行时可能只提供 JRE。标识符检查不依赖 javax.lang.model 等编译器模块。
     private static final Set<String> reservedIdentifiers = new HashSet<>(
         Arrays.asList(
@@ -176,6 +193,7 @@ public final class ExportTool extends CommandBase {
         for (Mods mod : Mods.values()) {
             modNames.putIfAbsent(mod.ID, mod.name());
         }
+        modConstantNames = new HashSet<>(modNames.values());
     }
 
     /** 当前实例处理的命令字，决定同一页面用哪一种输出格式。 */
@@ -212,7 +230,8 @@ public final class ExportTool extends CommandBase {
     /** 使用双引号包裹多词标题，或者查看分页候选项。 */
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/" + commandName + " \"NEI 页面名称\" 或 /" + commandName + " --list [页码]";
+        String pages = "/" + commandName + " \"NEI 页面名称\" 或 /" + commandName + " --list [页码]";
+        return commandName.equals(dataCommand) ? pages + " 或 /DataExport <ItemNEI|FluidNEI|ItemALL|FluidALL>" : pages;
     }
 
     /** 文件由本地客户端创建，玩家无需服务器 OP。 */
@@ -224,8 +243,20 @@ public final class ExportTool extends CommandBase {
     /** 旧版聊天框替换光标前的最后一个词，因此仅返回应该被写入的后缀。 */
     @Override
     public List<String> addTabCompletionOptions(ICommandSender sender, String[] args) {
-        if (!NEIClientConfig.isLoaded()) return Collections.emptyList();
-        return tabCandidates(args, getCatalog().pages.keySet());
+        List<String> candidates = new ArrayList<>();
+        if (commandName.equals(dataCommand) && args.length <= 1) {
+            String prefix = args.length == 0 ? "" : args[0];
+            for (CatalogMode mode : CatalogMode.values()) {
+                if (mode.name()
+                    .regionMatches(true, 0, prefix, 0, prefix.length())) candidates.add(mode.name());
+            }
+        }
+        if (NEIClientConfig.isLoaded()) {
+            for (String page : tabCandidates(args, getCatalog().pages.keySet())) {
+                if (!candidates.contains(page)) candidates.add(page);
+            }
+        }
+        return candidates;
     }
 
     /** 按整个已输入标题过滤，只返回旧聊天框将要覆盖的部分。 */
@@ -246,6 +277,14 @@ public final class ExportTool extends CommandBase {
     /** 查找已经注册的页面名，并把同名页面的所有 handler 放到同一个导出任务。 */
     @Override
     public void processCommand(ICommandSender sender, String[] args) {
+        // 未加引号的单参数指定清单模式。通过双引号仍可访问同名 NEI 页面。
+        if (commandName.equals(dataCommand) && args.length == 1) {
+            CatalogMode mode = CatalogMode.match(args[0]);
+            if (mode != null) {
+                startCatalogExport(sender, mode);
+                return;
+            }
+        }
         if (!NEIClientConfig.isLoaded()) {
             message(sender, "NEI 尚未加载完成，请进入世界并等待物品列表加载。");
             return;
@@ -267,7 +306,7 @@ public final class ExportTool extends CommandBase {
             return;
         }
         if (!exporting.compareAndSet(false, true)) {
-            message(sender, "已有一个 NEI 页面正在导出。");
+            message(sender, "已有一个导出任务正在运行。");
             return;
         }
         // 使用目录中的实际标题，确保大小写不同的命令生成同一个文件名。
@@ -290,6 +329,358 @@ public final class ExportTool extends CommandBase {
             exporting.set(false);
             throw failure;
         }
+    }
+
+    private enum CatalogMode {
+
+        ItemNEI(true, false),
+        FluidNEI(true, true),
+        ItemALL(false, false),
+        FluidALL(false, true);
+
+        private final boolean nei;
+        private final boolean fluid;
+
+        CatalogMode(boolean nei, boolean fluid) {
+            this.nei = nei;
+            this.fluid = fluid;
+        }
+
+        private static CatalogMode match(String name) {
+            for (CatalogMode mode : values()) {
+                if (mode.name()
+                    .equalsIgnoreCase(name)) return mode;
+            }
+            return null;
+        }
+    }
+
+    /** 清单共用页面导出的互斥标记和客户端 tick 队列。ALL 无需等待 NEI 列表初始化。 */
+    private static void startCatalogExport(ICommandSender sender, CatalogMode mode) {
+        Minecraft client = Minecraft.getMinecraft();
+        if (client.theWorld == null || client.thePlayer != sender) {
+            message(sender, "进入游戏世界后再导出清单。");
+            return;
+        }
+        if (!"en_US".equals(client.gameSettings.language)) {
+            message(sender, "请先将游戏语言切换为 English (US)，以按规则生成英文变量名。");
+            return;
+        }
+        if (mode.nei && (!NEIClientConfig.isLoaded() || !ItemList.loadFinished)) {
+            message(sender, "NEI 列表尚未就绪，请打开背包等待物品面板加载后重试。");
+            return;
+        }
+        if (!exporting.compareAndSet(false, true)) {
+            message(sender, "已有一个导出任务正在运行。");
+            return;
+        }
+        try {
+            Thread worker = new Thread(new CatalogExport(client, sender, mode), "GTNotHard-" + mode.name());
+            worker.setDaemon(true);
+            worker.start();
+        } catch (RuntimeException | Error failure) {
+            exporting.set(false);
+            throw failure;
+        }
+        message(sender, "正在导出 " + mode.name() + " 清单。");
+    }
+
+    /** 在客户端线程读取模组对象和显示名，在后台去重、生成声明并写盘。 */
+    private static final class CatalogExport implements Runnable {
+
+        private final Minecraft client;
+        private final ICommandSender sender;
+        private final CatalogMode mode;
+        private final WorldClient world;
+        private final Set<StackKey> written = new HashSet<>();
+        private final Names names;
+        private final List<String> notes = new ArrayList<>();
+
+        private CatalogExport(Minecraft client, ICommandSender sender, CatalogMode mode) {
+            this.client = client;
+            this.sender = sender;
+            this.mode = mode;
+            this.world = client.theWorld;
+            names = mode.fluid ? new Names() : new Names(modConstantNames);
+            for (String type : Arrays
+                .asList("Mods", "ItemUtils", "ItemStack", "FluidStack", "FluidRegistry", "String")) {
+                names.reserve(type);
+            }
+        }
+
+        @Override
+        public void run() {
+            String completion;
+            try {
+                Path file = writeFile();
+                completion = "已写入 " + written.size()
+                    + " 条至 "
+                    + file
+                    + (notes.isEmpty() ? "" : "（有 " + notes.size() + " 条读取说明，见文件末尾）");
+            } catch (Exception | LinkageError error) {
+                MyMod.LOG.error("DataExport {} failed", mode, error);
+                completion = "导出 " + mode.name() + " 失败：" + error;
+            } finally {
+                exporting.set(false);
+            }
+            String text = completion;
+            client.func_152344_a(
+                () -> { if (client.thePlayer == sender && client.theWorld == world) message(sender, text); });
+        }
+
+        private Path writeFile() throws Exception {
+            Path directory = client.mcDataDir.toPath()
+                .toAbsolutePath()
+                .normalize()
+                .resolve("DataExport")
+                .resolve(mode.name());
+            Files.createDirectories(directory);
+            String timestamp = LocalDateTime.now()
+                .format(catalogTime);
+            Path target = directory.resolve(timestamp + ".txt");
+            // 同一秒重复导出保留已有文件。这份清单写完后才将临时文件提交为 TXT。
+            for (int suffix = 2; Files.exists(target); suffix++) {
+                target = directory.resolve(timestamp + "_" + suffix + ".txt");
+            }
+            Path part = Files.createTempFile(directory, "catalog-", ".tmp");
+            try {
+                try (BufferedWriter writer = Files.newBufferedWriter(part, StandardCharsets.UTF_8)) {
+                    writer.write("// /DataExport " + mode.name() + " · English (US)\n");
+                    writer.write(
+                        mode.fluid
+                            ? "// 导入 net.minecraftforge.fluids.FluidStack 和 net.minecraftforge.fluids.FluidRegistry。\n"
+                            : "// 导入 net.minecraft.item.ItemStack 和 util.ItemUtils。\n"
+                                + "// import static gregtech.api.enums.Mods.*;\n"
+                                + "// import static gregtech.api.util.GTModHandler.getModItem;\n");
+                    writer.newLine();
+                    if (mode.nei) {
+                        NeiCatalog snapshot = runQuery(true, () -> {
+                            checkSession();
+                            return new NeiCatalog();
+                        });
+                        writeEntries(writer, snapshot.items, (stack, rows) -> captureNei(snapshot, stack, rows));
+                    } else {
+                        List<String> registry = runQuery(true, this::registryNames);
+                        writeEntries(writer, registry, (name, rows) -> {
+                            if (mode.fluid) rows.add(catalogFluid(name));
+                            else captureRegisteredItem(name, rows);
+                        });
+                    }
+                    writer.write("\n// 写入 " + written.size() + " 条，读取说明 " + notes.size() + " 条。\n");
+                    for (String note : notes) writer.write("// " + comment(note) + "\n");
+                }
+                runQuery(true, () -> {
+                    checkSession();
+                    return null;
+                });
+                try {
+                    Files.move(part, target, StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException ignored) {
+                    Files.move(part, target);
+                }
+                return target;
+            } finally {
+                Files.deleteIfExists(part);
+            }
+        }
+
+        private List<String> registryNames() throws IOException {
+            checkSession();
+            Set<String> sorted = new TreeSet<>();
+            if (mode.fluid) {
+                sorted.addAll(
+                    FluidRegistry.getRegisteredFluids()
+                        .keySet());
+            } else {
+                for (Object name : Item.itemRegistry.getKeys()) sorted.add(name.toString());
+            }
+            if (sorted.isEmpty()) throw new IOException("游戏注册表为空。");
+            return new ArrayList<>(sorted);
+        }
+
+        /** 每个 tick 处理有限条目。单个 getSubItems 回调完整执行，保留模组自己的枚举语义。 */
+        private <T> void writeEntries(BufferedWriter writer, List<T> source, CatalogReader<T> reader) throws Exception {
+            int next = 0;
+            while (next < source.size()) {
+                int first = next;
+                CatalogBatch batch = runQuery(true, () -> {
+                    checkSession();
+                    CatalogBatch result = new CatalogBatch(first);
+                    long deadline = System.nanoTime() + sliceNanos;
+                    do {
+                        int index = result.next++;
+                        T entry = source.get(index);
+                        try {
+                            reader.read(entry, result.rows);
+                        } catch (RuntimeException | LinkageError error) {
+                            String origin = entry instanceof String ? "注册项 " + entry : "NEI 列表第 " + (index + 1) + " 项";
+                            notes.add(origin + "读取失败：" + error);
+                        }
+                    } while (result.next < source.size() && System.nanoTime() < deadline);
+                    return result;
+                });
+                for (Value value : batch.rows) {
+                    if (!written.add(value.key)) continue;
+                    String field = names.claim(catalogIdentifier(value));
+                    // 物品按注册名、原始 meta 和完整 NBT 去重，流体按注册名去重。输出数量统一为 1。
+                    writer.write(
+                        "public static final " + (value.fluid ? "FluidStack " : "ItemStack ")
+                            + field
+                            + " = "
+                            + expression(value, 1, null)
+                            + ";\n");
+                }
+                next = batch.next;
+            }
+        }
+
+        private void checkSession() throws IOException {
+            assertWorld(client, sender);
+            if (client.theWorld != world) throw new IOException("游戏世界已切换，导出中止。");
+            if (!"en_US".equals(client.gameSettings.language)) throw new IOException("游戏语言已切换，导出中止。");
+        }
+
+        private void captureNei(NeiCatalog snapshot, ItemStack stack, List<Value> rows) throws IOException {
+            if (stack == null || stack.getItem() == null) throw new IllegalArgumentException("NEI 列表含空物品");
+            try {
+                if (!ItemList.itemMatchesAll(stack, snapshot.filters)) return;
+            } catch (RuntimeException | LinkageError error) {
+                // 无法判断可见性时终止导出，避免把漏项的文件当成有效清单。
+                throw new IOException("读取 NEI 可见性规则失败。", error);
+            }
+            boolean fluidDisplay = StackInfo.isFluidDisplayItem(stack);
+            if (fluidDisplay != mode.fluid) return;
+            if (fluidDisplay) {
+                FluidStack fluid = StackInfo.getFluid(stack);
+                String name = fluid == null ? null : FluidRegistry.getFluidName(fluid.getFluid());
+                if (name == null) throw new IllegalArgumentException("NEI 流体图标缺少注册流体");
+                rows.add(catalogFluid(name));
+            } else {
+                // 盛有流体的桶、罐和单元仍按 ItemStack 导出。
+                rows.add(catalogItem(stack));
+            }
+        }
+
+        private void captureRegisteredItem(String name, List<Value> rows) {
+            Item item = (Item) Item.itemRegistry.getObject(name);
+            if (item == null) throw new IllegalArgumentException("注册项没有 Item 对象");
+            Set<CreativeTabs> tabs = new LinkedHashSet<>();
+            try {
+                CreativeTabs[] declared = item.getCreativeTabs();
+                if (declared != null) tabs.addAll(Arrays.asList(declared));
+            } catch (RuntimeException | LinkageError error) {
+                notes.add(name + " 获取创造栏失败：" + error);
+            }
+            if (tabs.isEmpty()) tabs.add(null);
+            tabs.add(CreativeTabs.tabAllSearch);
+            boolean found = false;
+            for (CreativeTabs tab : tabs) {
+                List<ItemStack> subItems = new ArrayList<>();
+                try {
+                    item.getSubItems(item, tab, subItems);
+                } catch (RuntimeException | LinkageError error) {
+                    // 回调可能已填入部分结果，保留成功枚举的堆栈，再继续扫描注册表。
+                    notes.add(name + " 枚举子项失败：" + error);
+                }
+                for (Object entry : subItems) {
+                    try {
+                        if (!(entry instanceof ItemStack)) throw new IllegalArgumentException("子项不是 ItemStack");
+                        ItemStack stack = (ItemStack) entry;
+                        rows.add(catalogItem(stack));
+                        if (stack.getItem() == item) found = true;
+                    } catch (RuntimeException | LinkageError error) {
+                        notes.add(name + " 读取子项失败：" + error);
+                    }
+                }
+            }
+            // 隐藏物品可能不公开子项。没有本注册项的结果时，仍尝试输出其默认堆栈。
+            if (!found) rows.add(catalogItem(new ItemStack(item, 1, 0)));
+        }
+
+        private Value catalogItem(ItemStack original) {
+            if (original == null || original.getItem() == null) throw new IllegalArgumentException("空物品堆栈");
+            // 先取得原始 meta 和 NBT。显示名回调只接触副本，保护 NEI 或模组共用的堆栈。
+            Value raw = Value.item(original, false);
+            String label;
+            try {
+                label = clean(
+                    original.copy()
+                        .getDisplayName());
+            } catch (RuntimeException | LinkageError error) {
+                notes.add(raw.label + " 获取显示名失败，使用注册名：" + error);
+                label = "";
+            }
+            return new Value(false, raw.key, 1, label.isEmpty() ? raw.key.name : label);
+        }
+
+        private Value catalogFluid(String name) {
+            Fluid fluid = FluidRegistry.getFluid(name);
+            if (fluid == null) throw new IllegalArgumentException("注册流体不可用：" + name);
+            String label;
+            try {
+                label = clean(new FluidStack(fluid, 1).getLocalizedName());
+            } catch (RuntimeException | LinkageError error) {
+                notes.add(name + " 获取本地化名称失败，使用注册名：" + error);
+                label = "";
+            }
+            // 流体技能以注册名为身份，NEI 图标的数量与标签属于展示数据。
+            return new Value(true, new StackKey(null, name, 0, null), 1, label.isEmpty() ? name : label);
+        }
+    }
+
+    @FunctionalInterface
+    private interface CatalogReader<T> {
+
+        void read(T source, List<Value> rows) throws IOException;
+    }
+
+    private static final class CatalogBatch {
+
+        private final List<Value> rows = new ArrayList<>();
+        private int next;
+
+        private CatalogBatch(int next) {
+            this.next = next;
+        }
+    }
+
+    /** 读取 NEI 为面板加载的全列表和可见性过滤器，跳过搜索词以覆盖所有分页。 */
+    private static final class NeiCatalog {
+
+        private final List<ItemStack> items;
+        private final List<ItemFilter> filters = new ArrayList<>();
+
+        private NeiCatalog() throws IOException {
+            items = ItemList.items;
+            if (!ItemList.loadFinished || items == null || items.isEmpty()) {
+                throw new IOException("NEI 列表尚未就绪或为空，请打开背包等待加载后重试。");
+            }
+            // NEI 通过替换 ItemList.items 发布新列表，固定引用即可避免处理中途改换数据源。
+            for (ItemFilter.ItemFilterProvider provider : ItemList.itemFilterers) {
+                if (provider instanceof SearchField) continue;
+                ItemFilter filter = provider.getFilter();
+                if (filter != null) filters.add(filter);
+            }
+        }
+    }
+
+    private static String catalogIdentifier(Value value) {
+        if (value.fluid) return identifier(value.label, "Fluid");
+        // 激光仓沿用技能示例及 HatchList 命名，电流紧随 Hatch，等级放在末尾。
+        Matcher laser = laserHatchName.matcher(value.label);
+        if (laser.matches()) {
+            String tier = laser.group(1);
+            String amperage = laser.group(2)
+                .replace(",", "");
+            // UXV 的这两个字段沿用技能示例和 HatchList 已有的数字拼写，以便直接对照。
+            if ("UXV".equals(tier) && "16777216".equals(amperage)
+                && "gregtech".equals(value.key.mod)
+                && "gt.blockmachines".equals(value.key.name)) {
+                amperage = "1677216";
+            }
+            return "Laser_" + laser.group(3) + "_Hatch" + amperage + "_" + tier;
+        }
+        return asciiIdentifier(value.label, "Item");
     }
 
     /** 分批列举所有候选项，避免一次刷满聊天记录。 */
@@ -581,7 +972,7 @@ public final class ExportTool extends CommandBase {
             });
         }
 
-        /** 写入完成后再替换同名文件，失败时保留上一次成功的导出。 */
+        /** 写完配方正文后已知实际引用的类型，再补写 import。正文落盘，超大 NEI 页面也无需驻留在内存。 */
         private String writeFile() throws Exception {
             String safePage = page.replaceAll("[\\x00-\\x1f<>:\"/\\\\|?*]", "_");
             if (safePage.length() > 160) {
@@ -591,40 +982,26 @@ public final class ExportTool extends CommandBase {
             Path target = directory.resolve(safePage + suffix + ".txt");
             Files.createDirectories(directory);
             Path part = Files.createTempFile(directory, "nei-export-", ".tmp");
-            int count = 0;
             List<String> notes = new ArrayList<>();
             try {
-                // 首次运行 RecipeExport 时才加载已有常量，之后复用索引。
-                EnumIndex index = recipes ? getEnumIndex() : null;
-                try (BufferedWriter writer = Files.newBufferedWriter(part, StandardCharsets.UTF_8)) {
-                    writeHeader(writer, page, recipes);
-                    if (index != null && index.problemCount > 0) {
-                        notes.add("EnumList 有 " + index.problemCount + " 个读取异常，相关条目使用注册名表达式；详情见日志。");
-                    }
-                    Names typeNames = new Names();
-                    if (!recipes) {
-                        typeNames.reserve(identifier(page, "NeiPage") + dataCommand);
-                        for (String type : Arrays
-                            .asList("ItemStack", "FluidStack", "ItemUtils", "FluidRegistry", "Mods", "String")) {
-                            typeNames.reserve(type);
+                // 客户端缓存真实物品身份。短类名和导入列表必须按导出文件单独分配。
+                RecipeReferences references = recipes
+                    ? new RecipeReferences(getEnumIndex(), exportClassName(page, true))
+                    : null;
+                Path body = recipes ? Files.createTempFile(directory, "nei-recipe-body-", ".tmp") : part;
+                int count;
+                try {
+                    count = writeBody(body, references, notes);
+                    if (recipes) {
+                        try (BufferedWriter writer = Files.newBufferedWriter(part, StandardCharsets.UTF_8)) {
+                            writeHeader(writer, page, references);
+                        }
+                        try (OutputStream output = Files.newOutputStream(part, StandardOpenOption.APPEND)) {
+                            Files.copy(body, output);
                         }
                     }
-                    for (PageHandler handler : handlers) {
-                        try {
-                            assertWorld(client, sender);
-                            writer.write(
-                                "\n// NEI handler: " + comment(handler.id) + " / " + comment(handler.overlay) + "\n");
-                            count += exportHandler(writer, handler, index, typeNames, notes);
-                        } catch (IOException | InterruptedException error) {
-                            throw error;
-                        } catch (Exception | LinkageError error) {
-                            notes.add(handler.id + " 的部分或全部条目读取失败：" + error);
-                            MyMod.LOG.warn("Could not read NEI handler {}", handler.id, error);
-                        }
-                    }
-                    writer.write("\n// 已写入条目数：" + count + "\n");
-                    for (String note : notes) writer.write("// " + comment(note) + "\n");
-                    writeFooter(writer, recipes);
+                } finally {
+                    if (recipes) Files.deleteIfExists(body);
                 }
                 assertWorld(client, sender);
                 try {
@@ -638,8 +1015,42 @@ public final class ExportTool extends CommandBase {
             }
         }
 
-        /** 优先读取具有完整模型的页面；普通页面依次读取 NEI 定义的槽位。 */
-        private int exportHandler(BufferedWriter writer, PageHandler handler, EnumIndex index, Names typeNames,
+        private int writeBody(Path path, RecipeReferences references, List<String> notes) throws Exception {
+            int count = 0;
+            try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                if (!recipes) writeHeader(writer, page, null);
+                if (references != null && references.index.problemCount > 0) {
+                    notes.add("EnumList 有 " + references.index.problemCount + " 个读取异常，相关条目使用注册名表达式；详情见日志。");
+                }
+                Names typeNames = recipes ? new Names() : new Names(modConstantNames);
+                if (!recipes) {
+                    typeNames.reserve(exportClassName(page, false));
+                    for (String type : Arrays
+                        .asList("ItemStack", "FluidStack", "ItemUtils", "FluidRegistry", "Mods", "String")) {
+                        typeNames.reserve(type);
+                    }
+                }
+                for (PageHandler handler : handlers) {
+                    try {
+                        assertWorld(client, sender);
+                        writer.write(
+                            "\n// NEI handler: " + comment(handler.id) + " / " + comment(handler.overlay) + "\n");
+                        count += exportHandler(writer, handler, references, typeNames, notes);
+                    } catch (IOException | InterruptedException error) {
+                        throw error;
+                    } catch (Exception | LinkageError error) {
+                        notes.add(handler.id + " 的部分或全部条目读取失败：" + error);
+                        MyMod.LOG.warn("Could not read NEI handler {}", handler.id, error);
+                    }
+                }
+                writer.write("\n// 已写入条目数：" + count + "\n");
+                for (String note : notes) writer.write("// " + comment(note) + "\n");
+                writer.write("}\n");
+            }
+            return count;
+        }
+
+        private int exportHandler(BufferedWriter writer, PageHandler handler, RecipeReferences index, Names typeNames,
             List<String> notes) throws Exception {
             IRecipeHandler prototype = handler.sample();
             if (prototype instanceof GTNEIDefaultHandler) {
@@ -699,7 +1110,7 @@ public final class ExportTool extends CommandBase {
         }
 
         /** 限制 serial handler 在单个客户端 tick 中读取的条数和时间。 */
-        private int writeRows(BufferedWriter writer, PageHandler source, IRecipeHandler loaded, EnumIndex index,
+        private int writeRows(BufferedWriter writer, PageHandler source, IRecipeHandler loaded, RecipeReferences index,
             Names typeNames, List<String> notes) throws Exception {
             int size = runQuery(source.serial, loaded::numRecipes);
             int written = 0;
@@ -728,7 +1139,7 @@ public final class ExportTool extends CommandBase {
         }
 
         /** 兼容只支持单个物品查询的 handler，按完整槽位数据去重。 */
-        private int writeLookupRows(BufferedWriter writer, PageHandler source, EnumIndex index, Names typeNames,
+        private int writeLookupRows(BufferedWriter writer, PageHandler source, RecipeReferences index, Names typeNames,
             List<String> notes) throws Exception {
             Set<List<Slot>> seen = new HashSet<>();
             int failures = 0;
@@ -767,7 +1178,8 @@ public final class ExportTool extends CommandBase {
             return seen.size();
         }
 
-        private void writeRow(BufferedWriter writer, Row row, EnumIndex index, Names typeNames) throws IOException {
+        private void writeRow(BufferedWriter writer, Row row, RecipeReferences index, Names typeNames)
+            throws IOException {
             if (recipes) writeRecipe(writer, row, null, null, index, typeNames);
             else writeDataRow(writer, row, typeNames);
         }
@@ -1199,7 +1611,7 @@ public final class ExportTool extends CommandBase {
     /** 普通页每条 recipe 一组字段，字段名从英文物品或流体名称生成。 */
     private static void writeDataRow(BufferedWriter writer, Row row, Names typeNames) throws IOException {
         writer.write("\n    public static final class " + typeNames.claim(identifier(row.name, "Entry")) + " {\n");
-        Names names = new Names();
+        Names names = new Names(modConstantNames);
         for (Role role : Role.values()) {
             for (boolean fluid : new boolean[] { false, true }) {
                 String type = fluid ? "FluidStack" : "ItemStack";
@@ -1237,7 +1649,7 @@ public final class ExportTool extends CommandBase {
             row.fields.forEach((form, values) -> schema.merge(form, values.size() > 1, (left, right) -> left || right));
         }
         Map<Form, String> names = new LinkedHashMap<>();
-        Names fields = new Names();
+        Names fields = new Names(modConstantNames);
         for (Form form : schema.keySet()) names.put(form, fields.claim(identifier(form.name, "Form")));
         for (DiagramRow row : rows) {
             writer
@@ -1268,7 +1680,7 @@ public final class ExportTool extends CommandBase {
             .write("        public static final " + type + (array ? "[] " : " ") + name + " = " + initializer + ";\n");
     }
 
-    private static void writeDiagramComments(BufferedWriter writer, DiagramRow row, EnumIndex index)
+    private static void writeDiagramComments(BufferedWriter writer, DiagramRow row, RecipeReferences index)
         throws IOException {
         writer.write("\n// " + comment(row.title) + "\n");
         for (Map.Entry<Form, List<Value>> field : row.fields.entrySet()) {
@@ -1280,7 +1692,7 @@ public final class ExportTool extends CommandBase {
     }
 
     /** 每个条目生成独立的 Builder 方法，避免超大页面合成一个超过 JVM 限制的方法。 */
-    private static void writeRecipe(BufferedWriter writer, Row row, GTRecipe recipe, String map, EnumIndex index,
+    private static void writeRecipe(BufferedWriter writer, Row row, GTRecipe recipe, String map, RecipeReferences index,
         Names methods) throws IOException {
         String method = "recipe" + (methods.used.size() + 1);
         StringBuilder code = new StringBuilder("\n    // ").append(comment(row.name))
@@ -1332,7 +1744,7 @@ public final class ExportTool extends CommandBase {
     }
 
     /** 把同一原料槽的替代品打包给 GT 对应的 Object[] 重载，并保留独立输入或输出概率。 */
-    private static void appendSlots(StringBuilder builder, Row row, Role role, boolean fluid, EnumIndex index) {
+    private static void appendSlots(StringBuilder builder, Row row, Role role, boolean fluid, RecipeReferences index) {
         boolean inputs = role == Role.Input;
         String prefix = fluid ? "fluid" : "item";
         String operation = prefix + (inputs ? "Inputs" : "Outputs");
@@ -1346,7 +1758,7 @@ public final class ExportTool extends CommandBase {
             List<Value> options = new ArrayList<>();
             for (Value value : slot.values) if (value.fluid == fluid) options.add(value);
             Value first = options.get(0);
-            String expression = expression(first, first.amount, index);
+            String expression;
             if (inputs && slot.ore != null) {
                 alternatives = true;
                 expression = "new OreDictItemStack(" + quote(slot.ore) + ", " + first.amount + ")";
@@ -1354,6 +1766,8 @@ public final class ExportTool extends CommandBase {
                 alternatives = true;
                 String list = String.join(", ", recipeValues(options, index));
                 expression = fluid ? "new SubstituteFluidStack(" + list + ")" : "new ItemStack[] { " + list + " }";
+            } else {
+                expression = expression(first, first.amount, index);
             }
             values.add(expression);
             chances.add(Integer.toString(slot.chance));
@@ -1375,7 +1789,7 @@ public final class ExportTool extends CommandBase {
 
     /** GT 原始配方还提供耗时、EU/t、特殊槽、分类与元数据。 */
     private static void appendNativeFields(StringBuilder notes, StringBuilder builder, GTRecipe recipe,
-        EnumIndex index) {
+        RecipeReferences index) {
         if (recipe.mEUt != -1) chain(builder, "eut", Integer.toString(recipe.mEUt));
         else notes.append("    // 原始 EU/t = -1，Builder 将它作为未设定值。\n");
         if (recipe.mDuration != -1) chain(builder, "duration", Integer.toString(recipe.mDuration));
@@ -1408,7 +1822,7 @@ public final class ExportTool extends CommandBase {
         if (recipe.getMetadataStorage() == null) return;
         for (Map.Entry<RecipeMetadataKey<?>, Object> entry : recipe.getMetadataStorage()
             .getEntries()) {
-            String key = index.metadata.get(entry.getKey());
+            String key = index.index.metadata.get(entry.getKey());
             String value = javaValue(entry.getValue(), index);
             if (key != null && value != null) chain(builder, "metadata", key + ", " + value);
             else notes.append("    // 需按插件 API 还原 metadata ")
@@ -1428,7 +1842,7 @@ public final class ExportTool extends CommandBase {
     }
 
     /** 结构稳定的 metadata 可直接还原，插件自定义对象在输出中保留文字描述。 */
-    private static String javaValue(Object source, EnumIndex index) {
+    private static String javaValue(Object source, RecipeReferences index) {
         if (source == null) return "null";
         if (source instanceof String) return quote((String) source);
         if (source instanceof Integer || source instanceof Boolean) return source.toString();
@@ -1451,25 +1865,27 @@ public final class ExportTool extends CommandBase {
         return null;
     }
 
-    private static List<String> recipeValues(List<Value> values, EnumIndex index) {
+    private static List<String> recipeValues(List<Value> values, RecipeReferences index) {
         List<String> result = new ArrayList<>(values.size());
         for (Value value : values) result.add(expression(value, value.amount, index));
         return result;
     }
 
     /** 变量表达式总是构造副本；注册名回退使用两个技能中约定的获取 API。 */
-    private static String expression(Value value, int amount, EnumIndex index) {
+    private static String expression(Value value, int amount, RecipeReferences index) {
         StackKey key = value.key;
-        String reference = index == null ? null : index.stacks.get(key);
+        String reference = index == null ? null : index.stack(value);
         if (reference != null) {
-            return (value.fluid ? "GTUtility.copyAmount(" : "withItemAmount(") + amount + ", " + reference + ")";
+            if (value.fluid) return "GTUtility.copyAmount(" + amount + ", " + reference + ")";
+            return itemAmount(reference + ".copy()", amount);
         }
         if (value.fluid) {
             String base = "FluidRegistry.getFluidStack(" + quote(key.name) + ", " + amount + ")";
             return attachTag(base, key.tag, true);
         }
         String mod = modNames.get(key.mod);
-        String modArgument = mod == null ? quote(key.mod) : "Mods." + mod + ".ID";
+        // 文件头静态导入 Mods 常量，模板字段可直接使用 GregTech.ID 等短引用。
+        String modArgument = mod == null ? quote(key.mod) : mod + ".ID";
         boolean resize = amount < 0 || amount > 64;
         String item = "getModItem(" + modArgument
             + ", "
@@ -1480,7 +1896,13 @@ public final class ExportTool extends CommandBase {
             + (key.meta == 0 ? "" : ", " + key.meta)
             + ")";
         item = attachTag(item, key.tag, false);
-        return resize ? "withItemAmount(" + amount + ", " + item + ")" : item;
+        return resize ? itemAmount(item, amount) : item;
+    }
+
+    /** 使用仓库的数量工具。它会忽略负数，所以先取一份再用 GT 的乘法保留原始负数量。 */
+    private static String itemAmount(String stack, int amount) {
+        if (amount >= 0) return "setStackSize(" + stack + ", " + amount + ")";
+        return "GTUtility.mul(" + amount + ", setStackSize(" + stack + ", 1))";
     }
 
     /** 将完整 SNBT 作为获取堆栈时的文本参数，物品和流体分别使用对应的 ItemUtils 方法。 */
@@ -1500,6 +1922,49 @@ public final class ExportTool extends CommandBase {
             chunks.add(quote(snbt.substring(start, Math.min(snbt.length(), start + chunkSize))));
         }
         return "String.join(\"\", " + String.join(", ", chunks) + ")";
+    }
+
+    /** 每个配方文件记录用到的物品常量类型，写出显式 import 后只使用 ClassName.FIELD。 */
+    private static final class RecipeReferences {
+
+        private final EnumIndex index;
+        private final Map<String, String> itemImports = new TreeMap<>();
+        private final Set<String> reservedTypes = new HashSet<>(
+            Arrays.asList(
+                "ItemStack",
+                "FluidStack",
+                "FluidRegistry",
+                "ItemUtils",
+                "Mods",
+                "GTValues",
+                "OreDictItemStack",
+                "SubstituteFluidStack",
+                "RecipeCategory",
+                "RecipeMap",
+                "GTRecipeBuilder",
+                "GTRecipeConstants",
+                "GTUtility",
+                "Object",
+                "String",
+                "EnumList"));
+
+        private RecipeReferences(EnumIndex index, String exportClass) {
+            this.index = index;
+            reservedTypes.add(exportClass);
+        }
+
+        private String stack(Value value) {
+            String reference = index.stacks.get(value.key);
+            if (reference == null || value.fluid) return reference;
+            int fieldStart = reference.lastIndexOf('.');
+            int classStart = reference.lastIndexOf('.', fieldStart - 1) + 1;
+            String owner = reference.substring(0, fieldStart);
+            String simpleName = reference.substring(classStart, fieldStart);
+            // Java 不能导入两个同名类型。冲突项沿用注册名及 NBT 构造堆栈，仍可独立编译。
+            if (reservedTypes.contains(simpleName) || modConstantNames.contains(simpleName)) return null;
+            String previousOwner = itemImports.putIfAbsent(simpleName, owner);
+            return previousOwner == null || previousOwner.equals(owner) ? reference.substring(classStart) : null;
+        }
     }
 
     /** 延迟扫描当前 Mod 的编译目录或安装 JAR，结果整个客户端进程只构建一次。 */
@@ -1605,8 +2070,12 @@ public final class ExportTool extends CommandBase {
 
     /** 输出按技能约定的命名；诸如 1,4-Butanediol 的前导数字移到字段名尾部。 */
     private static String identifier(String label, String fallback) {
-        String safe = clean(label).replaceAll("(?<=[A-Za-z])['’](?=[sS]\\b)", "")
-            .replaceAll("[^A-Za-z0-9]+", "_")
+        return asciiIdentifier(clean(label).replaceAll("(?<=[A-Za-z])['’](?=[sS]\\b)", ""), fallback);
+    }
+
+    /** 合并连续分隔符，保留单词大小写，并把连续的前导数字词移至末尾。 */
+    private static String asciiIdentifier(String label, String fallback) {
+        String safe = label.replaceAll("[^A-Za-z0-9]+", "_")
             .replaceAll("^_+|_+$", "");
         if (safe.isEmpty()) return fallback;
         String[] words = safe.split("_");
@@ -1625,18 +2094,28 @@ public final class ExportTool extends CommandBase {
 
         private final Set<String> used = new HashSet<>();
         private final Map<String, Integer> nextSuffix = new HashMap<>();
+        private final Set<String> reserved;
+
+        private Names() {
+            this(Collections.emptySet());
+        }
+
+        private Names(Set<String> reserved) {
+            // 物品字段和嵌套类须避开静态导入的 Mod 常量，例如 GregTech。
+            this.reserved = reserved;
+        }
 
         private void reserve(String name) {
             used.add(name);
         }
 
         private String claim(String base) {
-            if (used.add(base)) return base;
+            if (!reserved.contains(base) && used.add(base)) return base;
             int suffix = nextSuffix.getOrDefault(base, 2);
             String candidate;
             do {
                 candidate = base + "_" + suffix++;
-            } while (!used.add(candidate));
+            } while (reserved.contains(candidate) || !used.add(candidate));
             nextSuffix.put(base, suffix);
             return candidate;
         }
@@ -1688,17 +2167,24 @@ public final class ExportTool extends CommandBase {
             .toString();
     }
 
-    private static void writeHeader(BufferedWriter writer, String page, boolean recipes) throws IOException {
+    private static String exportClassName(String page, boolean recipes) {
+        return identifier(page, "NeiPage") + (recipes ? recipeCommand : dataCommand);
+    }
+
+    private static void writeHeader(BufferedWriter writer, String page, RecipeReferences references)
+        throws IOException {
         writer.write(
             "// NEI 页面：" + comment(page)
                 + "\n"
-                + "import static gregtech.api.util.GTModHandler.getModItem;\n\n"
+                + "import static gregtech.api.enums.Mods.*;\n"
+                + "import static gregtech.api.util.GTModHandler.getModItem;\n"
+                + (references == null ? "" : "import static util.Utils.setStackSize;\n")
+                + "\n"
                 + "import net.minecraft.item.ItemStack;\n"
                 + "import net.minecraftforge.fluids.FluidRegistry;\n"
                 + "import net.minecraftforge.fluids.FluidStack;\n"
-                + "import gregtech.api.enums.Mods;\n"
                 + "import util.ItemUtils;\n");
-        if (recipes) {
+        if (references != null) {
             writer.write(
                 "import gregtech.api.enums.GTValues;\n" + "import gregtech.api.objects.OreDictItemStack;\n"
                     + "import gregtech.api.objects.SubstituteFluidStack;\n"
@@ -1707,22 +2193,8 @@ public final class ExportTool extends CommandBase {
                     + "import gregtech.api.util.GTRecipeBuilder;\n"
                     + "import gregtech.api.util.GTRecipeConstants;\n"
                     + "import gregtech.api.util.GTUtility;\n");
+            for (String owner : references.itemImports.values()) writer.write("import " + owner + ";\n");
         }
-        writer.write(
-            "\npublic final class " + identifier(page, "NeiPage") + (recipes ? recipeCommand : dataCommand) + " {\n");
-    }
-
-    private static void writeFooter(BufferedWriter writer, boolean recipes) throws IOException {
-        if (recipes) {
-            writer.write(
-                "\n    /** 保留精确数量，并复制 EnumList 中的共享 ItemStack。 */\n"
-                    + "    private static ItemStack withItemAmount(int amount, ItemStack stack) {\n"
-                    + "        if (stack == null) return null;\n"
-                    + "        ItemStack result = stack.copy();\n"
-                    + "        result.stackSize = amount;\n"
-                    + "        return result;\n"
-                    + "    }\n");
-        }
-        writer.write("}\n");
+        writer.write("\npublic final class " + exportClassName(page, references != null) + " {\n");
     }
 }

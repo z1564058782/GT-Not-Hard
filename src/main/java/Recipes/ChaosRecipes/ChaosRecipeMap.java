@@ -112,6 +112,16 @@ public class ChaosRecipeMap {
         .neiTransferRect(80, 10, 20, 16)
         .build();
 
+    public static final RecipeMap<RecipeMapBackend> XtremeCraftingRecipes = RecipeMapBuilder
+        .of("Chaos of Xtreme Crafting", RecipeMapBackend::new)
+        .maxIO(16, 1, 4, 0)
+        .minInputs(1, 0)
+        .neiTransferRect(88, 8, 18, 72)
+        .neiTransferRect(124, 8, 18, 72)
+        .neiTransferRect(142, 26, 18, 18)
+        .frontend(AssemblyLineFrontend::new)
+        .build();
+
     public static final RecipeMap<RecipeMapBackend> ZhuHaiFisheryRecipes = RecipeMapBuilder
         .of("Chaos of ZhuHai Fishery")
         .maxIO(1, 25, 0, 0)

@@ -289,9 +289,9 @@ public class FineWireList {
     public static final ItemStack Fine_Conductive_Iron_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19369);
     public static final ItemStack Fine_Tungstencarbide_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19370);
     public static final ItemStack Fine_Vanadiumsteel_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19371);
-    public static final ItemStack Fine_HSSG_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19372);
-    public static final ItemStack Fine_HSSE_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19373);
-    public static final ItemStack Fine_HSSS_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19374);
+    public static final ItemStack Fine_HSS_G_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19372);
+    public static final ItemStack Fine_HSS_E_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19373);
+    public static final ItemStack Fine_HSS_S_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19374);
     public static final ItemStack Fine_Pulsating_Iron_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19378);
     public static final ItemStack Fine_Enderium_Base_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19380);
     public static final ItemStack Fine_Redstone_Alloy_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19381);
@@ -329,6 +329,7 @@ public class FineWireList {
         "gt.metaitem.02",
         1L,
         19583);
+    public static final ItemStack Fine_White_Dwarf_Matter_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19585);
     public static final ItemStack Fine_Black_Dwarf_Matter_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19586);
     public static final ItemStack Fine_Endium_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19770);
     public static final ItemStack Fine_Deep_Iron_Wire = getModItem(GregTech.ID, "gt.metaitem.02", 1L, 19829);
@@ -392,24 +393,23 @@ public class FineWireList {
         "gt.metaitem.02",
         1L,
         19992);
-    public static final ItemStack Glass_Fiber = getModItem(GregTech.ID, "gt.metaitem.03", 1L, 32021);
-    public static final ItemStack Fine_Zirconium_Wire = getModItem(GTPlusPlus.ID, "itemFineWireZirconium", 1L);
-    public static final ItemStack Fine_Grisium_Wire = getModItem(GTPlusPlus.ID, "itemFineWireGrisium", 1L);
     public static final ItemStack Fine_Babbit_Alloy_Wire = getModItem(GTPlusPlus.ID, "itemFineWireBabbitAlloy", 1L);
-    public static final ItemStack Fine_Koboldite_Wire = getModItem(GTPlusPlus.ID, "itemFineWireKoboldite", 1L);
-    public static final ItemStack Fine_HG_1223_Wire = getModItem(GTPlusPlus.ID, "itemFineWireHG1223", 1L);
-    public static final ItemStack Fine_Quantum_Wire = getModItem(GTPlusPlus.ID, "itemFineWireQuantum", 1L);
-    public static final ItemStack Fine_Hypogen_Wire = getModItem(GTPlusPlus.ID, "itemFineWireHypogen", 1L);
+    public static final ItemStack Fine_Celestial_Tungsten_Wire = getModItem(
+        GTPlusPlus.ID,
+        "itemFineWireCelestialTungsten",
+        1L);
     public static final ItemStack Fine_Chromatic_Glass_Wire = getModItem(
         GTPlusPlus.ID,
         "itemFineWireChromaticGlass",
         1L);
     public static final ItemStack Fine_Dragonblood_Wire = getModItem(GTPlusPlus.ID, "itemFineWireDragonblood", 1L);
-    public static final ItemStack Fine_Celestial_Tungsten_Wire = getModItem(
-        GTPlusPlus.ID,
-        "itemFineWireCelestialTungsten",
-        1L);
+    public static final ItemStack Fine_Grisium_Wire = getModItem(GTPlusPlus.ID, "itemFineWireGrisium", 1L);
+    public static final ItemStack Fine_HG_1223_Wire = getModItem(GTPlusPlus.ID, "itemFineWireHG1223", 1L);
+    public static final ItemStack Fine_Hypogen_Wire = getModItem(GTPlusPlus.ID, "itemFineWireHypogen", 1L);
+    public static final ItemStack Fine_Koboldite_Wire = getModItem(GTPlusPlus.ID, "itemFineWireKoboldite", 1L);
+    public static final ItemStack Fine_Quantum_Wire = getModItem(GTPlusPlus.ID, "itemFineWireQuantum", 1L);
     public static final ItemStack Fine_Rhugnor_Wire = getModItem(GTPlusPlus.ID, "itemFineWireRhugnor", 1L);
+    public static final ItemStack Fine_Zirconium_Wire = getModItem(GTPlusPlus.ID, "itemFineWireZirconium", 1L);
 
     public static final ItemStack[] FineWire_List = new ItemStack[] { Fine_Ruthenium_Wire, Fine_Rhodium_Wire,
         Fine_Rhodium_Plated_Palladium_Wire, Fine_Tiberium_Wire, Fine_Ruridit_Wire,
@@ -449,23 +449,23 @@ public class FineWireList {
         Fine_Yttrium_Barium_Cuprate_Wire, Fine_Niobium_Nitride_Wire, Fine_Niobium_Titanium_Wire,
         Fine_Chromium_Dioxide_Wire, Fine_Knightmetal_Wire, Fine_Tin_Alloy_Wire, Fine_Dark_Steel_Wire,
         Fine_Electrical_Steel_Wire, Fine_Energetic_Alloy_Wire, Fine_Vibrant_Alloy_Wire, Fine_Shadow_Metal_Wire,
-        Fine_Conductive_Iron_Wire, Fine_Tungstencarbide_Wire, Fine_Vanadiumsteel_Wire, Fine_HSSG_Wire, Fine_HSSE_Wire,
-        Fine_HSSS_Wire, Fine_Pulsating_Iron_Wire, Fine_Enderium_Base_Wire, Fine_Redstone_Alloy_Wire, Fine_Ardite_Wire,
+        Fine_Conductive_Iron_Wire, Fine_Tungstencarbide_Wire, Fine_Vanadiumsteel_Wire, Fine_HSS_G_Wire, Fine_HSS_E_Wire,
+        Fine_HSS_S_Wire, Fine_Pulsating_Iron_Wire, Fine_Enderium_Base_Wire, Fine_Redstone_Alloy_Wire, Fine_Ardite_Wire,
         Fine_Manyullyn_Wire, Fine_Black_Plutonium_Wire, Fine_Quantium_Wire, Fine_Infinity_Catalyst_Wire,
         Fine_Bedrockium_Wire, Fine_Infinity_Wire, Fine_Magnetic_Samarium_Wire, Fine_Obzinite_Wire, Fine_End_Steel_Wire,
         Fine_Clay_Compound_Wire, Fine_Crystalline_Alloy_Wire, Fine_Melodic_Alloy_Wire, Fine_Stellar_Alloy_Wire,
         Fine_Crystalline_Pink_Slime_Wire, Fine_Energetic_Silver_Wire, Fine_Vivid_Alloy_Wire, Fine_Alduorite_Wire,
         Fine_Rubracium_Wire, Fine_Vulcanite_Wire, Fine_Force_Wire, Fine_Vinteum_Wire, Fine_TPV_Alloy_Wire,
         Fine_Transcendent_Metal_Wire, Fine_Enriched_Holmium_Wire,
-        Fine_Magnetohydrodynamically_Constrained_Star_Matter_Wire, Fine_Black_Dwarf_Matter_Wire, Fine_Endium_Wire,
-        Fine_Deep_Iron_Wire, Fine_Trinium_Wire, Fine_Desh_Wire, Fine_Chrysotile_Wire, Fine_Realgar_Wire,
-        Fine_Vyroxeres_Wire, Fine_Ceruclase_Wire, Fine_Tartarite_Wire, Fine_Orichalcum_Wire, Fine_Void_Metal_Wire,
-        Fine_Superconductor_Base_UEV_Wire, Fine_Draconium_Wire, Fine_Awakened_Draconium_Wire,
-        Fine_Blood_Infused_Iron_Wire, Fine_Ichorium_Wire, Fine_Cosmic_Neutronium_Wire, Fine_Flerovium_Wire,
-        Fine_Superconductor_Base_UHV_Wire, Fine_Superconductor_Base_UV_Wire, Fine_Superconductor_Base_MV_Wire,
-        Fine_Superconductor_Base_HV_Wire, Fine_Superconductor_Base_EV_Wire, Fine_Superconductor_Base_IV_Wire,
-        Fine_Superconductor_Base_LuV_Wire, Fine_Superconductor_Base_ZPM_Wire, Glass_Fiber, Fine_Zirconium_Wire,
-        Fine_Grisium_Wire, Fine_Babbit_Alloy_Wire, Fine_Koboldite_Wire, Fine_HG_1223_Wire, Fine_Quantum_Wire,
-        Fine_Hypogen_Wire, Fine_Chromatic_Glass_Wire, Fine_Dragonblood_Wire, Fine_Celestial_Tungsten_Wire,
-        Fine_Rhugnor_Wire };
+        Fine_Magnetohydrodynamically_Constrained_Star_Matter_Wire, Fine_White_Dwarf_Matter_Wire,
+        Fine_Black_Dwarf_Matter_Wire, Fine_Endium_Wire, Fine_Deep_Iron_Wire, Fine_Trinium_Wire, Fine_Desh_Wire,
+        Fine_Chrysotile_Wire, Fine_Realgar_Wire, Fine_Vyroxeres_Wire, Fine_Ceruclase_Wire, Fine_Tartarite_Wire,
+        Fine_Orichalcum_Wire, Fine_Void_Metal_Wire, Fine_Superconductor_Base_UEV_Wire, Fine_Draconium_Wire,
+        Fine_Awakened_Draconium_Wire, Fine_Blood_Infused_Iron_Wire, Fine_Ichorium_Wire, Fine_Cosmic_Neutronium_Wire,
+        Fine_Flerovium_Wire, Fine_Superconductor_Base_UHV_Wire, Fine_Superconductor_Base_UV_Wire,
+        Fine_Superconductor_Base_MV_Wire, Fine_Superconductor_Base_HV_Wire, Fine_Superconductor_Base_EV_Wire,
+        Fine_Superconductor_Base_IV_Wire, Fine_Superconductor_Base_LuV_Wire, Fine_Superconductor_Base_ZPM_Wire,
+        Fine_Zirconium_Wire, Fine_Grisium_Wire, Fine_Babbit_Alloy_Wire, Fine_Koboldite_Wire, Fine_HG_1223_Wire,
+        Fine_Quantum_Wire, Fine_Hypogen_Wire, Fine_Chromatic_Glass_Wire, Fine_Dragonblood_Wire,
+        Fine_Celestial_Tungsten_Wire, Fine_Rhugnor_Wire };
 }
