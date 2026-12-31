@@ -634,6 +634,10 @@ public class GTItemList {
     public static final ItemStack Samarium_Electromagnet = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32348);
     public static final ItemStack Tengam_Electromagnet = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32349);
 
+    public static final ItemStack Infinite_Spray_Can_Solvent = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32468);
+    public static final ItemStack Chaos_Locator = getModItem(GregTech.ID, "gt.Item_Chaos_Locator", 1L);
+    public static final ItemStack Giga_Chad_Token = getModItem(GregTech.ID, "gt.metaitem.01", 1L, 32416);
+
     public static final ItemStack[] GTItem_List = new ItemStack[] {
         // Coil
         Ultra_Low_Voltage_Coil, Low_Voltage_Coil, Medium_Voltage_Coil, High_Voltage_Coil, Extreme_Voltage_Coil,

@@ -2,6 +2,7 @@ package machines;
 
 import static Recipes.ChaosRecipes.ChaosOreRecipes.addFakeChaosOreRecipes;
 import static Recipes.ChaosRecipes.ChaosRecipeMap.AssemblyLineNormalRecipe;
+import static Recipes.ChaosRecipes.ChaosRecipeMap.XtremeCraftingRecipes;
 import static Recipes.ChaosRecipes.ChaosRecipeMap.ZhuHaiFisheryRecipes;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
@@ -22,7 +23,6 @@ import static gregtech.api.enums.Textures.BlockIcons.casingTexturePages;
 import static gregtech.api.enums.Textures.BlockIcons.getCasingTextureForId;
 import static gregtech.api.enums.Textures.BlockIcons.getTextureIndex;
 import static gregtech.api.metatileentity.implementations.MTEBasicMachine.isValidForLowGravity;
-import static gregtech.api.recipe.RecipeMaps.scannerFakeRecipes;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static gregtech.common.misc.WirelessNetworkManager.addEUToGlobalEnergyMap;
 
@@ -111,7 +111,6 @@ import hatch.SuperInputProcessing;
 import hatch.SuperOutputRouting;
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
-import tectech.recipe.TecTechRecipeMaps;
 import util.ChaosManager;
 
 public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISurvivalConstructable {
@@ -692,8 +691,8 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
     }
 
     // === 多类型机器配方列表 ===
-    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513,
-        15544, 15548, 15550, 15564, 31021, 32018 };
+    private static final Integer[] specialMachine = { 358, 995, 1170, 3006, 3008, 12735, 13532, 14201, 15513, 15544,
+        15548, 15550, 15564, 31021, 31091, 32018 };
 
     private boolean getSpecialMachine() {
         try {
@@ -856,6 +855,9 @@ public class Chaos extends MTEExtendedPowerMultiBlockBase<Chaos> implements ISur
             }
             case 31021 -> {
                 return Dangote_Distillus_Mode_Recipes[Math.min(mode, 1)];
+            }
+            case 31091 -> {
+                return XtremeCraftingRecipes;
             }
             case 32018 -> {
                 return Precise_Auto_Assembler_MT_3662_Mode_Recipes[Math.min(mode, 1)];

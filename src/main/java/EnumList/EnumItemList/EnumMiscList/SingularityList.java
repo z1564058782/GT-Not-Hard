@@ -463,6 +463,11 @@ public class SingularityList {
         "universal.circuit2.singularity",
         1L,
         4);
+    public static final ItemStack Blank_Computational_Singularity = getModItem(
+        UniversalSingularities.ID,
+        "universal.circuit2.singularity",
+        1L,
+        6);
 
     public static final ItemStack[] Singularity_List = new ItemStack[] { Iron_Singularity, Golden_Singularity,
         Lapis_Singularity, Redstone_Singularity, Nether_Quartz_Singularity, Copper_Singularity, Tin_Singularity,

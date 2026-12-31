@@ -32,6 +32,7 @@ import Recipes.ChaosRecipes.ChaosOfMobRecipes;
 import Recipes.ChaosRecipes.ChaosOreRecipes;
 import Recipes.ChaosRecipes.ChaosReplicatorRecipes;
 import Recipes.ChaosRecipes.ChaosSpecialCompressRecipes;
+import Recipes.ChaosRecipes.ChaosXtremeCraftingRecipes;
 import Recipes.ChaosRecipes.ChaosZhuHaiRecipes;
 import Recipes.OriginGeneratorRecipes.OriginGeneratorRecipes_Solar;
 import Recipes.SingularityRecipes_Ecosystem.FakeSingularityEcosystemRecipes;
@@ -162,18 +163,19 @@ public class MyMod {
             LargeAssemblyRecipeConfig.enableNormalRecipes,
             ChaosAssemblyLine_MachineRecipe_Normal::addChaosAssemblyLine_MachineRecipe_Normal);
 
-        ChaosReplicatorRecipes.addReplicatorRecipes_Item();
-        ChaosReplicatorRecipes.addReplicatorRecipes_Fluid();
+        ChaosAntimatterRecipes.addAntimatterRecipes();
+        ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes();
         ChaosExoticRecipes.addExoticRecipes_DegenerateQuarkGluon();
         ChaosExoticRecipes.addExoticRecipes_Magmatter();
-        ChaosAntimatterRecipes.addAntimatterRecipes();
-        ChaosOreRecipes.addChaosOreRecipes();
-        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_BHC();
-        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_HIP();
         ChaosOfMobRecipes.addChaosMobDropsRecipes();
         ChaosOfMobRecipes.addChaosMobSpawnRecipes();
+        ChaosOreRecipes.addChaosOreRecipes();
+        ChaosReplicatorRecipes.addReplicatorRecipes_Fluid();
+        ChaosReplicatorRecipes.addReplicatorRecipes_Item();
+        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_BHC();
+        ChaosSpecialCompressRecipes.addSpecialCompressRecipes_HIP();
+        ChaosXtremeCraftingRecipes.addChaosXtremeCraftingRecipes();
         ChaosZhuHaiRecipes.addChaosZhuHaiFisheryRecipes();
-        ChaosCircuitAssemblerRecipes.addChaosCircuitAssemblerRecipes();
 
         // OriginGeneratorRecipes
         // OriginGeneratorRecipes_Steam.addGeneratorRecipes_Steam();
@@ -327,8 +329,6 @@ public class MyMod {
         FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_GT_Machine();
         SingularityPachinkoRecipes.addPachinkoRecipes_Storage();
         FakeSingularityPachinkoRecipes.addFakePachinkoRecipes_Storage();
-
-        // ChaosXtremeCraftingRecipes.addChaosXtremeCraftingRecipes();
 
         // ChaosArcaneWorktableRecipes.addArcaneWorktableRecipes();
         // ChaosBloodMagicRecipes.addBloodMagicRecipes();

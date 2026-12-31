@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -24,6 +25,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.IntUnaryOperator;
+import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 import java.util.jar.JarFile;
 import java.util.stream.Stream;
 
@@ -34,12 +40,14 @@ import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.client.ClientCommandHandler;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import org.apache.logging.log4j.Logger;
@@ -226,6 +234,7 @@ public final class RecipeExport {
                         "FluidRegistry",
                         "ItemStack",
                         "FluidStack",
+                        "SubstituteFluidStack",
                         "String",
                         "Collections",
                         "ExportedRecipes",
@@ -353,83 +362,29 @@ public final class RecipeExport {
                 .append(comment(mapName))
                 .append("]\n");
             code.append("GTValues.RA.stdBuilder()\n");
-            List<String> items = new ArrayList<>();
-            List<Integer> inputChances = new ArrayList<>();
-            boolean itemAlternatives = false;
-            boolean largeInput = false;
-            ItemStack[][] alternatives = recipe instanceof GTRecipe.GTRecipe_WithAlt
-                ? ((GTRecipe.GTRecipe_WithAlt) recipe).mOreDictAlt
+            GTRecipe.GTRecipe_WithAlt extended = recipe instanceof GTRecipe.GTRecipe_WithAlt
+                ? (GTRecipe.GTRecipe_WithAlt) recipe
                 : null;
-            for (int i = 0; i < recipe.mInputs.length; i++) {
-                ItemStack input = recipe.mInputs[i];
-                List<String> slot = new ArrayList<>();
-                if (alternatives != null && i < alternatives.length && alternatives[i] != null) {
-                    for (ItemStack alternative : alternatives[i]) {
-                        if (alternative != null) {
-                            slot.add(item(alternative, enums));
-                            largeInput |= alternative.stackSize > 64;
-                        }
-                    }
-                }
-                if (slot.isEmpty() && input == null) continue;
-                if (slot.size() > 1) {
-                    itemAlternatives = true;
-                    items.add("new ItemStack[] { " + String.join(", ", slot) + " }");
-                } else {
-                    items.add(slot.isEmpty() ? item(input, enums) : slot.get(0));
-                }
-                largeInput |= input != null && input.stackSize > 64;
-                inputChances.add(recipe.getInputChance(i));
-            }
-            appendInputs(
+            appendItemSlots(
                 code,
-                itemAlternatives ? "itemInputs" : largeInput ? "itemInputsUnsafe" : "itemInputs",
-                items,
-                itemAlternatives);
-            appendChances(code, "inputChances", inputChances);
-
-            List<String> fluids = new ArrayList<>();
-            List<Integer> fluidInputChances = new ArrayList<>();
-            boolean fluidAlternatives = false;
-            for (int i = 0; i < recipe.mFluidInputs.length; i++) {
-                FluidStack input = recipe.mFluidInputs[i];
-                List<String> slot = new ArrayList<>();
-                if (recipe.mAltFluidInputs != null && i < recipe.mAltFluidInputs.length
-                    && recipe.mAltFluidInputs[i] != null) {
-                    for (FluidStack alternative : recipe.mAltFluidInputs[i]) {
-                        if (alternative != null) slot.add(fluid(alternative, enums));
-                    }
-                }
-                if (slot.isEmpty() && input == null) continue;
-                if (slot.size() > 1) {
-                    fluidAlternatives = true;
-                    fluids.add("new FluidStack[] { " + String.join(", ", slot) + " }");
-                } else {
-                    fluids.add(slot.isEmpty() ? fluid(input, enums) : slot.get(0));
-                }
-                fluidInputChances.add(recipe.getFluidInputChance(i));
-            }
-            appendInputs(code, "fluidInputs", fluids, fluidAlternatives);
-            appendChances(code, "fluidInputChances", fluidInputChances);
-
-            items.clear();
-            List<Integer> outputChances = new ArrayList<>();
-            for (int i = 0; i < recipe.mOutputs.length; i++) {
-                if (recipe.mOutputs[i] == null) continue;
-                items.add(item(recipe.mOutputs[i], enums));
-                outputChances.add(recipe.getOutputChance(i));
-            }
-            appendInputs(code, "itemOutputs", items, false);
-            appendChances(code, "outputChances", outputChances);
-            fluids.clear();
-            List<Integer> fluidOutputChances = new ArrayList<>();
-            for (int i = 0; i < recipe.mFluidOutputs.length; i++) {
-                if (recipe.mFluidOutputs[i] == null) continue;
-                fluids.add(fluid(recipe.mFluidOutputs[i], enums));
-                fluidOutputChances.add(recipe.getFluidOutputChance(i));
-            }
-            appendInputs(code, "fluidOutputs", fluids, false);
-            appendChances(code, "fluidOutputChances", fluidOutputChances);
+                recipeSlots(
+                    recipe.mInputs,
+                    extended == null ? null : extended.mOreDictAlt,
+                    extended == null ? null : extended.mOreDictIds,
+                    recipe::getInputChance),
+                enums,
+                true);
+            appendFluidSlots(
+                code,
+                recipeSlots(recipe.mFluidInputs, recipe.mAltFluidInputs, null, recipe::getFluidInputChance),
+                enums,
+                true);
+            appendItemSlots(code, recipeSlots(recipe.mOutputs, null, null, recipe::getOutputChance), enums, false);
+            appendFluidSlots(
+                code,
+                recipeSlots(recipe.mFluidOutputs, null, null, recipe::getFluidOutputChance),
+                enums,
+                false);
             if (recipe.isNBTSensitive) code.append("    .nbtSensitive()\n");
             boolean enumFormat = enums != null;
             code.append("    .eut(")
@@ -441,6 +396,160 @@ public final class RecipeExport {
             // 特殊槽、mSpecialValue、research/heat/gravity 等 metadata 均不序列化。
             code.append("    .addTo(");
             return code.toString();
+        }
+
+        /** 一个 Builder 参数对应一个槽位，保留同槽替代品的首选顺序和整槽概率。 */
+        private static final class RecipeSlot<T> {
+
+            private final List<T> choices;
+            private final int chance;
+            private final boolean oreDictionary;
+
+            private RecipeSlot(List<T> choices, int chance, boolean oreDictionary) {
+                this.choices = choices;
+                this.chance = chance;
+                this.oreDictionary = oreDictionary;
+            }
+
+            private T first() {
+                return choices.get(0);
+            }
+
+            private boolean hasAlternatives() {
+                return choices.size() > 1;
+            }
+
+            private boolean isFixed() {
+                return !hasAlternatives() && chance == 10000 && !oreDictionary;
+            }
+        }
+
+        private static <T> List<RecipeSlot<T>> recipeSlots(T[] stacks, T[][] alternatives, int[] oreIds,
+            IntUnaryOperator chance) {
+            List<RecipeSlot<T>> slots = new ArrayList<>();
+            for (int i = 0; i < stacks.length; i++) {
+                List<T> choices = new ArrayList<>();
+                if (alternatives != null && i < alternatives.length && alternatives[i] != null) {
+                    for (T alternative : alternatives[i]) if (alternative != null) choices.add(alternative);
+                }
+                if (choices.isEmpty() && stacks[i] != null) choices.add(stacks[i]);
+                if (choices.isEmpty()) continue;
+                boolean oreDictionary = oreIds != null && i < oreIds.length && oreIds[i] >= 0;
+                slots.add(new RecipeSlot<>(choices, chance.applyAsInt(i), oreDictionary));
+            }
+            return slots;
+        }
+
+        private static void appendItemSlots(StringBuilder code, List<RecipeSlot<ItemStack>> slots, EnumIndex enums,
+            boolean inputs) throws IOException {
+            if (enums != null) {
+                slots = sortAndMergeSlots(slots, RecipeSlot::hasAlternatives, slot -> {
+                    StackKey key = itemKey(slot.first());
+                    return key == null ? slot.first()
+                        .getUnlocalizedName() : recipeSortName(enums.items.get(key), false, key.name);
+                },
+                    slot -> slot.isFixed() ? itemKey(slot.first()) : null,
+                    slot -> slot.first().stackSize,
+                    (slot, amount) -> {
+                        ItemStack copy = slot.first()
+                            .copy();
+                        copy.stackSize = amount;
+                        return new RecipeSlot<>(Collections.singletonList(copy), slot.chance, false);
+                    });
+            }
+            List<String> values = new ArrayList<>();
+            List<Integer> chances = new ArrayList<>();
+            boolean alternatives = false;
+            boolean large = false;
+            for (RecipeSlot<ItemStack> slot : slots) {
+                List<String> choices = new ArrayList<>();
+                for (ItemStack stack : slot.choices) {
+                    choices.add(item(stack, enums));
+                    large |= stack.stackSize > 64;
+                }
+                boolean multiple = slot.hasAlternatives();
+                alternatives |= multiple;
+                values.add(multiple ? "new ItemStack[] { " + String.join(", ", choices) + " }" : choices.get(0));
+                chances.add(slot.chance);
+            }
+            String method = inputs ? (large && !alternatives ? "itemInputsUnsafe" : "itemInputs") : "itemOutputs";
+            appendInputs(code, method, values, alternatives);
+            appendChances(code, inputs ? "inputChances" : "outputChances", chances);
+        }
+
+        private static void appendFluidSlots(StringBuilder code, List<RecipeSlot<FluidStack>> slots, EnumIndex enums,
+            boolean inputs) throws IOException {
+            if (enums != null) {
+                slots = sortAndMergeSlots(slots, RecipeSlot::hasAlternatives, slot -> {
+                    StackKey key = fluidKey(slot.first());
+                    return key == null ? "" : recipeSortName(enums.fluids.get(key), true, key.name);
+                },
+                    slot -> slot.isFixed() ? fluidKey(slot.first()) : null,
+                    slot -> slot.first().amount,
+                    (slot, amount) -> {
+                        FluidStack copy = slot.first()
+                            .copy();
+                        copy.amount = amount;
+                        return new RecipeSlot<>(Collections.singletonList(copy), slot.chance, false);
+                    });
+            }
+            List<String> values = new ArrayList<>();
+            List<Integer> chances = new ArrayList<>();
+            boolean alternatives = false;
+            for (RecipeSlot<FluidStack> slot : slots) {
+                List<String> choices = new ArrayList<>();
+                for (FluidStack stack : slot.choices) choices.add(fluid(stack, enums));
+                boolean multiple = slot.hasAlternatives();
+                alternatives |= multiple;
+                // GT 的流体 Object[] 重载以 SubstituteFluidStack 表示同槽替代品。
+                String joined = String.join(", ", choices);
+                values.add(
+                    !multiple ? choices.get(0)
+                        : enums != null ? "new SubstituteFluidStack(" + joined + ")"
+                            : "new FluidStack[] { " + joined + " }");
+                chances.add(slot.chance);
+            }
+            appendInputs(code, inputs ? "fluidInputs" : "fluidOutputs", values, alternatives);
+            appendChances(code, inputs ? "fluidInputChances" : "fluidOutputChances", chances);
+        }
+
+        /** 替代组排在前面，组内顺序保持原样。排序键与用于合并的完整注册身份相互独立。 */
+        static <S, K> List<S> sortAndMergeSlots(List<S> slots, Predicate<S> grouped, Function<S, String> name,
+            Function<S, K> mergeKey, ToIntFunction<S> amount, BiFunction<S, Integer, S> withAmount) {
+            List<S> ordered = new ArrayList<>(slots);
+            ordered.sort(
+                Comparator.comparing((S slot) -> !grouped.test(slot))
+                    .thenComparing(name, String.CASE_INSENSITIVE_ORDER));
+            List<S> result = new ArrayList<>(ordered.size());
+            Map<K, Integer> mergePositions = new LinkedHashMap<>();
+            for (S slot : ordered) {
+                int quantity = amount.applyAsInt(slot);
+                // 零数量通常表示工具，负数有特殊语义。两者均不参与数量求和。
+                K key = quantity > 0 ? mergeKey.apply(slot) : null;
+                Integer position = key == null ? null : mergePositions.get(key);
+                if (position != null) {
+                    S first = result.get(position);
+                    long total = (long) amount.applyAsInt(first) + quantity;
+                    if (total <= Integer.MAX_VALUE) {
+                        result.set(position, withAmount.apply(first, (int) total));
+                        continue;
+                    }
+                    // ItemStack 和 FluidStack 的数量字段都是 int。超出上限时另留一槽，保住总量。
+                }
+                if (key != null) mergePositions.put(key, result.size());
+                result.add(slot);
+            }
+            return result;
+        }
+
+        static String recipeSortName(Field constant, boolean fluid, String registryName) {
+            // 类名优先把 GTItemList、PlateList 等归在一起，再比较字段。包名与数量不参与排序。
+            if (constant != null) return constant.getDeclaringClass()
+                .getSimpleName() + "."
+                + constant.getName();
+            // 回退表达式按获取调用名和完整注册名排序，排序不依赖当前语言或包装方法。
+            String lookup = fluid ? "FluidRegistry.getFluidStack" : "getModItem";
+            return lookup + "(" + registryName + ")";
         }
 
         private static void appendInputs(StringBuilder code, String method, List<String> values, boolean alternatives) {
@@ -476,17 +585,15 @@ public final class RecipeExport {
         private static StackKey itemKey(ItemStack stack) {
             if (stack == null || stack.getItem() == null) return null;
             UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(stack.getItem());
+            // 读取原始 meta，与 ExportTool 一致，避免物品子类的显示 meta 掩盖真实差异。
             return id == null ? null
-                : new StackKey(id.modId + ":" + id.name, stack.getItemDamage(), stack.getTagCompound());
+                : new StackKey(id.modId + ":" + id.name, Items.feather.getDamage(stack), stack.getTagCompound());
         }
 
         private static StackKey fluidKey(FluidStack stack) {
-            return stack == null || stack.getFluid() == null ? null
-                : new StackKey(
-                    stack.getFluid()
-                        .getName(),
-                    0,
-                    stack.tag);
+            String name = stack == null || stack.getFluid() == null ? null
+                : FluidRegistry.getFluidName(stack.getFluid());
+            return name == null ? null : new StackKey(name, 0, stack.tag);
         }
 
         /** 数量不参与匹配，NBT 必须完全一致，避免引用带有不同附加数据的共享变量。 */
@@ -627,10 +734,12 @@ public final class RecipeExport {
             if (id == null) throw new IllegalArgumentException("物品没有注册名：" + stack.getUnlocalizedName());
             if (enums != null) {
                 String reference = enums.reference(enums.items.get(itemKey(stack)));
-                if (reference != null) return "setStackSize(" + reference + ".copy(), " + stack.stackSize + ")";
+                if (reference != null) return recipeItemAmount(reference + ".copy()", stack.stackSize);
             }
-            String expression = "setStackSize(getModItem(" + modId(
-                id.modId) + ", " + quote(id.name) + ", 1L, " + stack.getItemDamage() + "), " + stack.stackSize + ")";
+            int meta = enums == null ? stack.getItemDamage() : Items.feather.getDamage(stack);
+            String base = "getModItem(" + modId(id.modId) + ", " + quote(id.name) + ", 1L, " + meta + ")";
+            String expression = enums == null ? "setStackSize(" + base + ", " + stack.stackSize + ")"
+                : recipeItemAmount(base, stack.stackSize);
             return stack.hasTagCompound() ? withNBT(expression, stack.getTagCompound()) : expression;
         }
 
@@ -676,7 +785,8 @@ public final class RecipeExport {
             return "withNBT(" + expression + ", String.join(\"\", new String[] { " + String.join(", ", chunks) + " }))";
         }
 
-        private static String eut(int value, boolean roundUp) {
+        /** 两个配方导出命令共用 TierEU 档位格式。 */
+        static String eut(int value, boolean roundUp) {
             // 0 表示配方不消耗电力，按导出示例保留。正数取不低于原值的最小 TierEU 档位。
             if (roundUp && value <= 0) return Integer.toString(value);
             long closest = Long.MAX_VALUE;
@@ -700,7 +810,8 @@ public final class RecipeExport {
             return tier == null ? Integer.toString(value) : tier;
         }
 
-        private static String duration(int ticks, boolean truncateToSeconds) {
+        /** 两个配方导出命令共用耗时表达式。 */
+        static String duration(int ticks, boolean truncateToSeconds) {
             // 用 floorDiv 明确向下取整，少于一秒的正常配方会显示为 0 * SECONDS。
             if (truncateToSeconds) return Math.floorDiv(ticks, 20) + " * SECONDS";
             return ticks > 0 && ticks % 20 == 0 ? ticks / 20 + " * SECONDS" : Integer.toString(ticks);
@@ -710,7 +821,23 @@ public final class RecipeExport {
             return amount > 0 && amount % 144 == 0 ? "144 * " + amount / 144 : Integer.toString(amount);
         }
 
-        private static String indexedFluidAmount(int amount, Field constant) {
+        /** 物品超过 64 时按整组与散件显示，例如 65 为 64 + 1，128 为 64 * 2。 */
+        static String recipeItemCount(int amount) {
+            if (amount <= 64) return Integer.toString(amount);
+            int groups = amount / 64;
+            int remainder = amount % 64;
+            String count = groups == 1 ? "64" : "64 * " + groups;
+            return remainder == 0 ? count : count + " + " + remainder;
+        }
+
+        static String recipeItemAmount(String stack, int amount) {
+            // setStackSize 对负数不设值。先将副本设为一份，再用 GT 乘法保留原始负数量。
+            if (amount < 0) return "GTUtility.mul(" + amount + ", setStackSize(" + stack + ", 1))";
+            return "setStackSize(" + stack + ", " + recipeItemCount(amount) + ")";
+        }
+
+        /** 两个配方导出命令根据同一个流体常量字段格式化毫桶数量。 */
+        static String indexedFluidAmount(int amount, Field constant) {
             // 按常量的声明类和字段名选单位，避免是否使用全限定引用影响数量格式。
             int unit;
             switch (constant.getDeclaringClass()
@@ -831,6 +958,7 @@ public final class RecipeExport {
                 if (data.enums != null) {
                     // copyAmount 写在生成的配方源码中，因此导入也要写入该文件。
                     out.write("import gregtech.api.util.GTUtility;\n");
+                    out.write("import gregtech.api.objects.SubstituteFluidStack;\n");
                     for (String type : data.enums.imports) out.write("import " + type + ";\n");
                 }
                 out.write(
@@ -975,6 +1103,8 @@ public final class RecipeExport {
                 lines.add(
                     "PlasmaList、MoltenList 和 FluidList.Mutated_Living_Solder 每份 144 mB；其余 FluidList 与 GasList 每份 1000 mB。");
                 lines.add("超过 64 整份时按 64 份分组。");
+                lines.add("四组输入输出将替代槽排在前面，再按常量类名和字段名排序；确定性的同项正数量槽位合并求和。");
+                lines.add("替代槽、独立概率与零数量工具保留单独槽位。物品数量超过 64 时按每组 64 件书写。");
                 lines.add("配方集中在一个 add<配方表名>() 方法。正 EU/t 向上取 TierEU 档，耗时按整秒向下取整。");
                 if (data.enums.items.isEmpty() && data.enums.fluids.isEmpty()) {
                     lines.add("变量替换未完成：EnumList 索引为空，本次配方保留原获取方式。");
