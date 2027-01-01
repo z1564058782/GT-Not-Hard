@@ -887,8 +887,7 @@ public class ChaosXtremeCraftingRecipes {
                 setStackSize(EnderIOList.Vibrant_Crystal.copy(), 6),
                 setStackSize(MinecraftList.Blaze_Rod.copy(), 16),
                 setStackSize(MinecraftList.Redstone_Comparator.copy(), 1))
-            .fluidInputs(setStackSize(DraconicEvolutionList.Particle_Generator.copy(), 1))
-            .itemOutputs()
+            .itemOutputs(setStackSize(DraconicEvolutionList.Particle_Generator.copy(), 1))
             .duration(SECONDS)
             .eut(RECIPE_LV)
             .addTo(XtremeCraftingRecipes);

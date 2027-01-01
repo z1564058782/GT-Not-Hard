@@ -38,6 +38,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
 import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -901,6 +902,36 @@ public final class ExportTool extends CommandBase {
         }
     }
 
+    /** 复用通用 NEI 查询和 Builder 格式。手持机器指令已校验 catalyst，并在客户端线程调用。 */
+    static int collectAspectDrafts(IRecipeHandler source, Function<Field, String> stackReference, List<String> drafts,
+        List<String> problems) {
+        PageHandler page = new PageHandler(
+            source.getRecipeName(),
+            source.getHandlerId(),
+            source.getOverlayIdentifier());
+        if (source instanceof ICraftingHandler) page.crafting = (ICraftingHandler) source;
+        if (source instanceof IUsageHandler) page.usage = (IUsageHandler) source;
+        IRecipeHandler loaded = page.loadAll();
+        if (loaded == null) return 0;
+
+        RecipeReferences references = null;
+        int count = 0;
+        for (int i = 0, size = loaded.numRecipes(); i < size; i++) {
+            try {
+                Row row = neiRow(loaded, i, true);
+                // 手持机器指令在通用 NEI 页仅收集带要素的条目。
+                if (row.slots.stream()
+                    .noneMatch(ExportTool::hasAspectInput)) continue;
+                if (references == null) references = new RecipeReferences(getEnumIndex(), page.title, stackReference);
+                drafts.add(formatRecipe(row, null, null, references));
+                count++;
+            } catch (RuntimeException | LinkageError error) {
+                problems.add(page.id + " 的 NEI 条目 " + (i + 1) + " 读取失败：" + error);
+            }
+        }
+        return count;
+    }
+
     /** FML 的客户端事件总线只执行一个排队片段；空闲时没有扫描或文件操作。 */
     public static final class ClientTasks {
 
@@ -1070,7 +1101,7 @@ public final class ExportTool extends CommandBase {
                         // 配方代码主要使用注册身份，只有数据字段需要逐项调用本地化名称。
                         Row row = gtRow(recipe, !recipes);
                         if (recipes) {
-                            writeRecipe(writer, row, recipe, gt.getRecipeMap().unlocalizedName, index);
+                            writer.write(formatRecipe(row, recipe, gt.getRecipeMap().unlocalizedName, index));
                         } else {
                             writeDataRow(writer, row, typeNames);
                         }
@@ -1128,7 +1159,7 @@ public final class ExportTool extends CommandBase {
                     do {
                         int position = rows.next++;
                         try {
-                            rows.rows.add(neiRow(loaded, position));
+                            rows.rows.add(neiRow(loaded, position, recipes));
                         } catch (RuntimeException | LinkageError error) {
                             rows.failures++;
                         }
@@ -1158,14 +1189,14 @@ public final class ExportTool extends CommandBase {
                         ItemStack stack = items.get(rows.next++);
                         if (source.crafting != null) {
                             try {
-                                collectRows(rows, source.crafting.getRecipeHandler("item", stack.copy()));
+                                collectRows(rows, source.crafting.getRecipeHandler("item", stack.copy()), recipes);
                             } catch (RuntimeException | LinkageError error) {
                                 rows.failures++;
                             }
                         }
                         if (source.usage != null) {
                             try {
-                                collectRows(rows, source.usage.getUsageHandler("item", stack.copy()));
+                                collectRows(rows, source.usage.getUsageHandler("item", stack.copy()), recipes);
                             } catch (RuntimeException | LinkageError error) {
                                 rows.failures++;
                             }
@@ -1185,7 +1216,7 @@ public final class ExportTool extends CommandBase {
 
         private void writeRow(BufferedWriter writer, Row row, RecipeReferences index, Names typeNames)
             throws IOException {
-            if (recipes) writeRecipe(writer, row, null, null, index);
+            if (recipes) writer.write(formatRecipe(row, null, null, index));
             else writeDataRow(writer, row, typeNames);
         }
     }
@@ -1208,11 +1239,11 @@ public final class ExportTool extends CommandBase {
     }
 
     /** 为备用逐物品查询收集结果，个别损坏条目不会阻止处理其余条目。 */
-    private static void collectRows(Batch batch, IRecipeHandler loaded) {
+    private static void collectRows(Batch batch, IRecipeHandler loaded, boolean recipes) {
         if (loaded == null) return;
         for (int position = 0, count = loaded.numRecipes(); position < count; position++) {
             try {
-                batch.rows.add(neiRow(loaded, position));
+                batch.rows.add(neiRow(loaded, position, recipes));
             } catch (RuntimeException | LinkageError error) {
                 batch.failures++;
             }
@@ -1220,7 +1251,7 @@ public final class ExportTool extends CommandBase {
     }
 
     /** NEI 的标准书签规则把无主结果时的 other stacks 当作结果组。 */
-    private static Row neiRow(IRecipeHandler handler, int position) {
+    private static Row neiRow(IRecipeHandler handler, int position, boolean recipes) {
         List<Slot> slots = new ArrayList<>();
         List<PositionedStack> inputs = handler.getIngredientStacks(position);
         if (inputs != null) for (PositionedStack input : inputs) addPositioned(slots, Role.Input, input);
@@ -1228,7 +1259,18 @@ public final class ExportTool extends CommandBase {
         addPositioned(slots, Role.Output, result);
         List<PositionedStack> others = handler.getOtherStacks(position);
         if (others != null) {
-            for (PositionedStack other : others) addPositioned(slots, result == null ? Role.Output : Role.Other, other);
+            for (PositionedStack other : others) {
+                int next = slots.size();
+                addPositioned(slots, result == null ? Role.Output : Role.Other, other);
+                // 无主结果时 NEI 通常把 other stacks 当产物，但要素占位物依然表示需求。
+                if (recipes && result == null && slots.size() > next) {
+                    Slot slot = slots.get(next);
+                    if (slot.values.stream()
+                        .allMatch(Value::isAspectDisplay)) {
+                        slots.set(next, new Slot(Role.Other, slot.values, slot.chance, slot.position, null));
+                    }
+                }
+            }
         }
         return new Row(rowTitle(slots, "Entry"), slots);
     }
@@ -1389,11 +1431,26 @@ public final class ExportTool extends CommandBase {
         private final int amount; // 原始物品数量或流体 mB。
         private final String label; // 用于数据字段和导出说明的名称。
 
+        private final Field crystal; // 从要素换算时强制引用 EssenceList 中的结晶常量。
+
         private Value(boolean fluid, StackKey key, int amount, String label) {
+            this(fluid, key, amount, label, null);
+        }
+
+        private Value(boolean fluid, StackKey key, int amount, String label, Field crystal) {
             this.fluid = fluid;
             this.key = key;
             this.amount = amount;
             this.label = label;
+            this.crystal = crystal;
+        }
+
+        private boolean isAspectDisplay() {
+            return !fluid && ThaumcraftAspectInputs.isDisplay(key.mod, key.name);
+        }
+
+        private Field constant(EnumIndex index) {
+            return crystal == null ? index.stacks.get(key) : crystal;
         }
 
         private static Value item(ItemStack stack, boolean named) {
@@ -1699,9 +1756,52 @@ public final class ExportTool extends CommandBase {
         }
     }
 
-    /** 逐条写入同一个注册方法；先构造整条代码，某条配方读取异常时不会留下半个 Builder。 */
-    private static void writeRecipe(BufferedWriter writer, Row row, GTRecipe recipe, String map, RecipeReferences index)
-        throws IOException {
+    private static boolean hasAspectInput(Slot slot) {
+        return (slot.role == Role.Input && slot.ore == null
+            && slot.values.stream()
+                .anyMatch(Value::isAspectDisplay))
+            || (slot.role == Role.Other && slot.values.stream()
+                .allMatch(Value::isAspectDisplay));
+    }
+
+    /** 先将已知要素需求换成真实堆栈身份，再和普通原料一起排序、合并数量和写入概率。 */
+    private static List<Slot> crystallizeAspects(List<Slot> slots, StringBuilder notes) {
+        List<Slot> result = new ArrayList<>(slots.size());
+        for (Slot slot : slots) {
+            if (!hasAspectInput(slot)) {
+                result.add(slot);
+                continue;
+            }
+            List<Value> values = new ArrayList<>(slot.values.size());
+            for (Value value : slot.values) {
+                if (!value.isAspectDisplay()) {
+                    values.add(value);
+                    continue;
+                }
+                ThaumcraftAspectInputs.Crystal crystal = ThaumcraftAspectInputs.find(value.key.tag);
+                if (crystal == null) {
+                    notes.append("        // 未找到对应的结晶要素：")
+                        .append(comment(ThaumcraftAspectInputs.aspectName(value.key.tag)))
+                        .append("（原始 meta：")
+                        .append(value.key.meta)
+                        .append("）\n");
+                    values.add(value);
+                    continue;
+                }
+                // 原始 meta 是要素量，结晶自身的 meta 和 NBT 仍使用 EssenceList 的定义。
+                Value converted = Value.item(crystal.copyWithAmount(value.key.meta), false);
+                values.add(new Value(false, converted.key, converted.amount, value.label, crystal.field));
+            }
+            // other 槽的轮播项都能转换才提升为输入，未识别的展示槽整体保留在注释里。
+            if (slot.role == Role.Other && values.stream()
+                .anyMatch(Value::isAspectDisplay)) result.add(slot);
+            else result.add(new Slot(Role.Input, values, slot.chance, slot.position, null));
+        }
+        return result;
+    }
+
+    /** 先构造整条代码，某条配方读取异常时不会留下半个 Builder。 */
+    private static String formatRecipe(Row row, GTRecipe recipe, String map, RecipeReferences index) {
         StringBuilder code = new StringBuilder("\n        // ").append(comment(row.name))
             .append('\n');
         if (recipe == null) {
@@ -1709,8 +1809,9 @@ public final class ExportTool extends CommandBase {
         } else if (map == null || recipe.mEUt == -1 || recipe.mDuration == -1) {
             code.append("        // 配方表或必填数值缺失。补齐后再调用 .addTo(...)。\n");
         }
+        List<Slot> slots = crystallizeAspects(row.slots, code);
         // 保留语义不明的 other 槽及输出轮播；输出替代品不能作为多个同时产出的结果。
-        for (Slot slot : row.slots) {
+        for (Slot slot : slots) {
             boolean mixed = slot.values.stream()
                 .anyMatch(value -> value.fluid != slot.values.get(0).fluid);
             if (slot.role == Role.Other || (slot.role == Role.Output && slot.values.size() > 1)
@@ -1730,10 +1831,10 @@ public final class ExportTool extends CommandBase {
         }
 
         StringBuilder builder = new StringBuilder("        GTValues.RA.stdBuilder()\n");
-        appendSlots(builder, row, Role.Input, false, index);
-        appendSlots(builder, row, Role.Input, true, index);
-        appendSlots(builder, row, Role.Output, false, index);
-        appendSlots(builder, row, Role.Output, true, index);
+        appendSlots(builder, slots, Role.Input, false, index);
+        appendSlots(builder, slots, Role.Input, true, index);
+        appendSlots(builder, slots, Role.Output, false, index);
+        appendSlots(builder, slots, Role.Output, true, index);
         if (recipe != null) appendNativeFields(code, builder, recipe, index);
         // 同名 NEI 页面可能有多个 GT handler；按注册名绑定每条原生配方自己的目标表。
         if (map != null && recipe != null && recipe.mEUt != -1 && recipe.mDuration != -1) {
@@ -1741,13 +1842,14 @@ public final class ExportTool extends CommandBase {
         }
         // 删除最后一个换行，让结束分号附在最后一个链式调用上。
         builder.setLength(builder.length() - 1);
-        code.append(builder)
-            .append(";\n");
-        writer.write(code.toString());
+        return code.append(builder)
+            .append(";\n")
+            .toString();
     }
 
     /** 把同一原料槽的替代品打包给 GT 对应的 Object[] 重载，并保留独立输入或输出概率。 */
-    private static void appendSlots(StringBuilder builder, Row row, Role role, boolean fluid, RecipeReferences index) {
+    private static void appendSlots(StringBuilder builder, List<Slot> slots, Role role, boolean fluid,
+        RecipeReferences index) {
         boolean inputs = role == Role.Input;
         String prefix = fluid ? "fluid" : "item";
         String operation = prefix + (inputs ? "Inputs" : "Outputs");
@@ -1757,7 +1859,7 @@ public final class ExportTool extends CommandBase {
         List<String> chances = new ArrayList<>();
         boolean alternatives = false;
         List<Slot> selected = new ArrayList<>();
-        for (Slot slot : row.slots) {
+        for (Slot slot : slots) {
             if (slot.role == role && slot.values.get(0).fluid == fluid) selected.add(slot);
         }
         // 替代数组、替代流体和矿辞输入作为整组排在前面。输出轮播只写入注释，按实际输出项参与排序。
@@ -1779,7 +1881,7 @@ public final class ExportTool extends CommandBase {
             slot -> slot.values.get(0).amount,
             (slot, quantity) -> {
                 Value first = slot.values.get(0);
-                Value merged = new Value(first.fluid, first.key, quantity, first.label);
+                Value merged = new Value(first.fluid, first.key, quantity, first.label, first.crystal);
                 return new Slot(slot.role, Collections.singletonList(merged), slot.chance, slot.position, null);
             });
         for (Slot slot : ordered) {
@@ -1804,6 +1906,7 @@ public final class ExportTool extends CommandBase {
             chances.add(Integer.toString(slot.chance));
         }
         if (values.isEmpty()) return;
+        // GT 的 Unsafe 重载只接受 ItemStack；有替代品或矿辞键时使用 Object[]，把结晶放在同一组输入中。
         if (inputs && !fluid && !alternatives) operation = "itemInputsUnsafe";
         builder.append("            .")
             .append(operation)
@@ -1906,8 +2009,13 @@ public final class ExportTool extends CommandBase {
     /** 变量表达式总是构造副本；注册名回退使用两个技能中约定的获取 API。 */
     private static String expression(Value value, int amount, RecipeReferences index) {
         StackKey key = value.key;
-        Field constant = index == null ? null : index.index.stacks.get(key);
+        Field constant = index == null ? null : value.constant(index.index);
         String reference = constant == null ? null : index.stack(constant);
+        if (reference == null && value.crystal != null) {
+            // 类名冲突时仍保留明确的结晶常量，而不是退回 getModItem + NBT。
+            reference = value.crystal.getDeclaringClass()
+                .getName() + "." + value.crystal.getName();
+        }
         if (reference != null) {
             if (value.fluid) {
                 // 两个命令按同一个声明字段决定单位。流体常量由 copyAmount 自行复制并保留 NBT。
@@ -1925,6 +2033,8 @@ public final class ExportTool extends CommandBase {
         String mod = modNames.get(key.mod);
         // 文件头静态导入 Mods 常量，模板字段可直接使用 GregTech.ID 等短引用。
         String modArgument = mod == null ? quote(key.mod) : mod + ".ID";
+        // 手持机器导出的类已有 Mods 导入，跨导出器复用时采用同一引用方式。
+        if (mod != null && index != null && index.stackReference != null) modArgument = "Mods." + modArgument;
         boolean resize = amount < 0 || amount > 64;
         String item = "getModItem(" + modArgument
             + ", "
@@ -1961,6 +2071,7 @@ public final class ExportTool extends CommandBase {
     private static final class RecipeReferences {
 
         private final EnumIndex index;
+        private final Function<Field, String> stackReference;
         private final String targetName;
         private final Map<String, String> stackImports = new TreeMap<>();
         private final Set<String> tierImports = new TreeSet<>();
@@ -1986,7 +2097,12 @@ public final class ExportTool extends CommandBase {
         private final Names mapNames = new Names(reservedTypes);
 
         private RecipeReferences(EnumIndex index, String page) {
+            this(index, page, null);
+        }
+
+        private RecipeReferences(EnumIndex index, String page, Function<Field, String> stackReference) {
             this.index = index;
+            this.stackReference = stackReference;
             // 延用页面命名规则清洗标题，再拼成 Java 方法和配方表局部变量使用的 UpperCamelCase。
             StringBuilder name = new StringBuilder();
             for (String word : identifier(page, "NeiPage").split("_")) {
@@ -2002,6 +2118,7 @@ public final class ExportTool extends CommandBase {
         }
 
         private String stack(Field field) {
+            if (stackReference != null) return stackReference.apply(field);
             Class<?> type = field.getDeclaringClass();
             String owner = type.getName();
             String simpleName = type.getSimpleName();
@@ -2033,7 +2150,8 @@ public final class ExportTool extends CommandBase {
     }
 
     /** 延迟扫描当前 Mod 的编译目录或安装 JAR，结果整个客户端进程只构建一次。 */
-    private static EnumIndex getEnumIndex() {
+    // 页面导出在后台线程，手持机器导出在客户端线程；首次构建索引只允许一个调用者执行。
+    private static synchronized EnumIndex getEnumIndex() {
         if (enumIndex == null) enumIndex = new EnumIndex();
         return enumIndex;
     }
@@ -2131,6 +2249,15 @@ public final class ExportTool extends CommandBase {
                 if (value != null) stacks.putIfAbsent(value.key, field);
             }
         }
+    }
+
+    /** 命令参数可用 Unicode 标识符；游戏启动器的类加载器可能看不到 javax.lang.model。 */
+    static boolean isJavaIdentifier(String value) {
+        return !value.isEmpty() && Character.isJavaIdentifierStart(value.codePointAt(0))
+            && value.codePoints()
+                .skip(1)
+                .allMatch(Character::isJavaIdentifierPart)
+            && !reservedIdentifiers.contains(value);
     }
 
     /** 输出按技能约定的命名；诸如 1,4-Butanediol 的前导数字移到字段名尾部。 */

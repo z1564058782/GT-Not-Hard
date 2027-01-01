@@ -1,5 +1,6 @@
 package Recipes.ChaosRecipes;
 
+import static Recipes.ChaosRecipes.ChaosRecipeMap.ArcaneWorktableRecipes;
 import static gregtech.api.enums.Mods.Minecraft;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
 import static gregtech.api.util.GTModHandler.getModItem;
@@ -70,77 +71,11 @@ import EnumList.EnumItemList.EnumTinkerConstructList.TinkerConstructList;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
-import gregtech.api.recipe.RecipeMap;
-import gregtech.api.recipe.RecipeMapBackend;
-import gregtech.api.recipe.RecipeMapBuilder;
-import util.RecipesFrontend.ArcaneWorktableOfChaosFrontend;
 
 public class ChaosArcaneWorktableRecipes {
 
-    public static final RecipeMap<RecipeMapBackend> addArcaneWorktableRecipes = RecipeMapBuilder
-        .of("Chaos of Arcane Worktable")
-        .maxIO(20, 1, 0, 0)
-        .minInputs(1, 0)
-        .neiHandlerInfo(builder -> builder.setHeight(126))
-        .frontend(ArcaneWorktableOfChaosFrontend::new)
-        .neiTransferRect(105, 40, 20, 16)
-        .build();
+    public static void ArcaneWorktableRecipes() {
 
-    public static void addArcaneWorktableRecipes_test() {
-        // test_1
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                // Arcane Worktable Item 0-9
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-
-                // Crystallized Essence
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L))
-            .itemOutputs(getModItem(Minecraft.ID, "brewing_stand", 1L))
-            .duration(SECONDS)
-            .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
-
-        // test_2
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                // Arcane Worktable Item 0-9
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-                new ItemStack(Blocks.air, 0),
-
-                // Crystallized Essence
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L),
-                getModItem(Minecraft.ID, "brewing_stand", 1L))
-            .itemOutputs(getModItem(Minecraft.ID, "brewing_stand", 1L))
-            .duration(SECONDS)
-            .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
-    }
-
-    public static void addArcaneWorktableRecipes() {
         // Automagy
         // "Aqueous Admixture"
         GTValues.RA.stdBuilder()
@@ -162,7 +97,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Aqueous_Admixture, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Alchemical Boiler"
         GTValues.RA.stdBuilder()
@@ -186,7 +121,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Alchemical_Boiler)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Amplified Redcrystal"
         GTValues.RA.stdBuilder()
@@ -208,7 +143,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Amplified_Redcrystal, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Dense Redcrystal"
         GTValues.RA.stdBuilder()
@@ -230,7 +165,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Dense_Redcrystal, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Dim Redcrystal"
         GTValues.RA.stdBuilder()
@@ -252,7 +187,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Dim_Redcrystal, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Air"
         GTValues.RA.stdBuilder()
@@ -275,7 +210,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Air, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Fire"
         GTValues.RA.stdBuilder()
@@ -298,7 +233,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Fire, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Water"
         GTValues.RA.stdBuilder()
@@ -321,7 +256,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Water, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Earth"
         GTValues.RA.stdBuilder()
@@ -344,7 +279,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Earth, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Order"
         GTValues.RA.stdBuilder()
@@ -367,7 +302,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Order, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sliver of Entropy"
         GTValues.RA.stdBuilder()
@@ -390,7 +325,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Sliver_of_Entropy, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Remote Comparator"
         GTValues.RA.stdBuilder()
@@ -414,7 +349,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Remote_Comparator)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Resonating Redcrystal"
         GTValues.RA.stdBuilder()
@@ -437,7 +372,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(AutomagyList.Resonating_Redcrystal, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mercurial Redcrystal"
         GTValues.RA.stdBuilder()
@@ -463,7 +398,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Mercurial_Redcrystal)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Thirsty Tank"
         GTValues.RA.stdBuilder()
@@ -487,7 +422,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Thirsty_Tank)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of the Void"
         GTValues.RA.stdBuilder()
@@ -510,7 +445,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_the_Void)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of Consumption"
         GTValues.RA.stdBuilder()
@@ -533,7 +468,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_Consumption)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of Siphoning"
         GTValues.RA.stdBuilder()
@@ -557,7 +492,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_Siphoning)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of Envy"
         GTValues.RA.stdBuilder()
@@ -580,7 +515,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_Envy)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of Temperance"
         GTValues.RA.stdBuilder()
@@ -603,7 +538,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_Temperance)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of Preservation"
         GTValues.RA.stdBuilder()
@@ -626,7 +561,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_Preservation)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of the Guzzler"
         GTValues.RA.stdBuilder()
@@ -650,7 +585,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_the_Guzzler)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of the Reservoir"
         GTValues.RA.stdBuilder()
@@ -674,7 +609,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_the_Reservoir)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glyph of the Bovine"
         GTValues.RA.stdBuilder()
@@ -697,7 +632,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Glyph_of_the_Bovine)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Botania
         // "Glimmering Livingwood"
@@ -722,7 +657,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(BotaniaList.Glimmering_Livingwood, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Alchemy Catalyst"
         GTValues.RA.stdBuilder()
@@ -746,7 +681,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BotaniaList.Alchemy_Catalyst)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Conjuration Catalyst"
         GTValues.RA.stdBuilder()
@@ -770,7 +705,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BotaniaList.Conjuration_Catalyst)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mana Pylon"
         GTValues.RA.stdBuilder()
@@ -794,7 +729,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BotaniaList.Mana_Pylon)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Natura Pylon"
         GTValues.RA.stdBuilder()
@@ -818,7 +753,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BotaniaList.Natura_Pylon)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // BloodArsenal
         // "Transparent Orb"
@@ -846,7 +781,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Transparent_Orb)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // BloodMagic
         // "Altar of GregoriusT's Blood"
@@ -874,7 +809,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Altar_of_GregoriusTs_Blood)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Sacrificial Knife"
         GTValues.RA.stdBuilder()
@@ -899,7 +834,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Sacrificial_Knife)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Imperfect Ritual Stone"
         GTValues.RA.stdBuilder()
@@ -923,7 +858,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Imperfect_Ritual_Stone)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Ritual Stone"
         GTValues.RA.stdBuilder()
@@ -947,7 +882,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Ritual_Stone)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Empty Core"
         GTValues.RA.stdBuilder()
@@ -974,7 +909,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Empty_Core)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Empty Socket"
         GTValues.RA.stdBuilder()
@@ -1000,7 +935,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(BloodMagicList.Empty_Socket)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ElectroMagicTools
         // "Feather Mesh"
@@ -1025,7 +960,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ElectroMagicToolsList.Feather_Mesh)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // EnderStorage
         // "Ender Chest"
@@ -1051,7 +986,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(EnderStorageList.Advanced_Ender_Chest)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Ender Tank"
         GTValues.RA.stdBuilder()
@@ -1077,7 +1012,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(EnderStorageList.Advanced_Ender_Tank)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Ender Pouch"
         GTValues.RA.stdBuilder()
@@ -1104,7 +1039,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(EnderStorageList.Ender_Pouch)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ExtraBees
         // "Healing Frame"
@@ -1132,7 +1067,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ExtraBeesList.Healing_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Chocolate Frame"
         GTValues.RA.stdBuilder()
@@ -1159,7 +1094,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ExtraBeesList.Chocolate_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Restraint Frame"
         GTValues.RA.stdBuilder()
@@ -1186,7 +1121,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ExtraBeesList.Restraint_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Soul Frame"
         GTValues.RA.stdBuilder()
@@ -1213,7 +1148,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ExtraBeesList.Soul_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ExtraUtilities
         // "Carved 'Eminence' Stone"
@@ -1241,7 +1176,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ExtraUtilitieList.Carved_Eminence_Stone, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Magical Wood"
         GTValues.RA.stdBuilder()
@@ -1268,7 +1203,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ExtraUtilitieList.Magical_Wood, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Angel Block"
         GTValues.RA.stdBuilder()
@@ -1290,7 +1225,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ExtraUtilitieList.Angel_Block)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Forestry
         // "Proven Frame"
@@ -1318,7 +1253,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ForestryList.Proven_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // GoodGenerator
         // "Essentia Filter Casing"
@@ -1346,7 +1281,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(GoodGeneratorList.Essentia_Filter_Casing)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Magic Casing"
         GTValues.RA.stdBuilder()
@@ -1370,7 +1305,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(GoodGeneratorList.Magic_Casing)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Gadomancy
         // "Essentia Condenser"
@@ -1398,7 +1333,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(GadomancyList.Essentia_Condenser)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // GregTech
         // "Ichorium Ingot"
@@ -1426,7 +1361,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(IngotList.Ichorium_Ingot)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Magical Machine Casing"
         GTValues.RA.stdBuilder()
@@ -1450,7 +1385,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MultiMachineCasingList.Magical_Machine_Casing)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Research Completer"
         GTValues.RA.stdBuilder()
@@ -1477,7 +1412,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MultiMachineControllerList.Research_Completer)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // MagicBees
         // "Sanguis Artus"
@@ -1505,7 +1440,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Sanguis_Artus)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Maddening Frame of Frenzy"
         GTValues.RA.stdBuilder()
@@ -1532,7 +1467,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Maddening_Frame_of_Frenzy)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Magic Frame"
         GTValues.RA.stdBuilder()
@@ -1559,7 +1494,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Magic_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Gentle Frame"
         GTValues.RA.stdBuilder()
@@ -1586,7 +1521,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Gentle_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Resilient Frame"
         GTValues.RA.stdBuilder()
@@ -1613,7 +1548,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Resilient_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Necrotic Frame"
         GTValues.RA.stdBuilder()
@@ -1640,7 +1575,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Necrotic_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Metabolic Frame"
         GTValues.RA.stdBuilder()
@@ -1667,7 +1602,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Metabolic_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Temporal Frame"
         GTValues.RA.stdBuilder()
@@ -1694,7 +1629,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Temporal_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Oblivion Frame"
         GTValues.RA.stdBuilder()
@@ -1721,7 +1656,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Oblivion_Frame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Thaumium Scoop"
         GTValues.RA.stdBuilder()
@@ -1745,7 +1680,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Thaumium_Scoop)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Void Scoop"
         GTValues.RA.stdBuilder()
@@ -1769,7 +1704,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Void_Scoop)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Thaumium Grafter"
         GTValues.RA.stdBuilder()
@@ -1793,7 +1728,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Thaumium_Grafter)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Void Grafter"
         GTValues.RA.stdBuilder()
@@ -1817,7 +1752,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MagicBeesList.Void_Grafter)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Minecraft
         // "Brewing Stand"
@@ -1845,7 +1780,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(MinecraftList.Brewing_Stand)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // TaintedMagic
         // "Shadowmetal Sword"
@@ -1869,7 +1804,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TaintedMagicList.Shadowmetal_Sword)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Thaumic Alloy"
         GTValues.RA.stdBuilder()
@@ -1893,7 +1828,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TaintedMagicList.Thaumic_Alloy)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Thaumcraft
         // "Golem Upgrade: Air"
@@ -1917,7 +1852,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Air, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Upgrade: Earth"
         GTValues.RA.stdBuilder()
@@ -1940,7 +1875,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Earth, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Upgrade: Fire"
         GTValues.RA.stdBuilder()
@@ -1963,7 +1898,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Fire, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Upgrade: Water"
         GTValues.RA.stdBuilder()
@@ -1986,7 +1921,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Water, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Upgrade: Order"
         GTValues.RA.stdBuilder()
@@ -2008,7 +1943,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Order, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Upgrade: Entropy"
         GTValues.RA.stdBuilder()
@@ -2031,7 +1966,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Golem_Upgrade_Entropy, 9))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Crusted Stone"
         GTValues.RA.stdBuilder()
@@ -2055,7 +1990,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Crusted_Stone, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Glowing Crusted Stone"
         GTValues.RA.stdBuilder()
@@ -2080,7 +2015,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Glowing_Crusted_Stone, 3))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Ancient Stone"
         GTValues.RA.stdBuilder()
@@ -2104,7 +2039,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Ancient_Stone, 6))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Resonator"
         GTValues.RA.stdBuilder()
@@ -2127,7 +2062,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Essentia_Resonator)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Node Stabilizer"
         GTValues.RA.stdBuilder()
@@ -2151,7 +2086,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Node_Stabilizer)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Air Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2178,7 +2113,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Air_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Fire Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2205,7 +2140,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Fire_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Water Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2232,7 +2167,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Water_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Earth Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2259,7 +2194,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Earth_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Order Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2286,7 +2221,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Order_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Entropy Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2313,7 +2248,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Entropy_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mixed Crystal Cluster"
         GTValues.RA.stdBuilder()
@@ -2340,7 +2275,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Mixed_Crystal_Cluster)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Alchemical Furnace"
         GTValues.RA.stdBuilder()
@@ -2364,7 +2299,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Alchemical_Furnace)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Arcane Pedestal"
         GTValues.RA.stdBuilder()
@@ -2386,7 +2321,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Arcane_Pedestal)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Runic Matrix"
         GTValues.RA.stdBuilder()
@@ -2413,7 +2348,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Runic_Matrix)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Crucible
         GTValues.RA.stdBuilder()
@@ -2437,7 +2372,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Crucible)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Arcane Alembic"
         GTValues.RA.stdBuilder()
@@ -2461,7 +2396,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Arcane_Alembic)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Alchemical Construct"
         GTValues.RA.stdBuilder()
@@ -2485,7 +2420,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Alchemical_Construct)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Advanced Alchemical Construct"
         GTValues.RA.stdBuilder()
@@ -2510,7 +2445,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Advanced_Alchemical_Construct, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Tube"
         GTValues.RA.stdBuilder()
@@ -2533,7 +2468,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Essentia_Tube, 36))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Valve"
         GTValues.RA.stdBuilder()
@@ -2556,7 +2491,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Essentia_Valve)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Alchemical Centrifuge"
         GTValues.RA.stdBuilder()
@@ -2580,7 +2515,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Alchemical_Centrifuge)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Filtered Essentia Tube"
         GTValues.RA.stdBuilder()
@@ -2603,7 +2538,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Filtered_Essentia_Tube)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Buffer"
         GTValues.RA.stdBuilder()
@@ -2626,7 +2561,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Essentia_Buffer, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Restricted Essentia Tube"
         GTValues.RA.stdBuilder()
@@ -2649,7 +2584,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Restricted_Essentia_Tube)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Directional Essentia Tube"
         GTValues.RA.stdBuilder()
@@ -2672,7 +2607,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Directional_Essentia_Tube)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Enchanted Fabric"
         GTValues.RA.stdBuilder()
@@ -2699,7 +2634,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Enchanted_Fabric)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Vis Filter"
         GTValues.RA.stdBuilder()
@@ -2722,7 +2657,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Vis_Filter)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mirrored Glass"
         GTValues.RA.stdBuilder()
@@ -2746,7 +2681,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Mirrored_Glass)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Arcane Bellows"
         GTValues.RA.stdBuilder()
@@ -2769,7 +2704,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Arcane_Bellows)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mundane Amulet"
         GTValues.RA.stdBuilder()
@@ -2793,7 +2728,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Mundane_Amulet)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Primal Charm"
         GTValues.RA.stdBuilder()
@@ -2820,7 +2755,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Primal_Charm)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Obsidian Tile"
         GTValues.RA.stdBuilder()
@@ -2843,7 +2778,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Obsidian_Tile, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Paving Stone of Travel"
         GTValues.RA.stdBuilder()
@@ -2867,7 +2802,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Paving_Stone_of_Travel, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Paving Stone of Warding"
         GTValues.RA.stdBuilder()
@@ -2891,7 +2826,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Paving_Stone_of_Warding, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Mundane Belt"
         GTValues.RA.stdBuilder()
@@ -2915,7 +2850,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Mundane_Belt)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Focus Pouch"
         GTValues.RA.stdBuilder()
@@ -2939,7 +2874,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Focus_Pouch)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Item Grate"
         GTValues.RA.stdBuilder()
@@ -2963,7 +2898,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Item_Grate)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Hungry Chest"
         GTValues.RA.stdBuilder()
@@ -2988,7 +2923,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Hungry_Chest)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Arcane Stone Block"
         GTValues.RA.stdBuilder()
@@ -3015,7 +2950,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Arcane_Stone_Block, 64))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Warded Glass"
         GTValues.RA.stdBuilder()
@@ -3042,7 +2977,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumcraftList.Warded_Glass, 4))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "White Tallow Candle"
         GTValues.RA.stdBuilder()
@@ -3067,7 +3002,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.White_Tallow_Candle)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Goggles of Revealing"
         GTValues.RA.stdBuilder()
@@ -3094,7 +3029,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Goggles_of_Revealing)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Golem Animation Core"
         GTValues.RA.stdBuilder()
@@ -3118,7 +3053,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Golem_Animation_Core)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ThaumicBases
         // "Ancient Gold Block"
@@ -3141,7 +3076,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(BlockList.Ancient_Gold_Block, 8))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Thaumium Anvil"
         GTValues.RA.stdBuilder()
@@ -3168,7 +3103,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicBasesList.Thaumium_Anvil)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ThaumicEnergistics
         // "Diffusion Core"
@@ -3192,7 +3127,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Diffusion_Core)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Coalescence Core"
         GTValues.RA.stdBuilder()
@@ -3215,7 +3150,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Coalescence_Core)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Vibration Chamber"
         GTValues.RA.stdBuilder()
@@ -3240,7 +3175,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Essentia_Vibration_Chamber)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Import Bus"
         GTValues.RA.stdBuilder()
@@ -3265,7 +3200,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Essentia_Import_Bus)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Export Bus"
         GTValues.RA.stdBuilder()
@@ -3290,7 +3225,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Essentia_Export_Bus)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Essentia Storage Bus"
         GTValues.RA.stdBuilder()
@@ -3315,7 +3250,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Essentia_Storage_Bus)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "1k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3338,7 +3273,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_1k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "4k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3361,7 +3296,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_4k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "16k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3384,7 +3319,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_16k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "64k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3407,7 +3342,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_64k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "256k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3430,7 +3365,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_256k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "1024k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3453,7 +3388,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_1024k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "4096k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3476,7 +3411,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_4096k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "16384k ME Essentia Storage Component"
         GTValues.RA.stdBuilder()
@@ -3499,7 +3434,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Component_16384k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "ME Essentia Storage Housing"
         GTValues.RA.stdBuilder()
@@ -3522,7 +3457,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Housing)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "1k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3545,7 +3480,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_1k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "4k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3568,7 +3503,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_4k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "16k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3591,7 +3526,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_16k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "64k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3614,7 +3549,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_64k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "256k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3637,7 +3572,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_256k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "1024k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3660,7 +3595,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_1024k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "4096k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3683,7 +3618,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_4096k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "16384k ME Essentia Storage Cell"
         GTValues.RA.stdBuilder()
@@ -3706,7 +3641,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.ME_Essentia_Storage_Cell_16384k)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Vis Relay Interface"
         GTValues.RA.stdBuilder()
@@ -3732,7 +3667,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicEnergisticsList.Vis_Relay_Interface)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ThaumicHorizons
         // "Planar Conduit"
@@ -3760,7 +3695,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicHorizonsList.Planar_Conduit)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // ThaumicTinkerer
         // "Transvector Interface"
@@ -3785,7 +3720,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicTinkererList.Transvector_Interface)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Dynamism Tablet"
         GTValues.RA.stdBuilder()
@@ -3809,7 +3744,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicTinkererList.Dynamism_Tablet)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Ichorcloth
         GTValues.RA.stdBuilder()
@@ -3836,7 +3771,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(ThaumicTinkererList.Ichorcloth, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Transvector Dislocator"
         GTValues.RA.stdBuilder()
@@ -3860,7 +3795,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicTinkererList.Transvector_Dislocator)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // TinkerConstruct
         // "Silky Cloth"
@@ -3888,7 +3823,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TinkerConstructList.Silky_Cloth)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Red Heart Canister"
         GTValues.RA.stdBuilder()
@@ -3915,7 +3850,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TinkerConstructList.Red_Heart_Canister)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Yellow Heart Canister"
         GTValues.RA.stdBuilder()
@@ -3942,7 +3877,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TinkerConstructList.Yellow_Heart_Canister)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Green Heart Canister"
         GTValues.RA.stdBuilder()
@@ -3969,7 +3904,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TinkerConstructList.Green_Heart_Canister)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Witchery
         // "Attuned Stone"
@@ -3995,7 +3930,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(WitcheryList.Attuned_Stone)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Ritual Chalk"
         GTValues.RA.stdBuilder()
@@ -4020,7 +3955,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(WitcheryList.Ritual_Chalk, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Circle Talisman"
         GTValues.RA.stdBuilder()
@@ -4044,7 +3979,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(WitcheryList.Circle_Talisman)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Altar
         GTValues.RA.stdBuilder()
@@ -4068,7 +4003,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(setStackSize(WitcheryList.Altar, 2))
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Jar
         // "Warded Jar"
@@ -4091,7 +4026,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Warded_Jar)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // Wand Focus
         // "Wand Focus: Crafting"
@@ -4118,7 +4053,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(AutomagyList.Wand_Focus_Crafting)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Kris-tmas"
         GTValues.RA.stdBuilder()
@@ -4142,7 +4077,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ElectroMagicToolsList.Wand_Focus_Kris_tmas)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Vis Shard"
         GTValues.RA.stdBuilder()
@@ -4166,7 +4101,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(TaintedMagicList.Wand_Focus_Vis_Shard)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Fire"
         GTValues.RA.stdBuilder()
@@ -4190,7 +4125,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Fire)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Shock"
         GTValues.RA.stdBuilder()
@@ -4214,7 +4149,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Shock)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Frost"
         GTValues.RA.stdBuilder()
@@ -4238,7 +4173,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Frost)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Equal Trade"
         GTValues.RA.stdBuilder()
@@ -4262,7 +4197,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Equal_Trade)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Excavation"
         GTValues.RA.stdBuilder()
@@ -4286,7 +4221,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Excavation)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Primal"
         GTValues.RA.stdBuilder()
@@ -4312,7 +4247,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumcraftList.Wand_Focus_Primal)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Ender Rift"
         GTValues.RA.stdBuilder()
@@ -4335,7 +4270,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicTinkererList.Wand_Focus_Ender_Rift)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
 
         // "Wand Focus: Efreet's Flame"
         GTValues.RA.stdBuilder()
@@ -4360,7 +4295,7 @@ public class ChaosArcaneWorktableRecipes {
             .itemOutputs(ThaumicTinkererList.Wand_Focus_Efreets_Flame)
             .duration(SECONDS)
             .eut(RECIPE_LV)
-            .addTo(addArcaneWorktableRecipes);
+            .addTo(ArcaneWorktableRecipes);
         /*
          * //
          * GTValues.RA.stdBuilder()
@@ -4386,7 +4321,7 @@ public class ChaosArcaneWorktableRecipes {
          * .itemOutputs(getModItem(.ID, "", 1L))
          * .duration(SECONDS)
          * .eut(RECIPE_LV)
-         * .addTo(addArcaneWorktableRecipes);
+         * .addTo(ArcaneWorktableRecipes);
          */
     }
 }

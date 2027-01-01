@@ -33,8 +33,6 @@ import java.util.function.ToIntFunction;
 import java.util.jar.JarFile;
 import java.util.stream.Stream;
 
-import javax.lang.model.SourceVersion;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
@@ -73,7 +71,7 @@ import gregtech.nei.GTNEIDefaultHandler;
  * GTNH 2.9.0 / Minecraft 1.7.10 客户端配方导出器。
  *
  * <p>
- * 由 GT Not Hard 的 ClientProxy.init 调用 registerCommand()，复用 MyMod 的生命周期和日志。
+ * 由 GT Not Hard 的客户端生命周期注册，复用 MyMod 的日志。
  * 不要向服务端命令处理器注册；NEI 的配方处理器及 catalyst 表只存在于客户端。
  *
  * <p>
@@ -87,7 +85,7 @@ import gregtech.nei.GTNEIDefaultHandler;
  * Assembly Line 的默认导出另提供 loadRecipes()，直接写入 ChaosRecipeMap.AssemblyLineNormalRecipe。
  *
  * <p>
- * 只导出机器作为 NEI catalyst 所关联的 GTRecipe 配方，不导出“以机器为原料”的用途配方。
+ * 导出机器作为 NEI catalyst 所关联的 GTRecipe 配方。枚举指令也从关联的通用页面提取带神秘要素的草稿。
  * 保留 NEI 的分类、隐藏状态和手持机器电压筛选；炉温、重力、研究等条件不写入生成代码。
  * Assembly Line 的 fake 展示配方也会导出，特殊槽的研究闪存不会作为原料。
  * 不支持的非 GT NEI 页面和失败条目会明确记录，避免把不完整导出报告为成功。
@@ -195,6 +193,9 @@ public final class RecipeExport {
                         + " 个 NEI 页面）"
                         + (incomplete ? "；存在未导出内容，详见 report.txt。" : "。"),
                     incomplete || emptyEnums);
+                if (!data.aspectDrafts.isEmpty()) {
+                    message(sender, "另写入 " + data.aspectDrafts.size() + " 条要素配方草稿，详见 report.txt。", false);
+                }
                 if (enums != null) {
                     message(
                         sender,
@@ -218,8 +219,7 @@ public final class RecipeExport {
 
         private static boolean validIdentifier(String value) {
             // 禁止用户变量名与生成器的局部变量、导入的类或辅助方法冲突。
-            return SourceVersion.isIdentifier(value) && !SourceVersion.isKeyword(value)
-                && !value.matches("Batch[0-9]+")
+            return ExportTool.isJavaIdentifier(value) && !value.matches("Batch[0-9]+")
                 && !value.startsWith("RECIPE_")
                 && !Arrays
                     .asList(
@@ -242,13 +242,7 @@ public final class RecipeExport {
                         "GTUtility",
                         "setStackSize",
                         "getModItem",
-                        "withNBT",
-                        "_",
-                        "var",
-                        "yield",
-                        "record",
-                        "sealed",
-                        "permits")
+                        "withNBT")
                     .contains(value);
         }
 
@@ -300,6 +294,15 @@ public final class RecipeExport {
                     if (!RecipeCatalysts.containsCatalyst(source, held)) continue;
                     data.matchedHandlers++;
                     if (!(source instanceof GTNEIDefaultHandler)) {
+                        if (enums != null) {
+                            int drafts = ExportTool
+                                .collectAspectDrafts(source, enums::reference, data.aspectDrafts, data.problems);
+                            if (drafts > 0) {
+                                data.pages.add(
+                                    source.getRecipeName() + " [" + source.getHandlerId() + "]：" + drafts + " 条要素配方草稿");
+                                continue;
+                            }
+                        }
                         data.problems.add(
                             "不支持的非 GT 配方页：" + source.getRecipeName()
                                 + " ["
@@ -332,7 +335,7 @@ public final class RecipeExport {
                             LOG.warn("Could not export recipe from " + mapName, e);
                         }
                     }
-                } catch (Exception e) {
+                } catch (Exception | LinkageError e) {
                     data.problems.add("配方页读取失败：" + source.getHandlerId() + " / " + e);
                     LOG.warn("Could not read NEI handler " + source.getHandlerId(), e);
                 }
@@ -442,11 +445,14 @@ public final class RecipeExport {
 
         private static void appendItemSlots(StringBuilder code, List<RecipeSlot<ItemStack>> slots, EnumIndex enums,
             boolean inputs) throws IOException {
+            Map<StackKey, Field> crystals = new LinkedHashMap<>();
             if (enums != null) {
+                if (inputs) crystallizeAspects(code, slots, crystals);
                 slots = sortAndMergeSlots(slots, RecipeSlot::hasAlternatives, slot -> {
                     StackKey key = itemKey(slot.first());
-                    return key == null ? slot.first()
-                        .getUnlocalizedName() : recipeSortName(enums.items.get(key), false, key.name);
+                    if (key == null) return slot.first()
+                        .getUnlocalizedName();
+                    return recipeSortName(crystals.getOrDefault(key, enums.items.get(key)), false, key.name);
                 },
                     slot -> slot.isFixed() ? itemKey(slot.first()) : null,
                     slot -> slot.first().stackSize,
@@ -464,7 +470,7 @@ public final class RecipeExport {
             for (RecipeSlot<ItemStack> slot : slots) {
                 List<String> choices = new ArrayList<>();
                 for (ItemStack stack : slot.choices) {
-                    choices.add(item(stack, enums));
+                    choices.add(item(stack, enums, crystals));
                     large |= stack.stackSize > 64;
                 }
                 boolean multiple = slot.hasAlternatives();
@@ -472,9 +478,43 @@ public final class RecipeExport {
                 values.add(multiple ? "new ItemStack[] { " + String.join(", ", choices) + " }" : choices.get(0));
                 chances.add(slot.chance);
             }
-            String method = inputs ? (large && !alternatives ? "itemInputsUnsafe" : "itemInputs") : "itemOutputs";
+            // 有轮播替代品时必须使用 Object[] 重载，即使同一配方也包含结晶。
+            String method = inputs
+                ? ((large || !crystals.isEmpty()) && !alternatives ? "itemInputsUnsafe" : "itemInputs")
+                : "itemOutputs";
             appendInputs(code, method, values, alternatives);
             appendChances(code, inputs ? "inputChances" : "outputChances", chances);
+        }
+
+        /** 转换原生 GT 输入中的展示占位物。保留槽位的替代组和概率，排序及数量合并使用结晶身份。 */
+        private static void crystallizeAspects(StringBuilder code, List<RecipeSlot<ItemStack>> slots,
+            Map<StackKey, Field> crystals) {
+            for (int i = 0; i < slots.size(); i++) {
+                RecipeSlot<ItemStack> slot = slots.get(i);
+                List<ItemStack> choices = new ArrayList<>(slot.choices);
+                boolean converted = false;
+                for (int j = 0; j < choices.size(); j++) {
+                    ItemStack display = choices.get(j);
+                    UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(display.getItem());
+                    if (id == null || !ThaumcraftAspectInputs.isDisplay(id.modId, id.name)) continue;
+                    NBTTagCompound tag = display.getTagCompound();
+                    int amount = ThaumcraftAspectInputs.amount(display);
+                    ThaumcraftAspectInputs.Crystal crystal = ThaumcraftAspectInputs.find(tag);
+                    if (crystal == null) {
+                        code.append("    // 未找到对应的结晶要素：")
+                            .append(comment(ThaumcraftAspectInputs.aspectName(tag)))
+                            .append("（原始 meta：")
+                            .append(amount)
+                            .append("）\n");
+                        continue;
+                    }
+                    ItemStack input = crystal.copyWithAmount(amount);
+                    crystals.put(itemKey(input), crystal.field);
+                    choices.set(j, input);
+                    converted = true;
+                }
+                if (converted) slots.set(i, new RecipeSlot<>(choices, slot.chance, slot.oreDictionary));
+            }
         }
 
         private static void appendFluidSlots(StringBuilder code, List<RecipeSlot<FluidStack>> slots, EnumIndex enums,
@@ -729,11 +769,12 @@ public final class RecipeExport {
             }
         }
 
-        private static String item(ItemStack stack, EnumIndex enums) throws IOException {
+        private static String item(ItemStack stack, EnumIndex enums, Map<StackKey, Field> crystals) throws IOException {
             UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(stack.getItem());
             if (id == null) throw new IllegalArgumentException("物品没有注册名：" + stack.getUnlocalizedName());
             if (enums != null) {
-                String reference = enums.reference(enums.items.get(itemKey(stack)));
+                StackKey key = itemKey(stack);
+                String reference = enums.reference(crystals.getOrDefault(key, enums.items.get(key)));
                 if (reference != null) return recipeItemAmount(reference + ".copy()", stack.stackSize);
             }
             int meta = enums == null ? stack.getItemDamage() : Items.feather.getDamage(stack);
@@ -955,6 +996,7 @@ public final class RecipeExport {
                         + "import net.minecraftforge.fluids.FluidStack;\nimport gregtech.api.enums.GTValues;\n"
                         + "import gregtech.api.enums.Mods;\nimport gregtech.api.interfaces.IRecipeMap;\n"
                         + "import gregtech.api.recipe.RecipeMap;\nimport gregtech.api.util.GTRecipe;\n");
+                if (!data.aspectDrafts.isEmpty()) out.write("import util.ItemUtils;\n");
                 if (data.enums != null) {
                     // copyAmount 写在生成的配方源码中，因此导入也要写入该文件。
                     out.write("import gregtech.api.util.GTUtility;\n");
@@ -967,6 +1009,7 @@ public final class RecipeExport {
                         + "\n"
                         + "// Exported recipes: "
                         + data.recipes.size()
+                        + (data.aspectDrafts.isEmpty() ? "" : "; Thaumcraft drafts: " + data.aspectDrafts.size())
                         + "; incomplete entries/pages: "
                         + data.problems.size()
                         + "\n"
@@ -985,6 +1028,14 @@ public final class RecipeExport {
                     writeEnumRecipes(out, target, data.recipes, useAssemblyLineMap);
                 } else {
                     writeBatchedRecipes(out, target, data.recipes);
+                }
+                if (!data.aspectDrafts.isEmpty()) {
+                    // 通用 NEI 没有 GT 注册参数，草稿和 register 的运行路径分开。
+                    out.write(
+                        "\n    // 补充配方表、EU/t 和耗时后，将草稿移入配方注册流程。\n"
+                            + "    private static void thaumcraftRecipeDrafts() {\n");
+                    for (String draft : data.aspectDrafts) out.write(draft);
+                    out.write("    }\n");
                 }
                 out.write(
                     "\n    private static NBTTagCompound readNBT(String encoded) {\n"
@@ -1112,6 +1163,12 @@ public final class RecipeExport {
                 lines.addAll(data.enums.notes);
             }
             lines.add("范围：机器 catalyst 关联的 GT NEI 页面，包含普通及串行注册表，遵循 NEI 分类、隐藏和电压筛选。");
+            if (data.enums != null) {
+                lines.add(
+                    "关联的通用 NEI 页另提取含神秘要素的条目。草稿数：" + data.aspectDrafts.size()
+                        + "，见生成代码的 thaumcraftRecipeDrafts()（有草稿时生成）。");
+                lines.add("草稿需手动填写配方表、EU/t 和耗时；按页查看全部通用配方可使用 /RecipeExport。" + "未匹配的要素在生成代码中注明。");
+            }
             lines.add(
                 "保留：输入输出的真实数量、零数量工具、替代原料/流体、概率、普通物品及流体 NBT。" + (data.enums == null ? "EU/t 与原始 tick 耗时也保持精确。" : ""));
             lines.add("省略：特殊槽、mSpecialValue、所有条件 metadata，包括炉温、研究闪存、重力、洁净室等。");
@@ -1130,6 +1187,7 @@ public final class RecipeExport {
 
             private final EnumIndex enums;
             private final List<String> recipes = new ArrayList<>();
+            private final List<String> aspectDrafts = new ArrayList<>();
             private final List<String> pages = new ArrayList<>();
             private final List<String> problems = new ArrayList<>();
             private int matchedHandlers;

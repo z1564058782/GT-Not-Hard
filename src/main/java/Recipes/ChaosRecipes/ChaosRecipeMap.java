@@ -7,12 +7,7 @@ import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.recipe.maps.AssemblyLineFrontend;
 import gregtech.api.recipe.maps.ZhuhaiFrontend;
 import util.GTNotHardLargeRecipeBackend;
-import util.RecipesFrontend.MobDropsOfChaosFrontend;
-import util.RecipesFrontend.OneToManyItemsFrontend_Small;
-import util.RecipesFrontend.ReplicatorOfChaosFrontend;
-import util.RecipesFrontend.SpecialAssemblyLineFluidFrontend;
-import util.RecipesFrontend.SpecialAssemblyLineItemFrontend;
-import util.RecipesFrontend.SpecialCompressOfChaosFrontend;
+import util.RecipesFrontend.*;
 
 public class ChaosRecipeMap {
 
@@ -53,6 +48,15 @@ public class ChaosRecipeMap {
         AssemblyLineFluidRecipe.getBackend()
             .bindRecipeMap(AssemblyLineFluidRecipe);
     }
+
+    public static final RecipeMap<RecipeMapBackend> ArcaneWorktableRecipes = RecipeMapBuilder
+        .of("Chaos of Arcane Worktable")
+        .maxIO(20, 1, 0, 0)
+        .minInputs(1, 0)
+        .neiHandlerInfo(builder -> builder.setHeight(126))
+        .frontend(ArcaneWorktableOfChaosFrontend::new)
+        .neiTransferRect(105, 40, 20, 16)
+        .build();
 
     public static final RecipeMap<RecipeMapBackend> CircuitAssemblerLineRecipes = RecipeMapBuilder
         .of("Chaos of Circuit Assembly Line")
