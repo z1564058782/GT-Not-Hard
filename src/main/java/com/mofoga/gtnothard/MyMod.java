@@ -340,16 +340,10 @@ public class MyMod {
         // ChaosRunicMatrixRecipes.addRunicMatrixRecipes_2();
 
         // Debug
-        // ChaosArcaneWorktableRecipes.addArcaneWorktableRecipes_test();
-        // ChaosBloodMagicRecipes.addBloodMagicRecipes_test();
-        // ChaosBotaniaRecipes.addBotaniaRecipes_test();
-        // ChaosCrucibleRecipes.addCrucibleRecipes_test();
-        // ChaosEssenceFarmRecipes.addEssenceFarmRecipes_test();
-        // ChaosRunicMatrixRecipes.addRunicMatrixRecipes_test();
         ItemNBTCheck.addItemNBTCheckRecipes();
         // ItemNBTCheck.addDevItemNBTCheckRecipes();
 
-        // Debug
+        // Enum List Check
         EnumItemListCheck.addEnumGTListCheckRecipes();
         EnumItemListCheck.addEnumMagicListCheckRecipes();
         EnumItemListCheck.addEnumMaterialListCheckRecipes();
